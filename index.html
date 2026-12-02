@@ -659,44 +659,77 @@
       <div id="admin-orders-tab" class="hidden space-y-6">
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
           <div class="bg-white p-6 rounded-2xl border border-neutral-200 shadow-sm">
-            <span class="text-neutral-500 text-xs block mb-1">إجمالي الطلبيات المسجلة</span>
+            <span id="stat-orders-label" class="text-neutral-500 text-xs block mb-1">إجمالي طلبيات القسم المعروض</span>
             <h3 id="stat-total-orders" class="text-3xl font-black text-laperla-darkText">0</h3>
           </div>
           <div class="bg-white p-6 rounded-2xl border border-neutral-200 shadow-sm">
-            <span class="text-neutral-500 text-xs block mb-1">المبيعات الإجمالية</span>
+            <span id="stat-revenue-label" class="text-neutral-500 text-xs block mb-1">مبيعات القسم المعروض</span>
             <h3 id="stat-total-revenue" class="text-3xl font-black text-laperla-brown">0 دج</h3>
           </div>
           <div class="bg-white p-6 rounded-2xl border border-neutral-200 shadow-sm">
-            <span class="text-neutral-500 text-xs block mb-1">نظام الإشعارات المباشر</span>
+            <span class="text-neutral-500 text-xs block mb-1">نظام الإشعارات والتخزين السحابي</span>
             <h3 class="text-sm font-bold text-emerald-600 mt-2 flex items-center gap-2">
               <i data-lucide="check-circle" class="w-4 h-4"></i>
-              <span>بوت تيليجرام نشط ومربوط</span>
+              <span>متزامن مع Supabase + تيليجرام</span>
             </h3>
           </div>
         </div>
 
         <div class="bg-white border border-neutral-200 rounded-2xl overflow-hidden shadow-sm">
-          <div class="p-5 border-b border-neutral-200 flex justify-between items-center">
-            <h4 class="text-base text-neutral-800 font-black">سجل الطلبيات المسجلة الحية (Supabase + Local)</h4>
-            <div class="flex gap-2">
-              <button onclick="loadOrders()" class="bg-neutral-100 hover:bg-neutral-200 text-neutral-800 px-3 py-1.5 rounded-lg text-xs font-extrabold flex items-center gap-1">
-                <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i> تحديث السجل
-              </button>
-              <button onclick="clearAllOrders()" class="text-xs text-rose-600 hover:underline font-extrabold">مسح السجل بالكامل</button>
+          <!-- شريط تنظيم الطلبيات (اليوم بالساعة والدقيقة / الأمس / كل الطلبيات) -->
+          <div class="p-4 sm:p-5 border-b border-neutral-200 space-y-4">
+            <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-3">
+              <div>
+                <h4 class="text-base text-neutral-800 font-black">سجل الطلبيات المحفوظة سحابياً (Supabase)</h4>
+                <p class="text-[11px] text-neutral-500">محفوظة بشكل دائم ويمكنك عرضها وتعديلها في أي وقت</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <button onclick="toggleOrdersSortDirection()" id="btn-orders-sort" class="bg-laperla-silk hover:bg-laperla-cream border border-laperla-gold text-laperla-brown px-3 py-1.5 rounded-lg text-xs font-extrabold flex items-center gap-1.5">
+                  <i data-lucide="clock" class="w-3.5 h-3.5"></i>
+                  <span id="orders-sort-label">الترتيب: الأحدث ساعة ودقيقة</span>
+                </button>
+                <button onclick="loadOrders()" class="bg-neutral-100 hover:bg-neutral-200 text-neutral-800 px-3 py-1.5 rounded-lg text-xs font-extrabold flex items-center gap-1">
+                  <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i> تحديث السجل
+                </button>
+                <button onclick="clearAllOrders()" class="text-xs text-rose-600 hover:underline font-extrabold px-2">مسح السجل بالكامل</button>
+              </div>
+            </div>
+
+            <!-- أزرار التقسيم الثلاثة + البحث السريع -->
+            <div class="flex flex-col md:flex-row justify-between items-stretch md:items-center gap-3 pt-1">
+              <div class="flex flex-wrap gap-2">
+                <button onclick="switchOrderFilter('today')" id="btn-order-filter-today" class="gold-btn px-4 py-2 rounded-xl text-xs font-black flex items-center gap-1.5 transition">
+                  <span>🟢 طلبيات اليوم (بالساعة والدقيقة)</span>
+                  <span id="count-orders-today" class="bg-white/80 text-laperla-brown px-2 py-0.5 rounded-full text-[11px]">0</span>
+                </button>
+                <button onclick="switchOrderFilter('yesterday')" id="btn-order-filter-yesterday" class="bg-neutral-100 border border-neutral-300 text-neutral-700 hover:border-laperla-gold px-4 py-2 rounded-xl text-xs font-black flex items-center gap-1.5 transition">
+                  <span>⚪ طلبيات الأمس</span>
+                  <span id="count-orders-yesterday" class="bg-white text-neutral-700 px-2 py-0.5 rounded-full text-[11px]">0</span>
+                </button>
+                <button onclick="switchOrderFilter('all')" id="btn-order-filter-all" class="bg-neutral-100 border border-neutral-300 text-neutral-700 hover:border-laperla-gold px-4 py-2 rounded-xl text-xs font-black flex items-center gap-1.5 transition">
+                  <span>📦 كل الطلبيات</span>
+                  <span id="count-orders-all" class="bg-white text-neutral-700 px-2 py-0.5 rounded-full text-[11px]">0</span>
+                </button>
+              </div>
+
+              <div class="relative min-w-[220px]">
+                <input type="text" id="orders-search-input" oninput="onOrdersSearchChange(this.value)" placeholder="🔍 بحث بالاسم، الهاتف، رقم الطلب..." class="w-full bg-laperla-cream border border-laperla-border focus:border-laperla-gold rounded-xl px-3 py-2 text-xs font-bold outline-none">
+              </div>
             </div>
           </div>
+
           <div class="overflow-x-auto">
             <table class="w-full text-right text-xs font-bold">
               <thead class="bg-neutral-50 text-neutral-700 uppercase tracking-wider border-b border-neutral-200">
                 <tr>
-                  <th class="p-4">رقم الطلب</th>
+                  <th class="p-4">رقم الطلب والوقت</th>
                   <th class="p-4">الزبونة</th>
                   <th class="p-4">التواصل السريع</th>
                   <th class="p-4">القطعة والخيارات</th>
                   <th class="p-4">الولاية والبلدية</th>
                   <th class="p-4">المبلغ الكلي</th>
                   <th class="p-4">حالة الطلبية</th>
-                  <th class="p-4">الإجراء</th>
+                  <th class="p-4">تعديل / حذف</th>
                 </tr>
               </thead>
               <tbody id="orders-table-body" class="divide-y divide-neutral-200">
@@ -892,6 +925,99 @@
     </div>
   </div>
 
+  <!-- نافذة تعديل الطلبية وحفظها في Supabase -->
+  <div id="edit-order-modal" class="fixed inset-0 z-[70] hidden overflow-y-auto bg-black/75 backdrop-blur-sm p-3 sm:p-6">
+    <div class="relative bg-white border-2 border-laperla-gold rounded-3xl max-w-xl w-full mx-auto my-6 p-5 sm:p-7 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-neutral-200 pb-3 mb-4">
+        <div>
+          <span class="text-[11px] font-black text-laperla-goldDark block">تحديث وحفظ دائم في Supabase</span>
+          <h3 class="text-lg font-black text-laperla-brown">تعديل الطلبية <span id="edit-order-title-id" class="font-mono text-sm"></span></h3>
+        </div>
+        <button type="button" onclick="closeEditOrderModal()" class="text-neutral-400 hover:text-black p-1.5 rounded-full hover:bg-neutral-100">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <form onsubmit="handleSaveOrderEdit(event)" class="space-y-3.5 text-xs font-bold">
+        <input type="hidden" id="edit-order-id">
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-neutral-700 mb-1">اسم الزبونة *</label>
+            <input type="text" id="edit-order-name" required class="w-full bg-laperla-cream border border-laperla-border rounded-xl px-3 py-2.5 outline-none focus:border-laperla-gold font-bold">
+          </div>
+          <div>
+            <label class="block text-neutral-700 mb-1">رقم الهاتف *</label>
+            <input type="tel" id="edit-order-phone" required dir="ltr" class="w-full bg-laperla-cream border border-laperla-border rounded-xl px-3 py-2.5 outline-none focus:border-laperla-gold font-bold text-left">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-neutral-700 mb-1">الولاية *</label>
+            <select id="edit-order-wilaya" class="w-full bg-laperla-cream border border-laperla-border rounded-xl px-3 py-2.5 outline-none focus:border-laperla-gold font-bold"></select>
+          </div>
+          <div>
+            <label class="block text-neutral-700 mb-1">البلدية</label>
+            <input type="text" id="edit-order-commune" class="w-full bg-laperla-cream border border-laperla-border rounded-xl px-3 py-2.5 outline-none focus:border-laperla-gold font-bold">
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-neutral-700 mb-1">القطعة / المنتج *</label>
+          <input type="text" id="edit-order-product" required class="w-full bg-laperla-cream border border-laperla-border rounded-xl px-3 py-2.5 outline-none focus:border-laperla-gold font-bold">
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+          <div>
+            <label class="block text-neutral-700 mb-1">اللون</label>
+            <input type="text" id="edit-order-color" class="w-full bg-laperla-cream border border-laperla-border rounded-xl px-3 py-2.5 outline-none focus:border-laperla-gold font-bold">
+          </div>
+          <div>
+            <label class="block text-neutral-700 mb-1">المقاس</label>
+            <input type="text" id="edit-order-size" class="w-full bg-laperla-cream border border-laperla-border rounded-xl px-3 py-2.5 outline-none focus:border-laperla-gold font-bold">
+          </div>
+          <div class="col-span-2 sm:col-span-1">
+            <label class="block text-neutral-700 mb-1">المبلغ الكلي (دج) *</label>
+            <input type="number" id="edit-order-total" required min="0" class="w-full bg-laperla-cream border border-laperla-border rounded-xl px-3 py-2.5 outline-none focus:border-laperla-gold font-black text-laperla-brown">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-neutral-700 mb-1">نوع التوصيل</label>
+            <select id="edit-order-shipping" class="w-full bg-laperla-cream border border-laperla-border rounded-xl px-3 py-2.5 outline-none focus:border-laperla-gold font-bold">
+              <option value="توصيل للمنزل">🏠 توصيل للمنزل</option>
+              <option value="استلام من مكتب التوصيل">🏢 استلام من مكتب التوصيل</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-neutral-700 mb-1">حالة الطلبية</label>
+            <select id="edit-order-status" class="w-full bg-laperla-cream border border-laperla-border rounded-xl px-3 py-2.5 outline-none focus:border-laperla-gold font-black">
+              <option value="قيد الانتظار">🟡 قيد الانتظار</option>
+              <option value="مؤكدة">🟢 مؤكدة</option>
+              <option value="في مكتب التوصيل">🔵 في مكتب التوصيل</option>
+              <option value="تم التوصيل">✅ تم التوصيل</option>
+              <option value="ملغاة">🔴 ملغاة</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-neutral-700 mb-1">ملاحظات الإدارة (اختياري)</label>
+          <textarea id="edit-order-notes" rows="2" placeholder="مثال: الزبونة طلبت الاتصال بعد الخامسة مساءً..." class="w-full bg-laperla-cream border border-laperla-border rounded-xl px-3 py-2 outline-none focus:border-laperla-gold font-bold"></textarea>
+        </div>
+
+        <div class="flex justify-end gap-2 pt-3 border-t border-neutral-200">
+          <button type="button" onclick="closeEditOrderModal()" class="bg-neutral-100 hover:bg-neutral-200 text-neutral-700 px-4 py-2.5 rounded-xl font-black">إلغاء</button>
+          <button type="submit" id="save-order-edit-btn" class="gold-btn px-6 py-2.5 rounded-xl font-black flex items-center gap-1.5 shadow">
+            <i data-lucide="save" class="w-4 h-4"></i> حفظ التعديل في Supabase
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- الفوتر الرسمي -->
   <footer class="bg-laperla-silk border-t-2 border-laperla-border py-8 px-6 text-center text-xs text-neutral-700 font-bold">
     <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
@@ -984,6 +1110,13 @@
     // حالة الباقة واختيارات القطع في نافذة الزبونة
     let selectedBundleQty = 1; // 1 أو 2 أو 3
     let bundleSelections = []; // مصفوفة [{ color, size }, ...]
+
+    // حالة تنظيم وتعديل الطلبيات في لوحة الإدارة
+    let allOrdersList = [];
+    let activeOrderFilter = 'today'; // 'today' | 'yesterday' | 'all'
+    let ordersSortAsc = false; // false = الأحدث ساعة ودقيقة أولاً
+    let ordersSearchQuery = '';
+    let ordersRealtimeSubscribed = false;
 
     window.addEventListener('DOMContentLoaded', async () => {
       populateWilayas();
@@ -1206,7 +1339,8 @@
       else if (cat === 'bestsellers') renderProducts(liveProducts.filter(p => p.isBest || p.category === 'bestsellers'));
     }
 
-    const escAttr = (v) => String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+    const escAttr = (v) => String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/'/g, '&#39;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    const escHtml = (v) => String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
     /* ================= رسم البطاقات بحجم مدمج (2 في الصف على الهاتف) مع نسبة الخصم والباقة ================= */
     function renderProducts(list) {
@@ -1749,6 +1883,77 @@
       document.getElementById('price-total-summary').textContent = `${total.toLocaleString('ar-DZ')} دج`;
     }
 
+    /* ================= ترميز وفك ترميز تفاصيل الطلبية داخل حقل address في Supabase ================= */
+    function encodeOrderMetadataToAddress(baseAddress, meta) {
+      const cleanBase = String(baseAddress || '').split('||META:')[0].trim();
+      const safeMeta = {
+        product: meta.product || '',
+        color: meta.color || '',
+        size: meta.size || '',
+        total: parseInt(meta.total) || 0,
+        shippingType: meta.shippingType || 'توصيل للمنزل',
+        notes: meta.notes || ''
+      };
+      return `${cleanBase}||META:${JSON.stringify(safeMeta)}`;
+    }
+
+    function parseOrderMetadataFromAddress(rawAddress) {
+      const str = String(rawAddress || '');
+      const marker = '||META:';
+      if (!str.includes(marker)) {
+        return { cleanAddress: str.trim(), meta: null };
+      }
+      const parts = str.split(marker);
+      let meta = null;
+      try {
+        meta = JSON.parse(parts[1]);
+      } catch (e) {}
+      return { cleanAddress: parts[0].trim(), meta };
+    }
+
+    function parseOrderTimestamp(dateStr) {
+      if (!dateStr) return 0;
+      const s = String(dateStr)
+        .replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d))
+        .replace(/[\u200e\u200f\u202a-\u202e]/g, '')
+        .trim();
+
+      const m = s.match(/(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})(?:[^\d]+(\d{1,2}):(\d{1,2})(?::(\d{1,2}))?(?:\s*(AM|PM|ص|م))?)?/i);
+      if (m) {
+        const day = parseInt(m[1], 10);
+        const month = parseInt(m[2], 10) - 1;
+        const year = parseInt(m[3], 10);
+        let hour = m[4] ? parseInt(m[4], 10) : 0;
+        const min = m[5] ? parseInt(m[5], 10) : 0;
+        const sec = m[6] ? parseInt(m[6], 10) : 0;
+        const ampm = (m[7] || '').toUpperCase();
+        if ((ampm === 'PM' || ampm === 'م') && hour < 12) hour += 12;
+        if ((ampm === 'AM' || ampm === 'ص') && hour === 12) hour = 0;
+        const dt = new Date(year, month, day, hour, min, sec).getTime();
+        if (!isNaN(dt)) return dt;
+      }
+
+      const parsed = Date.parse(s);
+      return isNaN(parsed) ? 0 : parsed;
+    }
+
+    function formatOrderTimeHM(ts) {
+      if (!ts || isNaN(ts)) return '--:--';
+      const d = new Date(ts);
+      const hh = String(d.getHours()).padStart(2, '0');
+      const mm = String(d.getMinutes()).padStart(2, '0');
+      return `${hh}:${mm}`;
+    }
+
+    function formatOrderDateShort(ts) {
+      if (!ts || isNaN(ts)) return '';
+      const d = new Date(ts);
+      const dd = String(d.getDate()).padStart(2, '0');
+      const mm = String(d.getMonth() + 1).padStart(2, '0');
+      const yyyy = d.getFullYear();
+      return `${dd}/${mm}/${yyyy}`;
+    }
+
     async function handleCustomerOrder(e) {
       e.preventDefault();
 
@@ -1803,7 +2008,8 @@
       const itemsPrice = getCurrentBundleItemsPrice();
       const totalAmount = itemsPrice + shippingCost;
       const orderId = 'LP-' + Math.floor(100000 + Math.random() * 900000);
-      const orderDate = new Date().toLocaleString('ar-DZ');
+      const nowTs = Date.now();
+      const orderDate = new Date(nowTs).toLocaleString('ar-DZ');
 
       let colorSummary = '';
       let sizeSummary = '';
@@ -1825,6 +2031,7 @@
 
       const orderData = {
         id: orderId,
+        createdAt: nowTs,
         date: orderDate,
         product: productTitleWithBundle,
         color: colorSummary,
@@ -1832,13 +2039,15 @@
         customerName: name,
         phone: cleanPhone,
         wilaya: wilayaName,
+        wilayaCode: wilayaCode,
         commune: commune,
         shippingType: shippingType,
         total: totalAmount,
-        status: 'قيد الانتظار'
+        status: 'قيد الانتظار',
+        notes: ''
       };
 
-      localStorage.setItem('laperla_last_submit_time', Date.now());
+      localStorage.setItem('laperla_last_submit_time', nowTs);
       saveOrder(orderData);
 
       try {
@@ -1849,7 +2058,14 @@
           wilaya_code: parseInt(wilayaCode) || 0,
           wilaya_name: wilayaName,
           commune: commune,
-          address: `${shippingType} - ${commune}`,
+          address: encodeOrderMetadataToAddress(`${shippingType} - ${commune}`, {
+            product: productTitleWithBundle,
+            color: colorSummary,
+            size: sizeSummary,
+            total: totalAmount,
+            shippingType: shippingType,
+            notes: ''
+          }),
           status: 'قيد الانتظار'
         }]);
       } catch (err) {}
@@ -1912,69 +2128,230 @@
       let orders = JSON.parse(localStorage.getItem('laperla_orders') || '[]');
       orders.unshift(order);
       localStorage.setItem('laperla_orders', JSON.stringify(orders));
+      allOrdersList = orders.map(o => ({
+        ...o,
+        createdAt: o.createdAt || parseOrderTimestamp(o.date)
+      }));
       renderOrdersInDashboard();
     }
 
     async function loadOrders() {
-      let localOrders = JSON.parse(localStorage.getItem('laperla_orders') || '[]');
+      const localOrders = JSON.parse(localStorage.getItem('laperla_orders') || '[]').map(o => ({
+        ...o,
+        createdAt: o.createdAt || parseOrderTimestamp(o.date)
+      }));
+
       try {
         const { data, error } = await db.from('orders').select('*').order('created_at', { ascending: false });
-        if (!error && data && data.length > 0) {
-          const mappedSupabase = data.map(o => ({
-            id: o.order_number || ('LP-' + o.id.slice(0, 5)),
-            date: new Date(o.created_at).toLocaleString('ar-DZ'),
-            product: o.customer_name || 'قطعة من المتجر',
-            customerName: o.customer_name?.split('(')[0]?.trim() || o.customer_name || 'عميلة',
-            phone: o.phone || '',
-            wilaya: o.wilaya_name || '',
-            commune: o.commune || '',
-            shippingType: o.address?.includes('مكتب') ? 'استلام من مكتب التوصيل' : 'توصيل للمنزل',
-            total: o.total_price || 0,
-            status: o.status || 'قيد الانتظار'
-          }));
+        if (!error && Array.isArray(data)) {
+          const localById = new Map();
+          localOrders.forEach(lo => { if (lo.id) localById.set(lo.id, lo); });
 
-          const combined = [...localOrders];
-          mappedSupabase.forEach(so => {
-            if (!combined.some(co => co.id === so.id)) {
-              combined.push(so);
+          const mappedSupabase = data.map(o => {
+            const orderNum = o.order_number || ('LP-' + String(o.id).slice(0, 5));
+            const localMatch = localById.get(orderNum);
+            const { cleanAddress, meta } = parseOrderMetadataFromAddress(o.address);
+            const createdMs = o.created_at ? new Date(o.created_at).getTime() : (localMatch?.createdAt || Date.now());
+
+            const rawCust = String(o.customer_name || '');
+            let extractedName = rawCust;
+            let extractedDetails = '';
+            const parenIdx = rawCust.indexOf('(');
+            if (parenIdx > -1) {
+              extractedName = rawCust.slice(0, parenIdx).trim();
+              extractedDetails = rawCust.slice(parenIdx + 1).replace(/\)$/, '').trim();
             }
+
+            const shippingType = meta?.shippingType
+              || (cleanAddress.includes('مكتب') ? 'استلام من مكتب التوصيل' : 'توصيل للمنزل');
+
+            return {
+              supabaseId: o.id,
+              id: orderNum,
+              createdAt: createdMs,
+              date: new Date(createdMs).toLocaleString('ar-DZ'),
+              product: meta?.product || localMatch?.product || extractedDetails || 'قطعة من المتجر',
+              color: meta?.color !== undefined ? meta.color : (localMatch?.color || ''),
+              size: meta?.size !== undefined ? meta.size : (localMatch?.size || ''),
+              customerName: extractedName || localMatch?.customerName || 'عميلة',
+              phone: o.phone || localMatch?.phone || '',
+              wilaya: o.wilaya_name || localMatch?.wilaya || '',
+              wilayaCode: o.wilaya_code ? String(o.wilaya_code).padStart(2, '0') : (localMatch?.wilayaCode || ''),
+              commune: o.commune || localMatch?.commune || '',
+              shippingType: shippingType,
+              total: (meta?.total !== undefined && meta?.total !== null) ? parseInt(meta.total) : (o.total_price || localMatch?.total || 0),
+              status: o.status || localMatch?.status || 'قيد الانتظار',
+              notes: meta?.notes !== undefined ? meta.notes : (localMatch?.notes || ''),
+              fromSupabase: true
+            };
           });
-          localOrders = combined;
-          localStorage.setItem('laperla_orders', JSON.stringify(localOrders));
+
+          const supaIds = new Set(mappedSupabase.map(s => s.id));
+          const onlyLocal = localOrders.filter(lo => lo.id && !supaIds.has(lo.id) && !lo.fromSupabase);
+          allOrdersList = [...mappedSupabase, ...onlyLocal].sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+          localStorage.setItem('laperla_orders', JSON.stringify(allOrdersList));
+          renderOrdersInDashboard();
+          return;
         }
       } catch (e) {}
 
+      allOrdersList = localOrders.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+      renderOrdersInDashboard();
+    }
+
+    function initOrdersRealtime() {
+      if (ordersRealtimeSubscribed) return;
+      try {
+        ordersRealtimeSubscribed = true;
+        db.channel('admin-orders-realtime')
+          .on('postgres_changes', { event: '*', schema: 'public', table: 'orders' }, () => {
+            if (isAdminLoggedIn) {
+              loadOrders();
+            }
+          })
+          .subscribe();
+      } catch (e) {}
+    }
+
+    function getOrdersDayBoundaries() {
+      const now = new Date();
+      const startOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 0, 0, 0, 0).getTime();
+      const endOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 23, 59, 59, 999).getTime();
+      const startOfYesterday = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1, 0, 0, 0, 0).getTime();
+      const endOfYesterday = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1, 23, 59, 59, 999).getTime();
+      return { startOfToday, endOfToday, startOfYesterday, endOfYesterday };
+    }
+
+    function switchOrderFilter(filter) {
+      activeOrderFilter = filter;
+      const tabs = ['today', 'yesterday', 'all'];
+      tabs.forEach(t => {
+        const btn = document.getElementById(`btn-order-filter-${t}`);
+        if (!btn) return;
+        if (t === filter) {
+          btn.className = 'gold-btn px-4 py-2 rounded-xl text-xs font-black flex items-center gap-1.5 transition shadow-sm';
+        } else {
+          btn.className = 'bg-neutral-100 border border-neutral-300 text-neutral-700 hover:border-laperla-gold px-4 py-2 rounded-xl text-xs font-black flex items-center gap-1.5 transition';
+        }
+      });
+      renderOrdersInDashboard();
+    }
+
+    function toggleOrdersSortDirection() {
+      ordersSortAsc = !ordersSortAsc;
+      const label = document.getElementById('orders-sort-label');
+      if (label) {
+        label.textContent = ordersSortAsc ? 'الترتيب: الأقدم ساعة ودقيقة' : 'الترتيب: الأحدث ساعة ودقيقة';
+      }
+      renderOrdersInDashboard();
+    }
+
+    function onOrdersSearchChange(val) {
+      ordersSearchQuery = String(val || '').trim().toLowerCase();
       renderOrdersInDashboard();
     }
 
     function renderOrdersInDashboard() {
-      const orders = JSON.parse(localStorage.getItem('laperla_orders') || '[]');
-      const tbody = document.getElementById('orders-table-body');
-      const totalRev = orders.reduce((sum, o) => sum + parseInt(o.total || 0), 0);
+      const sourceOrders = (allOrdersList && allOrdersList.length > 0)
+        ? allOrdersList
+        : JSON.parse(localStorage.getItem('laperla_orders') || '[]').map(o => ({
+            ...o,
+            createdAt: o.createdAt || parseOrderTimestamp(o.date)
+          }));
 
-      document.getElementById('stat-total-orders').textContent = orders.length;
+      const { startOfToday, endOfToday, startOfYesterday, endOfYesterday } = getOrdersDayBoundaries();
+
+      const todayOrders = sourceOrders.filter(o => {
+        const ts = o.createdAt || 0;
+        return ts >= startOfToday && ts <= endOfToday;
+      });
+      const yesterdayOrders = sourceOrders.filter(o => {
+        const ts = o.createdAt || 0;
+        return ts >= startOfYesterday && ts <= endOfYesterday;
+      });
+
+      const elCountToday = document.getElementById('count-orders-today');
+      const elCountYesterday = document.getElementById('count-orders-yesterday');
+      const elCountAll = document.getElementById('count-orders-all');
+      if (elCountToday) elCountToday.textContent = todayOrders.length;
+      if (elCountYesterday) elCountYesterday.textContent = yesterdayOrders.length;
+      if (elCountAll) elCountAll.textContent = sourceOrders.length;
+
+      let filteredOrders = sourceOrders;
+      if (activeOrderFilter === 'today') filteredOrders = todayOrders;
+      else if (activeOrderFilter === 'yesterday') filteredOrders = yesterdayOrders;
+
+      if (ordersSearchQuery) {
+        filteredOrders = filteredOrders.filter(o => {
+          const hay = `${o.id || ''} ${o.customerName || ''} ${o.phone || ''} ${o.wilaya || ''} ${o.commune || ''} ${o.product || ''}`.toLowerCase();
+          return hay.includes(ordersSearchQuery);
+        });
+      }
+
+      // ترتيب حسب الساعة والدقيقة لطلبيات اليوم والأمس (أو الأحدث للأقدم لكل الطلبيات)
+      const sortedOrders = [...filteredOrders].sort((a, b) => {
+        const ta = a.createdAt || 0;
+        const tb = b.createdAt || 0;
+        if (activeOrderFilter === 'today' || activeOrderFilter === 'yesterday') {
+          return ordersSortAsc ? (ta - tb) : (tb - ta);
+        }
+        return ordersSortAsc ? (ta - tb) : (tb - ta);
+      });
+
+      const tbody = document.getElementById('orders-table-body');
+      const totalRev = sortedOrders.reduce((sum, o) => sum + parseInt(o.total || 0), 0);
+
+      const statOrdersLabel = document.getElementById('stat-orders-label');
+      const statRevenueLabel = document.getElementById('stat-revenue-label');
+      if (statOrdersLabel && statRevenueLabel) {
+        if (activeOrderFilter === 'today') {
+          statOrdersLabel.textContent = 'طلبيات اليوم';
+          statRevenueLabel.textContent = 'مبيعات اليوم';
+        } else if (activeOrderFilter === 'yesterday') {
+          statOrdersLabel.textContent = 'طلبيات الأمس';
+          statRevenueLabel.textContent = 'مبيعات الأمس';
+        } else {
+          statOrdersLabel.textContent = 'إجمالي كل الطلبيات';
+          statRevenueLabel.textContent = 'المبيعات الإجمالية';
+        }
+      }
+
+      document.getElementById('stat-total-orders').textContent = sortedOrders.length;
       document.getElementById('stat-total-revenue').textContent = `${totalRev.toLocaleString('ar-DZ')} دج`;
 
-      if (orders.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="8" class="text-center p-8 text-neutral-400">لا توجد طلبيات مسجلة حتى الآن.</td></tr>`;
+      if (sortedOrders.length === 0) {
+        const emptyText = activeOrderFilter === 'today'
+          ? 'لا توجد طلبيات مسجلة اليوم حتى الآن.'
+          : (activeOrderFilter === 'yesterday' ? 'لا توجد طلبيات مسجلة يوم أمس.' : 'لا توجد طلبيات مطابقة للبحث أو مسجلة حتى الآن.');
+        tbody.innerHTML = `<tr><td colspan="8" class="text-center p-8 text-neutral-400">${emptyText}</td></tr>`;
         return;
       }
 
-      tbody.innerHTML = orders.map((o, idx) => {
+      tbody.innerHTML = sortedOrders.map((o) => {
         const cleanPhone = String(o.phone || '').replace(/[^0-9]/g, '');
         const waPhone = cleanPhone.startsWith('0') ? '213' + cleanPhone.substring(1) : cleanPhone;
 
         let badgeColor = 'bg-amber-100 text-amber-800';
         if (o.status === 'مؤكدة') badgeColor = 'bg-emerald-100 text-emerald-800';
         else if (o.status === 'في مكتب التوصيل') badgeColor = 'bg-blue-100 text-blue-800';
+        else if (o.status === 'تم التوصيل') badgeColor = 'bg-teal-100 text-teal-900';
         else if (o.status === 'ملغاة') badgeColor = 'bg-rose-100 text-rose-800';
+
+        const timeHM = formatOrderTimeHM(o.createdAt);
+        const dateShort = formatOrderDateShort(o.createdAt);
 
         return `
         <tr class="hover:bg-neutral-50 transition">
-          <td class="p-4 font-mono font-black text-laperla-brown">${o.id}</td>
           <td class="p-4">
-            <span class="block font-black text-neutral-900">${o.customerName}</span>
-            <span class="text-[10px] text-neutral-400">${o.date}</span>
+            <span class="block font-mono font-black text-laperla-brown">${escHtml(o.id)}</span>
+            <span class="inline-flex items-center gap-1 mt-1 bg-blue-50 text-blue-800 border border-blue-200 px-2 py-0.5 rounded-md text-[11px] font-mono font-black" dir="ltr">
+              🕒 ${timeHM}
+            </span>
+            <span class="block text-[10px] text-neutral-400 mt-0.5 font-mono">${dateShort || escHtml(o.date || '')}</span>
+          </td>
+          <td class="p-4">
+            <span class="block font-black text-neutral-900">${escHtml(o.customerName)}</span>
+            ${o.notes ? `<span class="inline-block mt-1 bg-amber-50 border border-amber-200 text-amber-800 text-[10px] px-2 py-0.5 rounded-md">📝 ${escHtml(o.notes)}</span>` : ''}
           </td>
           <td class="p-4">
             <div class="flex items-center gap-1.5">
@@ -1987,48 +2364,207 @@
             </div>
           </td>
           <td class="p-4">
-            <span class="block font-extrabold text-neutral-900">${o.product}</span>
-            <span class="text-[11px] text-neutral-500 font-bold">المواصفات: ${o.color || ''} | مقاس: ${o.size || ''}</span>
+            <span class="block font-extrabold text-neutral-900">${escHtml(o.product)}</span>
+            <span class="text-[11px] text-neutral-500 font-bold">اللون: ${escHtml(o.color || '-')} | المقاس: ${escHtml(o.size || '-')}</span>
           </td>
           <td class="p-4">
-            <span class="block font-extrabold">${o.wilaya}</span>
-            <span class="text-[11px] text-neutral-500 font-bold">${o.commune} (${o.shippingType})</span>
+            <span class="block font-extrabold">${escHtml(o.wilaya)}</span>
+            <span class="text-[11px] text-neutral-500 font-bold">${escHtml(o.commune)} (${escHtml(o.shippingType)})</span>
           </td>
           <td class="p-4 font-black text-laperla-brown">${parseInt(o.total || 0).toLocaleString('ar-DZ')} دج</td>
           <td class="p-4">
-            <select onchange="updateOrderStatus(${idx}, this.value)" class="text-xs font-black p-1.5 rounded-lg border border-neutral-300 ${badgeColor} outline-none cursor-pointer">
+            <select onchange="updateOrderStatus('${escAttr(o.id)}', this.value)" class="text-xs font-black p-1.5 rounded-lg border border-neutral-300 ${badgeColor} outline-none cursor-pointer">
               <option value="قيد الانتظار" ${o.status === 'قيد الانتظار' ? 'selected' : ''}>🟡 قيد الانتظار</option>
               <option value="مؤكدة" ${o.status === 'مؤكدة' ? 'selected' : ''}>🟢 مؤكدة</option>
               <option value="في مكتب التوصيل" ${o.status === 'في مكتب التوصيل' ? 'selected' : ''}>🔵 في مكتب التوصيل</option>
+              <option value="تم التوصيل" ${o.status === 'تم التوصيل' ? 'selected' : ''}>✅ تم التوصيل</option>
               <option value="ملغاة" ${o.status === 'ملغاة' ? 'selected' : ''}>🔴 ملغاة</option>
             </select>
           </td>
           <td class="p-4">
-            <button onclick="deleteSingleOrder('${o.id}', ${idx})" class="text-rose-600 hover:text-rose-800 p-1.5 rounded-lg hover:bg-rose-50 transition" title="حذف نهائي من السيرفر">
-              <i data-lucide="trash-2" class="w-4 h-4"></i>
-            </button>
+            <div class="flex items-center gap-1.5">
+              <button onclick="openEditOrderModal('${escAttr(o.id)}')" class="bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 px-2.5 py-1.5 rounded-lg text-[11px] font-black flex items-center gap-1 transition" title="تعديل الطلبية">
+                <i data-lucide="edit-3" class="w-3.5 h-3.5"></i> تعديل
+              </button>
+              <button onclick="deleteSingleOrder('${escAttr(o.id)}')" class="text-rose-600 hover:text-rose-800 p-1.5 rounded-lg hover:bg-rose-50 transition" title="حذف نهائي من السيرفر">
+                <i data-lucide="trash-2" class="w-4 h-4"></i>
+              </button>
+            </div>
           </td>
         </tr>
       `}).join('');
       lucide.createIcons();
     }
 
-    function updateOrderStatus(index, newStatus) {
-      let orders = JSON.parse(localStorage.getItem('laperla_orders') || '[]');
-      orders[index].status = newStatus;
-      localStorage.setItem('laperla_orders', JSON.stringify(orders));
+    async function updateOrderStatus(orderId, newStatus) {
+      const idx = allOrdersList.findIndex(o => o.id === orderId);
+      if (idx === -1) return;
+
+      allOrdersList[idx].status = newStatus;
+      localStorage.setItem('laperla_orders', JSON.stringify(allOrdersList));
+      renderOrdersInDashboard();
+
+      try {
+        const target = allOrdersList[idx];
+        const query = target.supabaseId
+          ? db.from('orders').update({ status: newStatus }).eq('id', target.supabaseId)
+          : db.from('orders').update({ status: newStatus }).eq('order_number', orderId);
+        const { error } = await query;
+        if (error) console.error('Supabase status update error:', error);
+      } catch (err) {}
+    }
+
+    function openEditOrderModal(orderId) {
+      const order = allOrdersList.find(o => o.id === orderId);
+      if (!order) return;
+
+      const wilayaSelect = document.getElementById('edit-order-wilaya');
+      wilayaSelect.innerHTML = '';
+      let matchedWilaya = false;
+      wilayasList.forEach(w => {
+        const opt = document.createElement('option');
+        const fullLabel = `${w.code} - ${w.name}`;
+        opt.value = fullLabel;
+        opt.textContent = fullLabel;
+        if (order.wilaya === fullLabel || order.wilayaCode === w.code || (order.wilaya && order.wilaya.includes(w.name))) {
+          opt.selected = true;
+          matchedWilaya = true;
+        }
+        wilayaSelect.appendChild(opt);
+      });
+      if (!matchedWilaya && order.wilaya) {
+        const customOpt = document.createElement('option');
+        customOpt.value = order.wilaya;
+        customOpt.textContent = order.wilaya;
+        customOpt.selected = true;
+        wilayaSelect.prepend(customOpt);
+      }
+
+      document.getElementById('edit-order-id').value = order.id;
+      document.getElementById('edit-order-title-id').textContent = order.id;
+      document.getElementById('edit-order-name').value = order.customerName || '';
+      document.getElementById('edit-order-phone').value = order.phone || '';
+      document.getElementById('edit-order-commune').value = order.commune || '';
+      document.getElementById('edit-order-product').value = order.product || '';
+      document.getElementById('edit-order-color').value = order.color || '';
+      document.getElementById('edit-order-size').value = order.size || '';
+      document.getElementById('edit-order-total').value = parseInt(order.total || 0);
+      document.getElementById('edit-order-shipping').value = order.shippingType === 'استلام من مكتب التوصيل' ? 'استلام من مكتب التوصيل' : 'توصيل للمنزل';
+      document.getElementById('edit-order-status').value = order.status || 'قيد الانتظار';
+      document.getElementById('edit-order-notes').value = order.notes || '';
+
+      document.getElementById('edit-order-modal').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function closeEditOrderModal() {
+      document.getElementById('edit-order-modal').classList.add('hidden');
+    }
+
+    async function handleSaveOrderEdit(e) {
+      e.preventDefault();
+      const orderId = document.getElementById('edit-order-id').value;
+      const idx = allOrdersList.findIndex(o => o.id === orderId);
+      if (idx === -1) return;
+
+      const saveBtn = document.getElementById('save-order-edit-btn');
+      saveBtn.disabled = true;
+      saveBtn.innerText = 'جاري الحفظ في Supabase...';
+
+      const existing = allOrdersList[idx];
+      const newName = document.getElementById('edit-order-name').value.trim();
+      const newPhone = document.getElementById('edit-order-phone').value.trim();
+      const newWilaya = document.getElementById('edit-order-wilaya').value;
+      const newCommune = document.getElementById('edit-order-commune').value.trim();
+      const newProduct = document.getElementById('edit-order-product').value.trim();
+      const newColor = document.getElementById('edit-order-color').value.trim();
+      const newSize = document.getElementById('edit-order-size').value.trim();
+      const newTotal = parseInt(document.getElementById('edit-order-total').value) || 0;
+      const newShipping = document.getElementById('edit-order-shipping').value;
+      const newStatus = document.getElementById('edit-order-status').value;
+      const newNotes = document.getElementById('edit-order-notes').value.trim();
+
+      const wilayaCodeMatch = String(newWilaya || '').match(/^(\d{2})/);
+      const wilayaCodeNum = wilayaCodeMatch ? parseInt(wilayaCodeMatch[1], 10) : (parseInt(existing.wilayaCode) || 0);
+
+      const updatedOrder = {
+        ...existing,
+        customerName: newName,
+        phone: newPhone,
+        wilaya: newWilaya,
+        wilayaCode: wilayaCodeMatch ? wilayaCodeMatch[1] : (existing.wilayaCode || ''),
+        commune: newCommune,
+        product: newProduct,
+        color: newColor,
+        size: newSize,
+        total: newTotal,
+        shippingType: newShipping,
+        status: newStatus,
+        notes: newNotes
+      };
+
+      const variantsPart = [newProduct, newSize ? `مقاس: ${newSize}` : '', newColor ? `لون: ${newColor}` : ''].filter(Boolean).join(' | ');
+      const supabasePayload = {
+        customer_name: variantsPart ? `${newName} (${variantsPart})` : newName,
+        phone: newPhone,
+        wilaya_code: wilayaCodeNum,
+        wilaya_name: newWilaya,
+        commune: newCommune,
+        address: encodeOrderMetadataToAddress(`${newShipping} - ${newCommune}`, {
+          product: newProduct,
+          color: newColor,
+          size: newSize,
+          total: newTotal,
+          shippingType: newShipping,
+          notes: newNotes
+        }),
+        status: newStatus
+      };
+
+      try {
+        let supaError = null;
+        if (existing.supabaseId) {
+          const { error } = await db.from('orders').update(supabasePayload).eq('id', existing.supabaseId);
+          supaError = error;
+        } else if (existing.fromSupabase) {
+          const { error } = await db.from('orders').update(supabasePayload).eq('order_number', orderId);
+          supaError = error;
+        } else {
+          const { error } = await db.from('orders').insert([{ order_number: orderId, ...supabasePayload }]);
+          supaError = error;
+          if (!error) updatedOrder.fromSupabase = true;
+        }
+
+        if (supaError) {
+          console.error('Supabase order update error:', supaError);
+          alert('⚠️ تم الحفظ محلياً، لكن تعذر التحديث على سيرفر Supabase (تحقق من صلاحية UPDATE في سياسات RLS لجدول orders).');
+        }
+      } catch (err) {
+        console.error(err);
+      }
+
+      allOrdersList[idx] = updatedOrder;
+      localStorage.setItem('laperla_orders', JSON.stringify(allOrdersList));
+
+      saveBtn.disabled = false;
+      saveBtn.innerHTML = `<i data-lucide="save" class="w-4 h-4"></i> حفظ التعديل في Supabase`;
+      closeEditOrderModal();
       renderOrdersInDashboard();
     }
 
-    async function deleteSingleOrder(orderId, index) {
+    async function deleteSingleOrder(orderId) {
       if (confirm('هل ترغبين في حذف هذه الطلبية نهائياً من قاعدة البيانات والسيرفر؟')) {
+        const target = allOrdersList.find(o => o.id === orderId);
         try {
-          await db.from('orders').delete().eq('order_number', orderId);
+          if (target && target.supabaseId) {
+            await db.from('orders').delete().eq('id', target.supabaseId);
+          } else {
+            await db.from('orders').delete().eq('order_number', orderId);
+          }
         } catch (err) {}
 
-        let orders = JSON.parse(localStorage.getItem('laperla_orders') || '[]');
-        orders.splice(index, 1);
-        localStorage.setItem('laperla_orders', JSON.stringify(orders));
+        allOrdersList = allOrdersList.filter(o => o.id !== orderId);
+        localStorage.setItem('laperla_orders', JSON.stringify(allOrdersList));
         renderOrdersInDashboard();
       }
     }
@@ -2039,6 +2575,7 @@
           await db.from('orders').delete().gt('created_at', '1970-01-01');
         } catch (err) {}
 
+        allOrdersList = [];
         localStorage.removeItem('laperla_orders');
         renderOrdersInDashboard();
       }
@@ -2069,6 +2606,7 @@
       } else if (tab === 'orders') {
         tabOrders.classList.remove('hidden');
         btnOrders.className = 'px-5 py-2.5 rounded-xl gold-btn text-xs font-black shadow-sm flex items-center gap-1.5';
+        loadOrders();
       } else {
         tabProducts.classList.remove('hidden');
         btnProducts.className = 'px-5 py-2.5 rounded-xl gold-btn text-xs font-black shadow-sm flex items-center gap-1.5';
@@ -2674,6 +3212,7 @@
       document.getElementById('switch-btn-text').textContent = 'معاينة المتجر كزبون';
       loadAnalyticsData();
       loadOrders();
+      initOrdersRealtime();
       renderAdminProductsList();
       window.scrollTo({ top: 0, behavior: 'smooth' });
       lucide.createIcons();
@@ -2687,4 +3226,4 @@
     }
   </script>
 </body>
-</html>
+</html
