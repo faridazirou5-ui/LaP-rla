@@ -52,18 +52,18 @@
   </script>
   
   <link rel="manifest" href="manifest.json">
-  <meta name="theme-color" content="#FBF9F5">
+  <meta name="theme-color" content="#FFFFFF">
 
   <!-- التحميل المسبق لأول عارضة لفتح الصفحة فوراً -->
   <link rel="preload" as="image" href="1.png">
 
   <!-- الخطوط الرسمية للدار -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Cairo:wght@400;600;700;800;900&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
   
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://unpkg.com/lucide@latest"></script>
+  <script defer src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
 
   <script>
     tailwind.config = {
@@ -71,9 +71,9 @@
         extend: {
           colors: {
             brand: {
-              bg: '#FBF9F5',
+              bg: '#FFFFFF',
               card: '#FFFFFF',
-              surface: '#F4EFEA',
+              surface: '#FFFFFF',
               border: '#E8DFD3',
               gold: '#9E804D',
               goldBright: '#D4AF37',
@@ -94,7 +94,7 @@
 
   <style>
     :root {
-      --bg-stage: radial-gradient(circle at 50% 40%, #FFFFFF 0%, #FAF6F0 60%, #EFE7DB 100%);
+      --bg-stage: #FFFFFF;
       --brand-dark: #1C1612;
       --brand-gold: #9E804D;
       --brand-gold-bright: #D4AF37;
@@ -108,7 +108,7 @@
     }
 
     body {
-      background-color: #FBF9F5;
+      background-color: #FFFFFF;
       color: #1C1612;
       font-family: 'Cairo', sans-serif;
       overflow-x: hidden;
@@ -125,13 +125,14 @@
       display: grid;
       grid-template-columns: 1fr 320px;
       user-select: none;
+      background-color: #FFFFFF;
       border-bottom: 1px solid var(--brand-border);
     }
 
     .stage {
       position: relative;
       height: 100%;
-      background: var(--bg-stage);
+      background: #FFFFFF;
       overflow: hidden;
       cursor: grab;
       touch-action: pan-y;
@@ -159,14 +160,14 @@
       align-items: center;
       gap: 5px;
       background: #1C1612;
-      color: #FBF9F5;
+      color: #FFFFFF;
       border: 1px solid #D4AF37;
       padding: 3px 12px;
       border-radius: 9999px;
       font-size: 10px;
       font-weight: 800;
       margin-bottom: 6px;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.08);
     }
 
     .stage-texts h1 {
@@ -244,7 +245,7 @@
       background: #111113;
       border: 1.5px solid #D4AF37;
       border-radius: 8px;
-      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.28);
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.22);
       padding: 5px 4px 6px;
       text-align: center;
       color: #FFFFFF;
@@ -254,7 +255,7 @@
     .tag-hole {
       width: 6px;
       height: 6px;
-      background: var(--bg-stage);
+      background: #FFFFFF;
       border: 1px solid #D4AF37;
       border-radius: 50%;
       margin: -2px auto 3px;
@@ -265,14 +266,14 @@
       font-size: 7.5px;
       font-weight: 900;
       letter-spacing: 0.08em;
-      color: #FAF6F0;
+      color: #FFFFFF;
       border-bottom: 1px dashed rgba(212, 175, 55, 0.35);
       padding-bottom: 2px;
       margin-bottom: 3px;
     }
 
     .tag-discount-banner {
-      background: #FFFBF5;
+      background: #FFFFFF;
       border: 1px solid #D4AF37;
       border-radius: 3px;
       padding: 1px 2px;
@@ -366,12 +367,12 @@
     }
 
     .look-details {
-      background: rgba(251, 249, 245, 0.94);
+      background: rgba(255, 255, 255, 0.96);
       backdrop-filter: blur(10px);
       border: 1px solid var(--brand-border);
       padding: 12px 20px;
       border-radius: 20px;
-      box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+      box-shadow: 0 4px 15px rgba(0,0,0,0.05);
       max-width: 480px;
     }
 
@@ -438,13 +439,14 @@
       padding: 8px 16px;
       border-radius: 9999px;
       text-decoration: none;
+      cursor: pointer;
       transition: all 0.2s;
     }
 
     .rack-jump-btn:hover {
       border-color: var(--brand-gold);
       color: var(--brand-gold);
-      background: #FAF8F5;
+      background: #FFFFFF;
     }
 
     /* أزرار الأسهم الدائرية */
@@ -504,7 +506,7 @@
     .product-box {
       width: 100%;
       height: 180px;
-      background: #FAF8F5;
+      background: #FFFFFF;
       border: 1px solid var(--brand-border);
       border-radius: 12px;
       display: flex;
@@ -594,7 +596,7 @@
     }
     .btn-dark {
       background-color: #1C1612;
-      color: #FBF9F5;
+      color: #FFFFFF;
       transition: all 0.25s ease;
     }
     .btn-dark:hover {
@@ -622,21 +624,21 @@
     }
   </style>
 </head>
-<body class="selection:bg-brand-gold selection:text-white relative">
+<body class="bg-white selection:bg-brand-gold selection:text-white relative">
 
   <!-- إشعار نسخ الرابط -->
-  <div id="share-toast" class="hidden fixed bottom-8 inset-x-0 mx-auto w-max max-w-sm z-50 bg-brand-dark/95 text-brand-bg px-5 py-3 rounded-2xl border border-brand-gold/60 shadow-2xl transition-all duration-300 flex items-center gap-3 backdrop-blur-md opacity-0">
+  <div id="share-toast" class="hidden fixed bottom-8 inset-x-0 mx-auto w-max max-w-sm z-50 bg-brand-dark/95 text-white px-5 py-3 rounded-2xl border border-brand-gold/60 shadow-2xl transition-all duration-300 flex items-center gap-3 backdrop-blur-md opacity-0">
     <span class="text-emerald-400 font-bold">✓</span>
     <span id="share-toast-text" class="text-xs font-bold">تم نسخ رابط دار la Pérla بنجاح!</span>
   </div>
 
   <!-- زر مشاركة الرابط العائم -->
-  <button onclick="shareBrandPage()" class="fixed bottom-6 right-6 z-40 bg-white/95 backdrop-blur-md border border-brand-gold/60 text-brand-dark px-4 py-2.5 rounded-full shadow-lg hover:bg-brand-surface hover:scale-105 transition flex items-center gap-2 text-xs font-bold" title="مشاركة أو حفظ الرابط">
+  <button onclick="shareBrandPage()" class="fixed bottom-6 right-6 z-40 bg-white/95 backdrop-blur-md border border-brand-gold/60 text-brand-dark px-4 py-2.5 rounded-full shadow-lg hover:bg-neutral-50 hover:scale-105 transition flex items-center gap-2 text-xs font-bold" title="مشاركة أو حفظ الرابط">
     <svg class="w-4 h-4 text-brand-gold fill-none stroke-current stroke-2" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
     <span class="hidden sm:inline">مشاركة الرابط</span>
   </button>
 
-  <!-- شريط التحكم العائم الخاص بالمدير (محفوظ وموجود) -->
+  <!-- شريط التحكم العائم الخاص بالمدير -->
   <div id="admin-floating-switch" class="hidden fixed bottom-6 left-6 z-50 bg-white border-2 border-brand-gold p-3 shadow-2xl flex items-center gap-3 rounded-2xl">
     <div class="flex items-center gap-2 px-2 border-l border-neutral-200">
       <span class="w-3 h-3 rounded-full bg-emerald-500 animate-pulse"></span>
@@ -652,7 +654,7 @@
   </div>
 
   <!-- الشريط العلوي مع أيقونات التواصل الاجتماعي المدمجة -->
-  <div class="bg-brand-surface/90 border-b border-brand-border/60 py-2 px-6 text-[11px] font-bold text-brand-muted flex justify-between items-center">
+  <div class="bg-white border-b border-brand-border/60 py-2 px-6 text-[11px] font-bold text-brand-muted flex justify-between items-center">
     <div class="flex items-center gap-4">
       
       <!-- Instagram -->
@@ -686,8 +688,8 @@
   </div>
 
   <!-- الهيدر الفاخر الموحد -->
-  <header class="sticky top-0 z-40 bg-brand-bg/95 backdrop-blur-md border-b border-brand-border/70">
-    <div class="max-w-7xl mx-auto px-6 h-18 py-3 flex items-center justify-between">
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-brand-border/70">
+    <div class="max-w-7xl mx-auto px-6 min-h-[72px] py-3 flex items-center justify-between">
       
       <nav aria-label="التنقل الرئيسي" class="hidden md:flex items-center gap-7 text-xs uppercase tracking-widest text-brand-dark font-bold font-nav">
         <a href="#runway-experience" class="text-brand-gold hover:text-brand-dark transition">Runway</a>
@@ -718,12 +720,12 @@
     </div>
   </header>
 
-  <!-- ================= 1. واجهة الاستقبال: RUNWAY LOOKBOOK التفاعلي الجديد ================= -->
+  <!-- ================= 1. واجهة الاستقبال: RUNWAY LOOKBOOK التفاعلي ================= -->
   <section id="runway-experience" class="runway-viewport">
     
     <div class="stage" id="stage">
       
-      <!-- النصوص وشارة Black Friday والعنوان الجديد -->
+      <!-- النصوص وشارة Black Friday والعنوان -->
       <div class="stage-texts">
         <div class="black-friday-badge">
           <span>✦ تخفيضات BLACK FRIDAY الحصرية ✦</span>
@@ -783,7 +785,7 @@
   </section>
 
   <!-- ================= 2. الحامل الملكي (مكتبة التصفح التفصيلية) ================= -->
-  <section id="interactive-rack" class="py-16 sm:py-24 bg-brand-surface/70 border-b border-brand-border/80 relative overflow-hidden select-none">
+  <section id="interactive-rack" class="py-16 sm:py-24 bg-white border-b border-brand-border/80 relative overflow-hidden select-none">
     
     <div class="max-w-5xl mx-auto px-6 text-center mb-8">
       <div class="inline-flex items-center gap-2 border border-brand-gold bg-white px-4 py-1.5 rounded-full text-xs font-serif text-brand-dark font-bold mb-2 shadow-xs">
@@ -797,11 +799,12 @@
     </div>
 
     <div class="relative max-w-5xl mx-auto px-4">
-      <div class="relative rounded-3xl overflow-hidden shadow-2xl border-2 border-brand-gold/50 bg-white">
+      <div class="relative rounded-3xl overflow-hidden shadow-xl border-2 border-brand-gold/50 bg-white">
         
         <img 
           id="main-rack-img"
           src="rack.jpg" 
+          onerror="this.onerror=null; this.src='1.png';"
           alt="حامل فساتين دار la Pérla الملكي" 
           class="w-full h-auto block object-cover"
         >
@@ -874,7 +877,7 @@
       </div>
 
       <div class="mt-4 text-center">
-        <span class="inline-flex items-center gap-2 text-xs text-brand-dark font-bold bg-white/95 border border-brand-gold/60 px-5 py-2 rounded-full shadow-sm">
+        <span class="inline-flex items-center gap-2 text-xs text-brand-dark font-bold bg-white border border-brand-gold/60 px-5 py-2 rounded-full shadow-sm">
           <span>✨ انقري على أي تصميم للمعاينة والتفحص عن قرب</span>
         </span>
       </div>
@@ -884,15 +887,15 @@
     <div id="rack-inspect-overlay" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-md hidden items-center justify-center p-4 transition-all duration-300" onclick="closeRackInspect()">
       <div id="rack-inspect-card" class="bg-white border-2 border-brand-gold rounded-3xl max-w-sm sm:max-w-md w-full p-5 sm:p-6 text-center shadow-2xl relative transform transition-all duration-400 scale-90 opacity-0 text-right" onclick="event.stopPropagation()">
         
-        <button onclick="closeRackInspect()" class="absolute top-4 left-4 bg-brand-surface hover:bg-brand-border text-brand-dark px-3.5 py-1.5 rounded-full text-xs font-black flex items-center gap-1 shadow">
+        <button onclick="closeRackInspect()" class="absolute top-4 left-4 bg-white border border-brand-border hover:bg-neutral-50 text-brand-dark px-3.5 py-1.5 rounded-full text-xs font-black flex items-center gap-1 shadow">
           <span>العودة للحامل</span> ↩️
         </button>
 
-        <div class="w-9 h-9 bg-brand-surface border border-brand-gold rounded-full flex items-center justify-center mx-auto mb-3 text-sm">
+        <div class="w-9 h-9 bg-white border border-brand-gold rounded-full flex items-center justify-center mx-auto mb-3 text-sm">
           👑
         </div>
 
-        <div class="aspect-[3/4.2] max-h-[380px] rounded-2xl overflow-hidden border border-brand-border mb-4 mx-auto shadow-inner bg-gradient-to-b from-[#FAF8F5] to-white flex items-center justify-center p-2">
+        <div class="aspect-[3/4.2] max-h-[380px] rounded-2xl overflow-hidden border border-brand-border mb-4 mx-auto shadow-inner bg-white flex items-center justify-center p-2">
           <img id="rack-detail-img" src="" alt="معاينة الفستان عن قرب" class="w-full h-full object-contain hover:scale-105 transition-transform duration-500">
         </div>
 
@@ -913,24 +916,24 @@
 
   </section>
 
-  <!-- ================= 3. منصة باريس: (✦ القطعة التي تُباع حالياً في متجرنا ✦) ================= -->
-  <section id="paris-showcase" class="py-16 sm:py-24 bg-[#141210] text-[#FAF6F0] border-b border-[#2A241E] relative overflow-hidden select-none">
+  <!-- ================= 3. منصة باريس: (خلفية بيضاء كلاسيكية) ================= -->
+  <section id="paris-showcase" class="py-16 sm:py-24 bg-white text-brand-dark border-b border-brand-border/80 relative overflow-hidden select-none">
     
     <div class="max-w-4xl mx-auto px-6 text-center mb-8 sm:mb-12">
-      <div class="inline-flex items-center gap-2 border border-[#D4AF37]/50 bg-white/5 px-5 py-2 rounded-full text-xs font-serif text-amber-300 font-bold mb-3 shadow-sm backdrop-blur-md">
-        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+      <div class="inline-flex items-center gap-2 border border-brand-gold bg-white px-5 py-2 rounded-full text-xs font-serif text-brand-dark font-bold mb-3 shadow-xs">
+        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
         <span>✦ القطعة التي تُباع حالياً في متجرنا • PARIS RUNWAY ✦</span>
       </div>
-      <h2 class="text-3xl sm:text-5xl font-serif font-black text-white tracking-wide">
+      <h2 class="text-3xl sm:text-5xl font-serif font-black text-brand-dark tracking-wide">
         إطلالة العام الحصرية على منصة باريس
       </h2>
-      <p class="text-xs sm:text-sm text-neutral-400 font-bold mt-2 max-w-xl mx-auto leading-relaxed">
+      <p class="text-xs sm:text-sm text-brand-muted font-bold mt-2 max-w-xl mx-auto leading-relaxed">
         شاهدي فستان الجينز الماكسي الكلاسيكي في استعراض حي يعكس وقار وفخامة تصاميم دار la Pérla
       </p>
     </div>
 
     <div class="max-w-md sm:max-w-lg mx-auto px-4">
-      <div class="relative aspect-[9/16] max-h-[640px] rounded-3xl overflow-hidden shadow-2xl border-2 border-[#D4AF37]/40 bg-black cursor-pointer group" onclick="toggleRunwayPlay()">
+      <div class="relative aspect-[9/16] max-h-[640px] rounded-3xl overflow-hidden shadow-2xl border-2 border-[#D4AF37]/60 bg-black cursor-pointer group" onclick="toggleRunwayPlay()">
         
         <video 
           id="brand-runway-video" 
@@ -948,7 +951,7 @@
           <source src="runway.MP4" type="video/mp4">
         </video>
 
-        <div class="absolute inset-0 bg-gradient-to-b from-black/60 via-transparent to-black/85 pointer-events-none"></div>
+        <div class="absolute inset-0 bg-gradient-to-b from-black/50 via-transparent to-black/80 pointer-events-none"></div>
 
         <div id="runway-pause-icon" class="absolute inset-0 m-auto w-14 h-14 rounded-full bg-black/60 border border-[#D4AF37] flex items-center justify-center text-amber-300 pointer-events-none opacity-0 scale-75 transition-all duration-300 z-20">
           ▶
@@ -1002,7 +1005,7 @@
   </section>
 
   <!-- ================= 4. ورشة الخياطة والحرفية (L'Atelier) ================= -->
-  <section id="about" class="py-20 max-w-6xl mx-auto px-6 border-b border-brand-border/60">
+  <section id="about" class="py-20 bg-white max-w-6xl mx-auto px-6 border-b border-brand-border/60">
     <div class="text-center max-w-3xl mx-auto mb-14 space-y-4">
       <div class="w-12 h-[1.5px] bg-brand-gold mx-auto"></div>
       <span class="text-xs font-serif uppercase tracking-widest text-brand-gold font-bold">L'Atelier & Savoir-Faire</span>
@@ -1016,14 +1019,15 @@
 
     <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
       <div class="group bg-white p-3.5 rounded-3xl border border-brand-border/80 shadow-md">
-        <div class="aspect-[4/3] rounded-2xl overflow-hidden relative bg-brand-surface">
+        <div class="aspect-[4/3] rounded-2xl overflow-hidden relative bg-white">
           <img src="https://images.unsplash.com/photo-1634626857321-deb416dcdb00?auto=format&fit=crop&q=80&w=1000" 
+               onerror="this.onerror=null; this.src='1.png';"
                alt="خياطة يدوية متقنة لفستان نسائي فاخر" 
                loading="lazy"
                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
           <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent flex items-end p-5">
             <div class="text-white text-right">
-              <span class="text-[10px] font-serif uppercase tracking-widest text-brand-goldLight block font-bold">Travail Artisanal</span>
+              <span class="text-[10px] font-serif uppercase tracking-widest text-amber-300 block font-bold">Travail Artisanal</span>
               <h3 class="font-serif text-sm font-bold">دقة خياطة الفساتين الفاخرة بغرزات متقنة</h3>
             </div>
           </div>
@@ -1031,7 +1035,7 @@
       </div>
 
       <div class="group bg-white p-3.5 rounded-3xl border border-brand-border/80 shadow-md">
-        <div class="aspect-[4/3] rounded-2xl overflow-hidden relative bg-brand-surface">
+        <div class="aspect-[4/3] rounded-2xl overflow-hidden relative bg-white">
           <img src="Atelier.jpg" 
                onerror="this.onerror=null; this.src='atelier.jpg';" 
                alt="ورشة الإنتاج وقسم الخياطة في دار la Pérla بالجزائر" 
@@ -1039,7 +1043,7 @@
                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
           <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent flex items-end p-5">
             <div class="text-white text-right">
-              <span class="text-[10px] font-serif uppercase tracking-widest text-brand-goldLight block font-bold">Parc Machines & Production</span>
+              <span class="text-[10px] font-serif uppercase tracking-widest text-amber-300 block font-bold">Parc Machines & Production</span>
               <h3 class="font-serif text-sm font-bold">ورشة الإنتاج وقسم الخياطة لتنفيذ طلبيات الجملة والتجزئة</h3>
             </div>
           </div>
@@ -1048,8 +1052,8 @@
     </div>
   </section>
 
-  <!-- ================= 5. الكتالوج الكلاسيكي (Lookbook) - 6 قطع كاملة كما هي ================= -->
-  <section id="lookbook" class="py-20 max-w-7xl mx-auto px-6 border-b border-brand-border/60">
+  <!-- ================= 5. الكتالوج الكلاسيكي (Lookbook) - 6 قطع كاملة ================= -->
+  <section id="lookbook" class="py-20 bg-white max-w-7xl mx-auto px-6 border-b border-brand-border/60">
     <div class="flex flex-col sm:flex-row justify-between items-start sm:items-end mb-12 gap-4 text-right">
       <div>
         <span class="text-xs font-serif uppercase tracking-widest text-brand-gold font-bold block mb-1">Collection Actuelle</span>
@@ -1065,8 +1069,8 @@
       
       <!-- القطعة 1 -->
       <div class="group bg-white border border-brand-border/80 rounded-2xl overflow-hidden hover:shadow-lg transition duration-300 flex flex-col justify-between">
-        <div class="aspect-[3/4] overflow-hidden bg-brand-surface relative">
-          <img src="file_00000000128481f4b14a0440613fcfb4.png" alt="طقم أزرق ليل كاجوال" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+        <div class="aspect-[3/4] overflow-hidden bg-white relative">
+          <img src="file_00000000128481f4b14a0440613fcfb4.png" onerror="this.onerror=null; this.src='6.png';" alt="طقم أزرق ليل كاجوال" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
         </div>
         <div class="p-6 text-right flex-1 flex flex-col justify-between">
           <div>
@@ -1084,8 +1088,8 @@
 
       <!-- القطعة 2 -->
       <div class="group bg-white border border-brand-border/80 rounded-2xl overflow-hidden hover:shadow-lg transition duration-300 flex flex-col justify-between">
-        <div class="aspect-[3/4] overflow-hidden bg-brand-surface relative">
-          <img src="file_00000000725c8230b436f78947c90bec.png" alt="طقم كاجوال شيك فضفاض" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+        <div class="aspect-[3/4] overflow-hidden bg-white relative">
+          <img src="file_00000000725c8230b436f78947c90bec.png" onerror="this.onerror=null; this.src='7.png';" alt="طقم كاجوال شيك فضفاض" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
         </div>
         <div class="p-6 text-right flex-1 flex flex-col justify-between">
           <div>
@@ -1103,8 +1107,8 @@
 
       <!-- القطعة 3 -->
       <div class="group bg-white border border-brand-border/80 rounded-2xl overflow-hidden hover:shadow-lg transition duration-300 flex flex-col justify-between">
-        <div class="aspect-[3/4] overflow-hidden bg-brand-surface relative">
-          <img src="file_000000007600824681b2f9d378c764aa.png" alt="قفطان كوتور زيتي مطرز بالذهب" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+        <div class="aspect-[3/4] overflow-hidden bg-white relative">
+          <img src="file_000000007600824681b2f9d378c764aa.png" onerror="this.onerror=null; this.src='2.png';" alt="قفطان كوتور زيتي مطرز بالذهب" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
         </div>
         <div class="p-6 text-right flex-1 flex flex-col justify-between">
           <div>
@@ -1122,8 +1126,8 @@
 
       <!-- القطعة 4 -->
       <div class="group bg-white border border-brand-border/80 rounded-2xl overflow-hidden hover:shadow-lg transition duration-300 flex flex-col justify-between">
-        <div class="aspect-[3/4] overflow-hidden bg-brand-surface relative">
-          <img src="file_00000000885c8246880bd3ecff59d10a.png" alt="قفطان كوتور زيتي بتفاصيل دقيقة" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+        <div class="aspect-[3/4] overflow-hidden bg-white relative">
+          <img src="file_00000000885c8246880bd3ecff59d10a.png" onerror="this.onerror=null; this.src='5.png';" alt="قفطان كوتور زيتي بتفاصيل دقيقة" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
         </div>
         <div class="p-6 text-right flex-1 flex flex-col justify-between">
           <div>
@@ -1141,8 +1145,8 @@
 
       <!-- القطعة 5 -->
       <div class="group bg-white border border-brand-border/80 rounded-2xl overflow-hidden hover:shadow-lg transition duration-300 flex flex-col justify-between">
-        <div class="aspect-[3/4] overflow-hidden bg-brand-surface relative">
-          <img src="file_00000000b21081f4865ccd4e9992526d.png" alt="فستان جينز كوتور محتشم" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+        <div class="aspect-[3/4] overflow-hidden bg-white relative">
+          <img src="file_00000000b21081f4865ccd4e9992526d.png" onerror="this.onerror=null; this.src='1.png';" alt="فستان جينز كوتور محتشم" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
         </div>
         <div class="p-6 text-right flex-1 flex flex-col justify-between">
           <div>
@@ -1160,8 +1164,8 @@
 
       <!-- القطعة 6 -->
       <div class="group bg-white border border-brand-border/80 rounded-2xl overflow-hidden hover:shadow-lg transition duration-300 flex flex-col justify-between">
-        <div class="aspect-[3/4] overflow-hidden bg-brand-surface relative">
-          <img src="file_00000000ef8081f480c83efafe065a48.png" alt="فستان ساتان برونزي ملكي" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+        <div class="aspect-[3/4] overflow-hidden bg-white relative">
+          <img src="file_00000000ef8081f480c83efafe065a48.png" onerror="this.onerror=null; this.src='4.png';" alt="فستان ساتان برونزي ملكي" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
         </div>
         <div class="p-6 text-right flex-1 flex flex-col justify-between">
           <div>
@@ -1181,8 +1185,8 @@
   </section>
 
   <!-- ================= 6. فضاء البيع بالجملة ================= -->
-  <section id="wholesale" class="py-20 max-w-4xl mx-auto px-6 text-center">
-    <div class="bg-brand-surface border border-brand-border p-8 sm:p-14 rounded-3xl shadow-sm space-y-6">
+  <section id="wholesale" class="py-20 bg-white max-w-4xl mx-auto px-6 text-center">
+    <div class="bg-white border border-brand-border p-8 sm:p-14 rounded-3xl shadow-sm space-y-6">
       
       <div class="w-12 h-12 bg-white border border-brand-border rounded-full flex items-center justify-center mx-auto text-brand-gold shadow-xs">
         <svg class="w-6 h-6 fill-none stroke-current stroke-2" viewBox="0 0 24 24"><line x1="16.5" y1="9.4" x2="7.5" y2="4.21"/><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
@@ -1195,11 +1199,11 @@
       </p>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-lg mx-auto pt-2 text-xs text-right">
-        <div class="bg-white p-4 rounded-xl border border-brand-border/60">
+        <div class="bg-white p-4 rounded-xl border border-brand-border/80">
           <strong class="text-brand-dark block mb-1">📦 أسعار جملة تفضيلية</strong>
           <span class="text-brand-muted">تخفيضات خاصة بالكميات المتنوعة للمحلات.</span>
         </div>
-        <div class="bg-white p-4 rounded-xl border border-brand-border/60">
+        <div class="bg-white p-4 rounded-xl border border-brand-border/80">
           <strong class="text-brand-dark block mb-1">🚚 شحن سريع ومضمون</strong>
           <span class="text-brand-muted">توصيل آمن لجميع ولايات الوطن في وقت قياسي مع المعاينة قبل الدفع.</span>
         </div>
@@ -1225,7 +1229,7 @@
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
         
-        <div class="p-6 bg-brand-bg rounded-2xl border border-brand-border/60 space-y-3 text-right">
+        <div class="p-6 bg-white rounded-2xl border border-brand-border/80 space-y-3 text-right shadow-xs">
           <div class="flex text-amber-500 text-xs">★★★★★</div>
           <p class="text-brand-dark text-xs sm:text-sm leading-relaxed">
             "فستان الجينز تحفة في اللبس، القماش بارد ومريح جداً والخياطة متقونة 100%. التغليف فخم ووصلني في 24 ساعة للجزائر العاصمة."
@@ -1236,7 +1240,7 @@
           </div>
         </div>
 
-        <div class="p-6 bg-brand-bg rounded-2xl border border-brand-border/60 space-y-3 text-right">
+        <div class="p-6 bg-white rounded-2xl border border-brand-border/80 space-y-3 text-right shadow-xs">
           <div class="flex text-amber-500 text-xs">★★★★★</div>
           <p class="text-brand-dark text-xs sm:text-sm leading-relaxed">
             "تعاملت مع دار la Pérla كصاحبة بوتيك في وهران لطلبيات الجملة، المصداقية في المواعيد والفينيسيون النقية نالت إعجاب زبوناتي."
@@ -1247,7 +1251,7 @@
           </div>
         </div>
 
-        <div class="p-6 bg-brand-bg rounded-2xl border border-brand-border/60 space-y-3 text-right">
+        <div class="p-6 bg-white rounded-2xl border border-brand-border/80 space-y-3 text-right shadow-xs">
           <div class="flex text-amber-500 text-xs">★★★★★</div>
           <p class="text-brand-dark text-xs sm:text-sm leading-relaxed">
             "أعجبتني جداً ميزة المعاينة قبل تسليم المبلغ لمندوب التوصيل. فتحت الطرد وتأكدت من مقاس الطقم وخامته الراقية ثم دفعت. خدمة ممتازة."
@@ -1263,7 +1267,7 @@
   </section>
 
   <!-- الفوتر الكلاسيكي -->
-  <footer class="bg-brand-surface border-t border-brand-border/60 py-16 px-6 text-center text-xs text-brand-muted">
+  <footer class="bg-white border-t border-brand-border/60 py-16 px-6 text-center text-xs text-brand-muted">
     <div class="max-w-4xl mx-auto space-y-6">
       <div>
         <p class="text-3xl font-serif font-black text-brand-dark tracking-wider">la Pérla</p>
@@ -1305,7 +1309,9 @@
 
   <!-- ================= الأكواد البرمجية والتفاعلية ================= -->
   <script>
-    lucide.createIcons();
+    window.addEventListener('DOMContentLoaded', () => {
+      try { if (window.lucide) lucide.createIcons(); } catch (e) {}
+    });
 
     /* بيانات العارضات السبع وتفاصيل بطاقة السعر المعلقة الدقيقة */
     const LAPERLA_LOOKS = [
@@ -1627,7 +1633,7 @@
         if (runwayFill) runwayFill.style.width = p + '%';
         if (runwayTime) {
           const s = Math.floor(runwayVideo.currentTime);
-          runwayTime.innerText = `00:0${s}`;
+          runwayTime.innerText = `00:${s < 10 ? '0' + s : s}`;
         }
       });
     }
@@ -1714,7 +1720,7 @@
 
       title.innerText = item.title;
       desc.innerText = item.desc;
-      buyBtn.href = `index.html`;
+      buyBtn.href = "index.html";
 
       let candidateIndex = 0;
       function loadNextCandidate() {
