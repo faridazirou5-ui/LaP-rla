@@ -146,6 +146,63 @@
       text-decoration: line-through;
       position: relative;
     }
+
+    /* ===== صفحة الشراء – تصميم قبائلي ===== */
+    .kb-modal{background:#FFFFFF}
+    .kb-page{position:relative;max-width:480px;min-height:100%;margin:0 auto;padding:12px 30px 24px;background:#FFFFFF}
+    .kb-page::before,.kb-page::after{
+      content:"";position:absolute;top:0;bottom:0;width:22px;pointer-events:none;
+      background-repeat:repeat-y;background-size:22px 35px;
+      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='44' viewBox='0 0 28 44'%3E%3Crect width='28' height='44' fill='%23FFFFFF'/%3E%3Cpath d='M6 0L0 11L6 22L0 33L6 44Z' fill='%23EA8C16' stroke='%232B1408' stroke-width='0.9'/%3E%3Cpath d='M6 4.5L2.3 11L6 17.5Z M6 26.5L2.3 33L6 39.5Z' fill='%23B82914'/%3E%3Crect x='6' y='0' width='3' height='44' fill='%23FFF3D6'/%3E%3Cline x1='6' y1='0' x2='6' y2='44' stroke='%232B1408' stroke-width='0.8'/%3E%3Cline x1='9' y1='0' x2='9' y2='44' stroke='%239E2513' stroke-width='0.9'/%3E%3Crect x='9' y='0' width='10' height='44' fill='%232B1408'/%3E%3Cpath d='M9 0h2l-2 4z M19 0h-2l2 4z M9 22l2-4v8z M19 22l-2-4v8z M9 44h2l-2-4z M19 44h-2l2-4z' fill='%23F2B632'/%3E%3Cpath d='M14 1L18.6 11L14 21L9.4 11Z M14 23L18.6 33L14 43L9.4 33Z' fill='%23EA8C16' stroke='%23FFF3D6' stroke-width='0.6'/%3E%3Cpath d='M14 5L16.8 11L14 17L11.2 11Z M14 27L16.8 33L14 39L11.2 33Z' fill='%23B82914'/%3E%3Cpath d='M14 8.5L15.3 11L14 13.5L12.7 11Z M14 30.5L15.3 33L14 35.5L12.7 33Z' fill='%232B1408'/%3E%3Crect x='19' y='0' width='3' height='44' fill='%23FFF3D6'/%3E%3Cline x1='19' y1='0' x2='19' y2='44' stroke='%239E2513' stroke-width='0.9'/%3E%3Cline x1='22' y1='0' x2='22' y2='44' stroke='%232B1408' stroke-width='0.8'/%3E%3Cpath d='M22 0L28 11L22 22L28 33L22 44Z' fill='%23EA8C16' stroke='%232B1408' stroke-width='0.9'/%3E%3Cpath d='M22 4.5L25.7 11L22 17.5Z M22 26.5L25.7 33L22 39.5Z' fill='%23B82914'/%3E%3C/svg%3E");
+    }
+    .kb-page::before{right:0;transform:scaleX(-1)}
+    .kb-page::after{left:0}
+    .kb-close{display:flex;justify-content:flex-start;margin-bottom:6px}
+    .kb-close button{background:#F7EDE0;border:1.5px solid #DFC9A6;border-radius:999px;padding:5px;color:#4A2E18}
+    .kb-card{display:flex;align-items:center;gap:10px;background:#FFFFFF;border:1.5px solid #E5D4B7;border-radius:14px;padding:10px;box-shadow:0 3px 10px rgba(74,46,24,.06)}
+    .kb-card img{width:68px;height:76px;object-fit:cover;object-position:top;border-radius:10px;border:1.5px solid #E5D4B7;flex-shrink:0;cursor:pointer}
+    .kb-card h2{font-size:15px;font-weight:800;color:#2B1A0E;line-height:1.35}
+    .kb-stars{color:#F08A00;font-size:14px;letter-spacing:1.5px;line-height:1.2;margin:2px 0}
+    .kb-pill{display:inline-flex;align-items:center;gap:6px;background:#F7EDE0;border:1px solid #DFC9A6;border-radius:8px;padding:3px 9px;font-size:12px;font-weight:800;color:#3B2A1A;margin-top:3px}
+    .kb-dot{width:12px;height:12px;border-radius:50%;display:inline-block;border:1px solid rgba(0,0,0,.15);flex-shrink:0}
+    .kb-label{display:block;font-size:13px;font-weight:800;color:#2B1A0E;margin:10px 0 6px}
+    .kb-sizes,.kb-chips{display:flex;flex-wrap:wrap;gap:6px}
+    .kb-size{min-width:46px;padding:6px 10px;border:1.5px solid #DFC9A6;border-radius:10px;background:#F7EDE0;font-size:14px;font-weight:800;color:#2B1A0E;text-align:center}
+    .kb-chip{display:inline-flex;align-items:center;gap:5px;padding:6px 10px;border:1.5px solid #DFC9A6;border-radius:10px;background:#F7EDE0;font-size:12px;font-weight:800;color:#2B1A0E}
+    .kb-size.is-on,.kb-chip.is-on{background:#E07B00;border-color:#C56800;color:#FFFFFF;box-shadow:0 2px 6px rgba(224,123,0,.28)}
+    .kb-size.is-off,.kb-chip.is-off{opacity:.4;text-decoration:line-through;background:#F3F0EC}
+    .kb-slot{background:#FFFFFF;border:1.5px dashed #DFC9A6;border-radius:14px;padding:4px 10px 10px;margin-bottom:8px}
+    .kb-slot-title{font-size:12.5px;font-weight:800;color:#B5361C;margin-top:6px}
+    .kb-hr{border:0;border-top:1px solid #EFE4D2;margin:14px 0 4px}
+    .kb-h3{display:flex;align-items:center;gap:6px;font-size:15px;font-weight:800;color:#4A2E18;margin:8px 0 2px}
+    .kb-input{width:100%;background:#F7EDE0;border:1.5px solid #DFC9A6;border-radius:11px;padding:10px 12px;font-size:13px;font-weight:700;color:#2B1A0E;outline:none}
+    .kb-input:focus{border-color:#E07B00}
+    .kb-input::placeholder{color:#9A8A78;font-size:12.5px}
+    select.kb-input{font-weight:800;padding:10px 8px;font-size:12.5px}
+    .kb-ship-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+    .kb-ship{position:relative;display:flex;align-items:center;justify-content:space-between;gap:6px;background:#F7EDE0;border:1.5px solid #DFC9A6;border-radius:12px;padding:10px;cursor:pointer;font-size:12.5px;font-weight:800;color:#2B1A0E;line-height:1.3}
+    .kb-ship input{position:absolute;opacity:0;pointer-events:none}
+    .kb-radio{width:20px;height:20px;border:1.5px solid #8A7A68;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+    .kb-radio svg{display:none;width:11px;height:11px}
+    .kb-ship:has(input:checked){border-color:#E07B00;background:#F2DEC0;box-shadow:0 2px 8px rgba(224,123,0,.16)}
+    .kb-ship:has(input:checked) .kb-radio{background:#E07B00;border-color:#E07B00}
+    .kb-ship:has(input:checked) .kb-radio svg{display:block}
+    .kb-sum{position:relative;margin-top:14px;background:#FFFFFF;border:1.5px solid #D9542B;border-radius:14px;padding:22px 12px 12px}
+    .kb-sum-deco{position:absolute;top:-1px;left:50%;transform:translateX(-50%)}
+    .kb-row{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;font-weight:700;color:#3B2A1A;margin-bottom:6px}
+    .kb-row span:last-child{white-space:nowrap;flex-shrink:0}
+    .kb-total{display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:1px solid #EFE4D2;padding-top:8px;margin-top:4px;font-size:15px;font-weight:900;color:#2B1A0E}
+    .kb-total #price-total-summary{color:#C0392B;white-space:nowrap;flex-shrink:0}
+    .kb-btn{width:100%;margin-top:12px;display:flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(180deg,#22B04F,#169A3F);color:#FFFFFF;font-size:14px;font-weight:800;line-height:1.35;border-radius:14px;padding:12px 14px;box-shadow:0 4px 0 #0F7A30,0 6px 14px rgba(22,154,63,.28)}
+    .kb-btn:active{transform:translateY(2px);box-shadow:0 2px 0 #0F7A30}
+    .kb-gallery{margin-top:20px}
+    @media (max-width:380px){
+      .kb-page{padding:10px 24px 22px}
+      .kb-page::before,.kb-page::after{width:18px;background-size:18px 29px}
+      .kb-size{min-width:42px;font-size:13px;padding:5px 8px}
+      .kb-ship{font-size:11.5px;padding:9px 8px}
+      .kb-btn{font-size:13px}
+    }
   </style>
 </head>
 <body class="selection:bg-laperla-gold selection:text-white">
@@ -385,147 +442,118 @@
     </section>
   </main>
 
-  <!-- نافذة الحجز الفاخرة (مرتبة: 1. الصور، 2. آراء الزبائن، 3. استمارة الطلب والباقة وملخص الطلبية، 4. وصف المنتج) -->
-  <div id="product-modal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-black/80 backdrop-blur-sm p-2 sm:p-5">
-    <div class="relative bg-white border-2 border-laperla-gold rounded-3xl w-full max-w-2xl mx-auto my-4 p-4 sm:p-7 shadow-2xl">
-      <button onclick="closeProductModal()" class="absolute top-4 left-4 z-20 text-neutral-500 hover:text-black bg-white/90 p-2 rounded-full shadow border border-neutral-200">
-        <i data-lucide="x" class="w-5 h-5"></i>
-      </button>
+  <!-- نافذة الشراء – تصميم قبائلي -->
+  <div id="product-modal" class="kb-modal fixed inset-0 z-50 hidden overflow-y-auto">
+    <div class="kb-page">
 
-      <div class="text-center pb-3 border-b border-neutral-200 pr-6">
-        <span class="text-xs font-bold text-laperla-goldDark block mb-0.5">طلب حجز القطعة الحصرية</span>
-        <h2 id="modal-title" class="text-2xl sm:text-3xl font-black text-laperla-darkText"></h2>
-        <div class="flex items-center justify-center gap-3 mt-1.5 flex-wrap">
-          <span class="text-xs text-neutral-500 font-bold">السعر:</span>
-          <span id="modal-price" class="text-2xl font-black text-laperla-brown"></span>
-          <span id="modal-old-price" class="text-sm text-neutral-400 line-through font-bold"></span>
-          <span id="modal-discount-badge" class="hidden bg-rose-600 text-white text-xs font-black px-2.5 py-0.5 rounded-full"></span>
+      <div class="kb-close">
+        <button type="button" onclick="closeProductModal()" aria-label="إغلاق"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+
+      <!-- بطاقة المنتج -->
+      <div class="kb-card">
+        <img id="modal-thumb" src="" alt="صورة القطعة" onclick="document.getElementById('kb-gallery').scrollIntoView({behavior:'smooth'})">
+        <div class="flex-1 min-w-0">
+          <h2 id="modal-title"></h2>
+          <div class="kb-stars">★★★★★</div>
+          <span class="kb-pill"><span id="modal-color-dot" class="kb-dot" style="background:#1E2A78"></span><span>اللون: <span id="modal-color-name"></span></span></span>
+          <div class="hidden"><span id="modal-price"></span><span id="modal-old-price"></span><span id="modal-discount-badge"></span></div>
         </div>
       </div>
 
-      <!-- أولاً: معرض الصور -->
-      <div class="mt-4">
-        <div class="aspect-[3/4] sm:aspect-[16/11] max-h-[380px] w-full overflow-hidden rounded-2xl border-2 border-laperla-border relative bg-neutral-100 shadow-md mx-auto">
-          <img id="modal-main-image" src="" alt="صورة الفستان" class="w-full h-full object-cover object-top transition-all duration-300">
-          <span id="modal-photo-counter" class="absolute bottom-3 left-3 bg-black/75 text-white text-[11px] font-bold px-3 py-1 rounded-full backdrop-blur-xs"></span>
+      <form id="order-form" onsubmit="handleCustomerOrder(event)">
+        <input type="text" id="bot-trap-field" name="website_url_check" style="display:none !important;position:absolute;left:-9999px;" tabindex="-1" autocomplete="off">
+
+        <div id="modal-bundle-section" class="hidden">
+          <label class="kb-label">اختاري العرض المناسب لكِ *</label>
+          <div id="modal-bundle-options" class="space-y-2"></div>
         </div>
-        <div class="text-[11px] font-black text-neutral-700 mt-3 mb-1.5 flex items-center justify-between">
-          <span>معرض صور القطعة (اضغطي على أي صورة لتكبيرها):</span>
-          <span class="text-neutral-400 font-normal text-[10px]">حتى 8 صور</span>
+
+        <div id="modal-variants-slots-container"></div>
+
+        <div id="variant-availability-notice" class="hidden mt-2.5 bg-amber-50 border border-amber-300 text-amber-900 p-2.5 rounded-xl text-xs font-bold flex items-start gap-2">
+          <i data-lucide="info" class="w-4 h-4 text-amber-600 shrink-0 mt-0.5"></i>
+          <span id="variant-notice-text"></span>
         </div>
-        <div id="modal-thumbnails" class="grid grid-cols-4 sm:grid-cols-8 gap-2"></div>
+
+        <hr class="kb-hr">
+
+        <h3 class="kb-h3">
+          <svg width="18" height="18" viewBox="0 0 26 26" aria-hidden="true"><path d="M13 1 25 13 13 25 1 13z" fill="#EA8C16"/><path d="M13 6 20 13 13 20 6 13z" fill="#B82914"/><path d="M13 10 16 13 13 16 10 13z" fill="#2B1408"/></svg>
+          معلومات التوصيل
+        </h3>
+
+        <label class="kb-label">الاسم واللقب الكامل *</label>
+        <input type="text" id="order-name" required placeholder="مثال: مريم بوجمعة" class="kb-input">
+
+        <label class="kb-label">رقم الهاتف (10 أرقام ويبدأ بـ 05 / 06 / 07) *</label>
+        <input type="tel" id="order-phone" maxlength="10" required placeholder="06XXXXXXXX" class="kb-input" dir="ltr" style="text-align:left;letter-spacing:1px">
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="kb-label">الولاية (58 ولاية) *</label>
+            <select id="order-wilaya" required onchange="onWilayaChange()" class="kb-input"><option value="">اختاري الولاية...</option></select>
+          </div>
+          <div>
+            <label class="kb-label">البلدية *</label>
+            <select id="order-commune" required class="kb-input"><option value="">اختر الولاية أولاً</option></select>
+          </div>
+        </div>
+
+        <label class="kb-label">نوع التوصيل (Mode de livraison) *</label>
+        <div class="kb-ship-grid">
+          <label class="kb-ship">
+            <input type="radio" name="order-shipping-type" value="home" checked onchange="calculateShippingCost()">
+            <span>🏠 توصيل للمنزل</span>
+            <span class="kb-radio"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></span>
+          </label>
+          <label class="kb-ship">
+            <input type="radio" name="order-shipping-type" value="desk" onchange="calculateShippingCost()">
+            <span>🏢 استلام من المكتب</span>
+            <span class="kb-radio"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></span>
+          </label>
+        </div>
+
+        <!-- ملخص الطلبية -->
+        <div class="kb-sum">
+          <svg class="kb-sum-deco" width="150" height="17" viewBox="0 0 200 22" aria-hidden="true">
+            <path d="M0 0L10 12L20 0L30 12L40 0L50 12L60 0L70 12L80 0L90 12L100 0L110 12L120 0L130 12L140 0L150 12L160 0L170 12L180 0L190 12L200 0Z" fill="#EA8C16"/>
+            <path d="M0 0L10 6L20 0L30 6L40 0L50 6L60 0L70 6L80 0L90 6L100 0L110 6L120 0L130 6L140 0L150 6L160 0L170 6L180 0L190 6L200 0Z" fill="#B82914"/>
+            <path d="M86 0L100 21L114 0Z" fill="#B82914"/><path d="M100 4L104 9L100 14L96 9Z" fill="#2B1408"/>
+          </svg>
+          <div class="kb-row"><span id="price-item-label">سعر القطعة (Prix):</span><span id="price-item-summary">0 دج</span></div>
+          <div class="kb-row"><span>تكلفة الشحن (Livraison):</span><span id="price-shipping-summary">حددي الولاية أولاً</span></div>
+          <div class="kb-total"><span>المجموع الكلي الواجب دفعه:</span><span id="price-total-summary">0 دج</span></div>
+        </div>
+
+        <button type="submit" id="submit-order-btn" class="kb-btn">
+          <span>تأكيد حجز الطلبية الآن (الدفع عند الاستلام)</span>
+          <i data-lucide="check-circle" class="w-5 h-5 shrink-0"></i>
+        </button>
+      </form>
+
+      <!-- صور القطعة -->
+      <div id="kb-gallery" class="kb-gallery">
+        <label class="kb-label">صور القطعة</label>
+        <div class="relative w-full overflow-hidden rounded-2xl border border-[#E5D4B7] bg-white" style="aspect-ratio:3/4;max-height:420px">
+          <img id="modal-main-image" src="" alt="صورة الفستان" class="w-full h-full object-cover object-top">
+          <span id="modal-photo-counter" class="absolute bottom-3 left-3 bg-black/70 text-white text-[11px] font-bold px-3 py-1 rounded-full"></span>
+        </div>
+        <div id="modal-thumbnails" class="grid grid-cols-4 gap-2 mt-2"></div>
       </div>
 
-      <!-- ثانياً: آراء الزبائن (لقطات الشاشة المرفوعة لهذه القطعة) -->
-      <div id="modal-reviews-section" class="hidden mt-5 bg-laperla-cream/80 border-2 border-laperla-gold/50 rounded-2xl p-3.5 sm:p-4">
-        <div class="flex items-center justify-between mb-2.5">
-          <div class="flex items-center gap-1.5">
-            <span class="text-amber-500 text-sm">★★★★★</span>
-            <h4 class="text-xs sm:text-sm font-black text-laperla-brown">آراء زبوناتنا اللواتي اقتنين هذه القطعة</h4>
-          </div>
-          <span class="text-[10px] text-neutral-500 font-bold">اضغطي للتكبير 🔍</span>
-        </div>
-        <div id="modal-review-screenshots-grid" class="grid grid-cols-3 gap-2 sm:gap-3"></div>
+      <!-- آراء الزبونات -->
+      <div id="modal-reviews-section" class="hidden mt-4">
+        <label class="kb-label">آراء زبوناتنا ★★★★★</label>
+        <div id="modal-review-screenshots-grid" class="grid grid-cols-3 gap-2"></div>
       </div>
 
-      <!-- ثالثاً: استمارة الطلب مع الباقة وملخص الطلبية -->
-      <div class="bg-white border-2 border-laperla-gold/60 p-4 sm:p-5 rounded-3xl shadow-sm mt-5">
-        <div class="border-b border-neutral-200 pb-2 mb-4 text-center">
-          <h3 class="text-lg font-black text-laperla-brown">استمارة الحجز الفوري • Commande</h3>
-          <p class="text-xs text-neutral-500 font-bold">املئي معلوماتكِ وسيتصل بكِ فريقنا لتأكيد التوصيل</p>
-        </div>
-
-        <form id="order-form" onsubmit="handleCustomerOrder(event)" class="space-y-4 text-xs font-bold">
-          <input type="text" id="bot-trap-field" name="website_url_check" style="display:none !important; position:absolute; left:-9999px;" tabindex="-1" autocomplete="off">
-
-          <!-- 1. قسم اختيار العرض / الباقة -->
-          <div id="modal-bundle-section" class="hidden space-y-2">
-            <label class="block text-laperla-brown text-sm font-black">1. اختاري العرض المناسب لكِ *</label>
-            <div id="modal-bundle-options" class="space-y-2.5"></div>
-          </div>
-
-          <!-- 2. قسم اختيار اللون والمقاس -->
-          <div id="modal-variants-slots-container" class="space-y-3"></div>
-
-          <!-- إشعار التبديل التلقائي عند نفاد تركيبة معينة -->
-          <div id="variant-availability-notice" class="hidden bg-amber-50 border border-amber-300 text-amber-900 p-3 rounded-xl text-xs font-bold leading-relaxed flex items-start gap-2">
-            <i data-lucide="info" class="w-4 h-4 text-amber-600 shrink-0 mt-0.5"></i>
-            <span id="variant-notice-text"></span>
-          </div>
-
-          <div class="border-t border-neutral-200 pt-3">
-            <label class="block text-laperla-brown text-sm font-black mb-2">معلومات التوصيل</label>
-            <div class="space-y-3">
-              <div>
-                <label class="block text-neutral-800 mb-1">الاسم واللقب الكامل *</label>
-                <input type="text" id="order-name" required placeholder="مثال: مريم بوجمعة" class="w-full bg-laperla-cream border-2 border-laperla-border rounded-xl px-3 py-2.5 text-neutral-900 focus:border-laperla-gold outline-none font-bold">
-              </div>
-
-              <div>
-                <label class="block text-neutral-800 mb-1">رقم الهاتف (10 أرقام ويبدأ بـ 05 / 06 / 07) *</label>
-                <input type="tel" id="order-phone" maxlength="10" required placeholder="06XXXXXXXX" class="w-full bg-laperla-cream border-2 border-laperla-border rounded-xl px-3 py-2.5 text-neutral-900 focus:border-laperla-gold outline-none font-bold text-left tracking-wider" dir="ltr">
-              </div>
-
-              <div class="grid grid-cols-2 gap-3">
-                <div>
-                  <label class="block text-neutral-800 mb-1">الولاية (58 ولاية) *</label>
-                  <select id="order-wilaya" required onchange="onWilayaChange()" class="w-full bg-laperla-cream border-2 border-laperla-border rounded-xl px-3 py-2.5 text-neutral-900 focus:border-laperla-gold outline-none font-bold">
-                    <option value="">اختر الولاية...</option>
-                  </select>
-                </div>
-                <div>
-                  <label class="block text-neutral-800 mb-1">البلدية *</label>
-                  <select id="order-commune" required class="w-full bg-laperla-cream border-2 border-laperla-border rounded-xl px-3 py-2.5 text-neutral-900 focus:border-laperla-gold outline-none font-bold">
-                    <option value="">اختر الولاية أولاً</option>
-                  </select>
-                </div>
-              </div>
-
-              <div>
-                <label class="block text-neutral-800 mb-1">نوع التوصيل (Mode de livraison) *</label>
-                <div class="grid grid-cols-2 gap-2 text-xs">
-                  <label class="border-2 border-laperla-border p-2.5 rounded-xl flex items-center gap-2 cursor-pointer has-[:checked]:border-laperla-gold has-[:checked]:bg-laperla-silk/50 font-extrabold">
-                    <input type="radio" name="order-shipping-type" value="home" checked onchange="calculateShippingCost()" class="accent-laperla-gold">
-                    <span>🏠 توصيل للمنزل</span>
-                  </label>
-                  <label class="border-2 border-laperla-border p-2.5 rounded-xl flex items-center gap-2 cursor-pointer has-[:checked]:border-laperla-gold has-[:checked]:bg-laperla-silk/50 font-extrabold">
-                    <input type="radio" name="order-shipping-type" value="desk" onchange="calculateShippingCost()" class="accent-laperla-gold">
-                    <span>🏢 استلام من المكتب</span>
-                  </label>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="bg-laperla-silk p-3.5 rounded-xl border border-laperla-border space-y-1.5 font-bold">
-            <div class="flex justify-between text-neutral-600">
-              <span id="price-item-label">سعر القطعة (Prix):</span>
-              <span id="price-item-summary">0 دج</span>
-            </div>
-            <div class="flex justify-between text-neutral-600">
-              <span>تكلفة الشحن (Livraison):</span>
-              <span id="price-shipping-summary">0 دج</span>
-            </div>
-            <div class="flex justify-between text-laperla-brown font-black text-base pt-2 border-t border-laperla-border">
-              <span>المجموع الكلي الواجب دفعه:</span>
-              <span id="price-total-summary">0 دج</span>
-            </div>
-          </div>
-
-          <button type="submit" id="submit-order-btn" class="gold-btn w-full py-4 text-base font-black uppercase tracking-wider rounded-2xl transition shadow-xl flex items-center justify-center gap-2">
-            <i data-lucide="check-circle" class="w-5 h-5"></i> تأكيد حجز الطلبية الآن (الدفع عند الاستلام)
-          </button>
-        </form>
-      </div>
-
-      <!-- رابعاً: وصف وخامة المنتج -->
-      <div class="bg-laperla-silk/60 p-4 rounded-2xl border border-laperla-border mt-5 mb-1">
-        <h5 class="text-xs font-black text-laperla-goldDark mb-1.5 flex items-center gap-1.5">
-          <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
-          <span>وصف وخامة القطعة:</span>
-        </h5>
+      <!-- الوصف -->
+      <div class="mt-4 bg-white border border-[#E5D4B7] rounded-2xl p-3.5">
+        <label class="kb-label" style="margin-top:0">وصف وخامة القطعة</label>
         <p id="modal-description" class="text-xs text-neutral-800 leading-relaxed font-bold whitespace-pre-line"></p>
       </div>
+
     </div>
   </div>
 
@@ -1438,7 +1466,7 @@
 
     function populateWilayas() {
       const select = document.getElementById('order-wilaya');
-      select.innerHTML = '<option value="">-- اختاري الولاية (58 ولاية) --</option>';
+      select.innerHTML = '<option value="">-- اختاري الولاية --</option>';
       wilayasList.forEach(w => {
         const opt = document.createElement('option');
         opt.value = w.code;
@@ -1618,20 +1646,20 @@
         const isChecked = (selectedBundleQty === opt.qty);
         return `
           <div onclick="selectBundleQuantity(${opt.qty})"
-               class="relative cursor-pointer border-2 rounded-2xl p-3.5 transition flex items-center justify-between ${isChecked ? 'border-laperla-gold bg-laperla-silk/65 shadow-sm' : 'border-neutral-300 bg-white hover:border-laperla-gold'}">
-            ${opt.badge ? `<span class="absolute -top-2.5 left-4 bg-rose-600 text-white text-[10px] font-black px-2.5 py-0.5 rounded-full shadow-xs">${opt.badge}</span>` : ''}
-            <div class="flex items-center gap-3">
-              <span class="w-5 h-5 rounded-full border-2 flex items-center justify-center ${isChecked ? 'border-laperla-brown bg-laperla-brown' : 'border-neutral-400'}">
-                ${isChecked ? '<span class="w-2 h-2 rounded-full bg-white"></span>' : ''}
+               class="relative cursor-pointer border-[1.5px] rounded-xl p-2.5 transition flex items-center justify-between ${isChecked ? 'border-[#E07B00] bg-[#F2DEC0] shadow-sm' : 'border-[#DFC9A6] bg-[#F7EDE0] hover:border-[#E07B00]'}">
+            ${opt.badge ? `<span class="absolute -top-2 left-3 bg-rose-600 text-white text-[9.5px] font-black px-2 py-0.5 rounded-full shadow-xs">${opt.badge}</span>` : ''}
+            <div class="flex items-center gap-2.5">
+              <span class="w-4 h-4 rounded-full border-[1.5px] flex items-center justify-center ${isChecked ? 'border-[#E07B00] bg-[#E07B00]' : 'border-neutral-400'}">
+                ${isChecked ? '<span class="w-1.5 h-1.5 rounded-full bg-white"></span>' : ''}
               </span>
               <div>
-                <span class="text-sm font-black text-neutral-900 block">${opt.title}</span>
-                <span class="text-[11px] text-neutral-500 font-bold">${opt.subtitle}</span>
+                <span class="text-xs font-black text-neutral-900 block">${opt.title}</span>
+                <span class="text-[10.5px] text-neutral-600 font-bold">${opt.subtitle}</span>
               </div>
             </div>
             <div class="text-left">
-              <span class="text-base font-black text-laperla-brown block">${opt.price.toLocaleString('ar-DZ')} دج</span>
-              ${opt.save > 0 ? `<span class="inline-block bg-emerald-700 text-white text-[10px] font-black px-2 py-0.5 rounded-md mt-0.5">وفّر ${opt.save.toLocaleString('ar-DZ')} دج</span>` : ''}
+              <span class="text-sm font-black text-laperla-brown block whitespace-nowrap">${opt.price.toLocaleString('ar-DZ')} دج</span>
+              ${opt.save > 0 ? `<span class="inline-block bg-emerald-700 text-white text-[9.5px] font-black px-1.5 py-0.5 rounded-md mt-0.5">وفّر ${opt.save.toLocaleString('ar-DZ')} دج</span>` : ''}
             </div>
           </div>
         `;
@@ -1656,78 +1684,60 @@
       calculateShippingCost();
     }
 
-    /* ================= رسم صناديق اختيار اللون والمقاس لكل قطعة في الباقة ================= */
+    /* ================= لون النقطة حسب اسم اللون ================= */
+    function colorToHex(name) {
+      const n = String(name || '');
+      const map = [['أسود','#111111'],['أبيض','#F5F1E6'],['عاجي','#EFE6D0'],['بيج','#D9C29A'],['ذهبي','#D4AF37'],['عنابي','#7B1E2B'],['أحمر','#C62828'],['وردي','#E991B0'],['أخضر','#2E7D32'],['زيتي','#6B6B2E'],['بني','#6D4C2F'],['رمادي','#9E9E9E'],['بنفسجي','#6A3D9A'],['موف','#9C7BB8'],['جينز','#4A6FA5'],['سماوي','#7EC8E3'],['برتقالي','#E07B00'],['أصفر','#F2C230'],['غامق','#1E2A78'],['ليل','#1E2A78'],['أزرق','#2346A0']];
+      for (const [k, v] of map) if (n.includes(k)) return v;
+      return '#1E2A78';
+    }
+
+    /* ================= رسم اختيار اللون والمقاس (تصميم قبائلي) ================= */
     function renderModalVariantSlots() {
       if (!currentProduct) return;
-      const container = document.getElementById('modal-variants-slots-container');
-      const prodColors = getProductColorsArray(currentProduct);
-      const prodSizes = getProductSizesArray(currentProduct);
-      const unitLabel = (currentProduct.bundleConfig && currentProduct.bundleConfig.unitLabel) ? currentProduct.bundleConfig.unitLabel : 'قطعة';
-      const isMulti = bundleSelections.length > 1;
+      const box = document.getElementById('modal-variants-slots-container');
+      const colors = getProductColorsArray(currentProduct);
+      const sizes = getProductSizesArray(currentProduct);
+      const unit = (currentProduct.bundleConfig && currentProduct.bundleConfig.unitLabel) || 'قطعة';
+      const multi = bundleSelections.length > 1;
 
-      container.innerHTML = bundleSelections.map((sel, slotIdx) => {
-        const slotHeader = isMulti
-          ? `<div class="flex items-center justify-between pb-2 mb-2 border-b border-laperla-border">
-               <span class="text-xs font-black text-laperla-brown">${unitLabel} ${slotIdx + 1} — <span class="text-laperla-goldDark">${sel.color} (${sel.size})</span></span>
-               <span class="text-[10px] bg-white border border-laperla-border px-2 py-0.5 rounded-full text-neutral-600">القطعة #${slotIdx + 1}</span>
+      if (bundleSelections[0]) {
+        const colNameEl = document.getElementById('modal-color-name');
+        const colDotEl = document.getElementById('modal-color-dot');
+        if (colNameEl) colNameEl.textContent = bundleSelections[0].color;
+        if (colDotEl) colDotEl.style.background = colorToHex(bundleSelections[0].color);
+      }
+
+      box.innerHTML = bundleSelections.map((sel, i) => {
+        const head = multi ? `<div class="kb-slot-title">${unit} ${i + 1}: ${sel.color} (${sel.size})</div>` : '';
+
+        const colorsBlock = (colors.length > 1 || multi)
+          ? `<label class="kb-label">اللون (Couleur) *</label>
+             <div class="kb-chips">
+               ${colors.map(c => {
+                 const on = (c === sel.color);
+                 const availAny = sizes.some(s => isVariantAvailable(currentProduct, c, s));
+                 const availCur = isVariantAvailable(currentProduct, c, sel.size);
+                 const off = !availAny || (!on && !availCur);
+                 return `<button type="button" onclick="onCustomerSelectSlotColor(${i}, '${escAttr(c)}')" class="kb-chip ${on ? 'is-on' : (off ? 'is-off' : '')}">
+                   <span class="kb-dot" style="background:${colorToHex(c)}"></span>
+                   <span>${escHtml(c)}</span>
+                 </button>`;
+               }).join('')}
              </div>`
           : '';
 
-        const colorsHtml = prodColors.map(c => {
-          const isSelected = (c === sel.color);
-          const availInCurrentSize = isVariantAvailable(currentProduct, c, sel.size);
-          const availAnywhere = prodSizes.some(s => isVariantAvailable(currentProduct, c, s));
+        const sizesBlock = `
+          <label class="kb-label">المقاس (Taille) *</label>
+          <div class="kb-sizes">
+            ${sizes.map(s => {
+              const on = (s === sel.size);
+              const avail = isVariantAvailable(currentProduct, sel.color, s);
+              return `<button type="button" onclick="onCustomerSelectSlotSize(${i}, '${escAttr(s)}')" class="kb-size ${on && avail ? 'is-on' : (!avail ? 'is-off' : '')}">${escHtml(s)}</button>`;
+            }).join('')}
+          </div>`;
 
-          let cls = "border-2 px-3 py-1.5 rounded-xl text-xs font-black transition flex items-center gap-1.5 ";
-          if (isSelected) {
-            cls += "border-laperla-gold bg-laperla-silk text-laperla-brown shadow-xs";
-          } else if (!availAnywhere || !availInCurrentSize) {
-            cls += "variant-out-of-stock";
-          } else {
-            cls += "border-neutral-300 bg-white text-neutral-700 hover:border-laperla-gold";
-          }
-
-          return `
-            <button type="button" onclick="onCustomerSelectSlotColor(${slotIdx}, '${escAttr(c)}')" class="${cls}">
-              <span class="w-2.5 h-2.5 rounded-full ${isSelected ? 'bg-laperla-gold' : 'bg-neutral-400'} border border-neutral-400"></span>
-              <span>${c}</span>
-            </button>
-          `;
-        }).join('');
-
-        const sizesHtml = prodSizes.map(s => {
-          const isSelected = (s === sel.size);
-          const isAvail = isVariantAvailable(currentProduct, sel.color, s);
-
-          let cls = "border-2 px-3.5 py-1.5 rounded-xl text-xs font-black transition ";
-          if (isSelected && isAvail) {
-            cls += "border-laperla-gold bg-laperla-gold text-black shadow-xs";
-          } else if (!isAvail) {
-            cls += "variant-out-of-stock cursor-pointer";
-          } else {
-            cls += "border-neutral-300 bg-white text-neutral-800 hover:border-laperla-gold";
-          }
-
-          return `
-            <button type="button" onclick="onCustomerSelectSlotSize(${slotIdx}, '${escAttr(s)}')" class="${cls}">
-              ${s}
-            </button>
-          `;
-        }).join('');
-
-        return `
-          <div class="${isMulti ? 'bg-laperla-cream/60 border border-laperla-border rounded-2xl p-3' : ''} space-y-2.5">
-            ${slotHeader}
-            <div>
-              <label class="block text-neutral-800 mb-1 font-black text-[11px]">اللون (Couleur) *</label>
-              <div class="flex flex-wrap gap-1.5">${colorsHtml}</div>
-            </div>
-            <div>
-              <label class="block text-neutral-800 mb-1 font-black text-[11px]">المقاس (Taille) *</label>
-              <div class="flex flex-wrap gap-1.5">${sizesHtml}</div>
-            </div>
-          </div>
-        `;
+        return `<div class="${multi ? 'kb-slot' : ''}">${head}${colorsBlock}${sizesBlock}</div>`;
       }).join('');
 
       const allValid = bundleSelections.every(sel => isVariantAvailable(currentProduct, sel.color, sel.size));
@@ -1735,11 +1745,11 @@
       if (!allValid) {
         submitBtn.disabled = true;
         submitBtn.classList.add('opacity-50', 'cursor-not-allowed');
-        submitBtn.innerHTML = `⚠️ أحد المقاسات المختارة غير متوفر`;
+        submitBtn.innerHTML = `<span>⚠️ أحد المقاسات المختارة غير متوفر</span>`;
       } else {
         submitBtn.disabled = false;
         submitBtn.classList.remove('opacity-50', 'cursor-not-allowed');
-        submitBtn.innerHTML = `<i data-lucide="check-circle" class="w-5 h-5"></i> تأكيد حجز الطلبية الآن (الدفع عند الاستلام)`;
+        submitBtn.innerHTML = `<span>تأكيد حجز الطلبية الآن (الدفع عند الاستلام)</span><i data-lucide="check-circle" class="w-5 h-5 shrink-0"></i>`;
       }
       lucide.createIcons();
     }
@@ -1820,6 +1830,8 @@
       document.getElementById('modal-price').textContent = `${parseInt(currentProduct.price).toLocaleString('ar-DZ')} دج`;
       document.getElementById('modal-old-price').textContent = currentProduct.oldPrice || '';
       document.getElementById('modal-description').textContent = currentProduct.description || '';
+      document.getElementById('modal-color-name').textContent = initialPair.color;
+      document.getElementById('modal-color-dot').style.background = colorToHex(initialPair.color);
 
       const discBadge = document.getElementById('modal-discount-badge');
       const discountPct = parseInt(currentProduct.discountPct) || 0;
@@ -1839,13 +1851,18 @@
         'https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&q=80&w=800'
       ];
 
+      const thumbEl = document.getElementById('modal-thumb');
+      if (thumbEl) thumbEl.src = imagesList[0];
+
       renderModalImageGallery(imagesList, 0);
       if (!currentProduct.fullLoaded) {
         const pid = currentProduct.id;
         ensureFullProduct(pid).then(full => {
           if (!full || !currentProduct || currentProduct.id != pid) return;
           currentProduct = full;
-          renderModalImageGallery(full.images.length ? full.images : imagesList, selectedImageIndex);
+          const imgs = full.images.length ? full.images : imagesList;
+          if (thumbEl) thumbEl.src = imgs[0];
+          renderModalImageGallery(imgs, selectedImageIndex);
           renderModalProductReviews(full.reviewImages || []);
         });
       }
@@ -2037,7 +2054,7 @@
 
       const submitBtn = document.getElementById('submit-order-btn');
       submitBtn.disabled = true;
-      submitBtn.innerText = "جاري التحقق وتثبيت الحجز...";
+      submitBtn.innerHTML = `<span>جاري التحقق وتثبيت الحجز...</span>`;
 
       const name = document.getElementById('order-name').value.trim();
       const wilayaSelect = document.getElementById('order-wilaya');
@@ -2154,7 +2171,7 @@
       closeProductModal();
       document.getElementById('order-form').reset();
       submitBtn.disabled = false;
-      submitBtn.innerText = "تأكيد حجز الطلبية الآن (الدفع عند الاستلام)";
+      submitBtn.innerHTML = `<span>تأكيد حجز الطلبية الآن (الدفع عند الاستلام)</span><i data-lucide="check-circle" class="w-5 h-5 shrink-0"></i>`;
 
       document.getElementById('thank-cust-name').textContent = name;
       document.getElementById('thank-order-id').textContent = orderId;
@@ -2335,7 +2352,6 @@
         });
       }
 
-      // ترتيب حسب الساعة والدقيقة لطلبيات اليوم والأمس (أو الأحدث للأقدم لكل الطلبيات)
       const sortedOrders = [...filteredOrders].sort((a, b) => {
         const ta = a.createdAt || 0;
         const tb = b.createdAt || 0;
@@ -3273,4 +3289,4 @@
     }
   </script>
 </body>
-</html
+</html>
