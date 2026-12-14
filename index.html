@@ -159,6 +159,11 @@
     .kb-page::after{left:0}
     .kb-close{display:flex;justify-content:flex-start;margin-bottom:6px}
     .kb-close button{background:#F7EDE0;border:1.5px solid #DFC9A6;border-radius:999px;padding:5px;color:#4A2E18}
+    .kb-promo{background:#FFF7EA;border:1.5px solid #EA8C16;border-radius:14px;padding:10px 12px;margin-bottom:10px;text-align:center}
+    .kb-promo-title{font-size:14px;font-weight:900;color:#B82914;line-height:1.5}
+    .kb-promo-sub{font-size:12px;font-weight:800;color:#3B2A1A;margin-top:2px;line-height:1.5}
+    .kb-promo-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:8px}
+    .kb-promo-chips span{background:#fff;border:1px solid #DFC9A6;border-radius:999px;padding:3px 10px;font-size:11px;font-weight:800;color:#2B1A0E}
     .kb-card{display:flex;align-items:center;gap:10px;background:#FFFFFF;border:1.5px solid #E5D4B7;border-radius:14px;padding:10px;box-shadow:0 3px 10px rgba(74,46,24,.06)}
     .kb-card img{width:68px;height:76px;object-fit:cover;object-position:top;border-radius:10px;border:1.5px solid #E5D4B7;flex-shrink:0;cursor:pointer}
     .kb-card h2{font-size:15px;font-weight:800;color:#2B1A0E;line-height:1.35}
@@ -450,6 +455,13 @@
     <div class="kb-page">
       <div class="kb-close">
         <button type="button" onclick="closeProductModal()" aria-label="إغلاق"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+
+      <!-- شريط مطابقة الإعلان (يتطابق مع نص إعلان فيسبوك) -->
+      <div id="ad-match-banner" class="kb-promo hidden">
+        <div id="ad-match-title" class="kb-promo-title"></div>
+        <div id="ad-match-sub" class="kb-promo-sub"></div>
+        <div id="ad-match-chips" class="kb-promo-chips"></div>
       </div>
 
       <!-- بطاقة المنتج -->
@@ -1809,9 +1821,30 @@
       return unitPrice * selectedBundleQty;
     }
 
+    // مطابقة الإعلان مع صفحة الشراء: نفس كلمات الإعلان تظهر أعلى النافذة
+    const AD_MATCH = {
+      'ae19bf5b-015d-4bc8-b5a8-cbb3116debcd': {
+        title: 'يناير جاي والحفلة تحب طلة تبان ✨',
+        sub: 'قفطان قبائلي من la Pérla بقماش مازيراتي فخم',
+        chips: ['الأبيض الملكي والأسود الفخم', 'المقاسات من 38 إلى 50', 'تخفيض نهاية السنة', 'التوصيل لكل الولايات']
+      }
+    };
+
+    function applyAdMatch(prodId) {
+      const banner = document.getElementById('ad-match-banner');
+      if (!banner) return;
+      const m = AD_MATCH[String(prodId)];
+      if (!m) { banner.classList.add('hidden'); return; }
+      document.getElementById('ad-match-title').textContent = m.title;
+      document.getElementById('ad-match-sub').textContent = m.sub;
+      document.getElementById('ad-match-chips').innerHTML = m.chips.map(c => `<span>${c}</span>`).join('');
+      banner.classList.remove('hidden');
+    }
+
     function openProductModal(productId) {
       currentProduct = liveProducts.find(p => p.id == productId);
       if (!currentProduct) return;
+      applyAdMatch(currentProduct.id);
 
       selectedImageIndex = 0;
       selectedBundleQty = 1;
@@ -1867,7 +1900,8 @@
         currency: 'DZD'
       });
 
-      trackCheckoutForCurrentSelection(1);
+      // InitiateCheckout لم يعد يُرسل عند فتح النافذة، بل عند أول تفاعل فعلي مع الطلب
+      checkoutTrackedFor = null;
 
       const modal = document.getElementById('product-modal');
       modal.classList.remove('hidden');
@@ -2013,8 +2047,22 @@
       }, orderId);
     }
 
+    // يُرسل InitiateCheckout مرة واحدة فقط لكل فتح لنافذة المنتج
+    var checkoutTrackedFor = null;
+
+    // أول تفاعل مع نموذج الطلب (نقر على حقل أو اختيار) = بدء الطلب فعلاً
+    document.addEventListener('focusin', (ev) => {
+      const t = ev.target;
+      if (t && t.closest && t.closest('#order-form')) {
+        trackCheckoutForCurrentSelection(selectedBundleQty || 1);
+      }
+    });
+
     function trackCheckoutForCurrentSelection(qty = 1) {
       if (!currentProduct) return;
+      const trackKey = String(currentProduct.id);
+      if (checkoutTrackedFor === trackKey) return;
+      checkoutTrackedFor = trackKey;
       const itemsPrice = getCurrentBundleItemsPrice();
       const titleWithBundle = qty > 1
         ? `${currentProduct.title} [باقة ${qty} قطع]`
