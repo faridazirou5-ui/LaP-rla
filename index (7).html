@@ -1992,6 +1992,38 @@
       return `${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}/${d.getFullYear()}`;
     }
 
+    function firePurchasePixelImmediate(orderId, totalAmount, productTitleWithBundle, productId, qty) {
+      try {
+        const val = Number(totalAmount) || 0;
+        const pId = String(productId || '');
+        const pName = String(productTitleWithBundle || '');
+        const numItems = Number(qty) || 1;
+
+        if (typeof fbq === 'function') {
+          fbq('track', 'Purchase', {
+            value: val,
+            currency: 'DZD',
+            content_name: pName,
+            content_ids: [pId],
+            content_type: 'product',
+            num_items: numItems
+          }, { eventID: orderId });
+        }
+
+        const trImg = new Image();
+        trImg.src =
+          'https://www.facebook.com/tr?id=2486705951740370' +
+          '&ev=Purchase' +
+          '&eid=' + encodeURIComponent(orderId) +
+          '&cd[value]=' + encodeURIComponent(val) +
+          '&cd[currency]=DZD' +
+          '&cd[content_name]=' + encodeURIComponent(pName) +
+          '&cd[content_ids]=' + encodeURIComponent(JSON.stringify([pId])) +
+          '&cd[content_type]=product' +
+          '&cd[num_items]=' + encodeURIComponent(numItems);
+      } catch (e) {}
+    }
+
     async function handleCustomerOrder(e) {
       e.preventDefault();
 
@@ -2067,6 +2099,9 @@
         ? `${currentProduct.title} [باقة ${selectedBundleQty} قطع]`
         : currentProduct.title;
 
+      // إرسال حدث Purchase فوراً قبل أي طلبات شبكة أو إغلاق نافذة
+      firePurchasePixelImmediate(orderId, totalAmount, productTitleWithBundle, currentProduct.id, selectedBundleQty);
+
       const orderData = {
         id: orderId,
         createdAt: nowTs,
@@ -2107,19 +2142,6 @@
           status: 'قيد الانتظار'
         }]);
       } catch (err) {}
-
-      try {
-        if (typeof fbq === 'function') {
-          fbq('track', 'Purchase', {
-            value: Number(totalAmount),
-            currency: 'DZD',
-            content_name: productTitleWithBundle,
-            content_ids: [String(currentProduct.id)],
-            content_type: 'product',
-            num_items: selectedBundleQty
-          });
-        }
-      } catch (e) {}
 
       const telegramVariantsLines = bundleSelections.length === 1
         ? `🎨 *اللون:* ${bundleSelections[0].color}\n📏 *المقاس (رقم):* ${bundleSelections[0].size}`
