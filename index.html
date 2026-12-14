@@ -1660,6 +1660,7 @@
       renderModalBundleSelector();
       renderModalVariantSlots();
       calculateShippingCost();
+      trackCheckoutForCurrentSelection(qty);
     }
 
     function colorToHex(name) {
@@ -1855,25 +1856,18 @@
       }
       calculateShippingCost();
 
-      if (typeof fbq === 'function') {
-        const numericPrice = Number(currentProduct.price) || 0;
-        const prodIdStr = String(currentProduct.id);
-        fbq('track', 'ViewContent', {
-          content_name: currentProduct.title,
-          content_ids: [prodIdStr],
-          content_type: 'product',
-          value: numericPrice,
-          currency: 'DZD'
-        });
-        fbq('track', 'InitiateCheckout', {
-          content_name: currentProduct.title,
-          content_ids: [prodIdStr],
-          content_type: 'product',
-          num_items: 1,
-          value: numericPrice,
-          currency: 'DZD'
-        });
-      }
+      const numericPrice = Number(currentProduct.price) || 0;
+      const prodIdStr = String(currentProduct.id);
+
+      trackPixelEvent('ViewContent', {
+        content_name: currentProduct.title,
+        content_ids: [prodIdStr],
+        content_type: 'product',
+        value: numericPrice,
+        currency: 'DZD'
+      });
+
+      trackCheckoutForCurrentSelection(1);
 
       const modal = document.getElementById('product-modal');
       modal.classList.remove('hidden');
@@ -1992,36 +1986,48 @@
       return `${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}/${d.getFullYear()}`;
     }
 
-    function firePurchasePixelImmediate(orderId, totalAmount, productTitleWithBundle, productId, qty) {
+    function trackPixelEvent(eventName, params = {}, eventId = null) {
       try {
-        const val = Number(totalAmount) || 0;
-        const pId = String(productId || '');
-        const pName = String(productTitleWithBundle || '');
-        const numItems = Number(qty) || 1;
-
-        if (typeof fbq === 'function') {
-          fbq('track', 'Purchase', {
-            value: val,
-            currency: 'DZD',
-            content_name: pName,
-            content_ids: [pId],
-            content_type: 'product',
-            num_items: numItems
-          }, { eventID: orderId });
+        if (typeof fbq !== 'function' || !eventName) return;
+        if (eventId) {
+          fbq('track', eventName, params, { eventID: String(eventId) });
+        } else {
+          fbq('track', eventName, params);
         }
-
-        const trImg = new Image();
-        trImg.src =
-          'https://www.facebook.com/tr?id=2486705951740370' +
-          '&ev=Purchase' +
-          '&eid=' + encodeURIComponent(orderId) +
-          '&cd[value]=' + encodeURIComponent(val) +
-          '&cd[currency]=DZD' +
-          '&cd[content_name]=' + encodeURIComponent(pName) +
-          '&cd[content_ids]=' + encodeURIComponent(JSON.stringify([pId])) +
-          '&cd[content_type]=product' +
-          '&cd[num_items]=' + encodeURIComponent(numItems);
       } catch (e) {}
+    }
+
+    function firePurchasePixelImmediate(orderId, totalAmount, productTitleWithBundle, productId, qty) {
+      const val = Number(totalAmount) || 0;
+      const pId = String(productId || '');
+      const pName = String(productTitleWithBundle || '');
+      const numItems = Number(qty) || 1;
+
+      trackPixelEvent('Purchase', {
+        value: val,
+        currency: 'DZD',
+        content_name: pName,
+        content_ids: [pId],
+        content_type: 'product',
+        num_items: numItems
+      }, orderId);
+    }
+
+    function trackCheckoutForCurrentSelection(qty = 1) {
+      if (!currentProduct) return;
+      const itemsPrice = getCurrentBundleItemsPrice();
+      const titleWithBundle = qty > 1
+        ? `${currentProduct.title} [باقة ${qty} قطع]`
+        : currentProduct.title;
+
+      trackPixelEvent('InitiateCheckout', {
+        content_name: titleWithBundle,
+        content_ids: [String(currentProduct.id)],
+        content_type: 'product',
+        num_items: Number(qty) || 1,
+        value: Number(itemsPrice) || 0,
+        currency: 'DZD'
+      });
     }
 
     async function handleCustomerOrder(e) {
