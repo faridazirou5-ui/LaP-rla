@@ -149,19 +149,19 @@
 
     /* ===== صفحة الشراء – تصميم قبائلي ===== */
     .kb-modal{background:#FFFFFF}
-    .kb-page{position:relative;max-width:480px;min-height:100%;margin:0 auto;padding:12px 30px 24px;background:#FFFFFF;overflow-x:hidden}
+    .kb-page{position:relative;max-width:480px;min-height:100%;margin:0 auto;padding:12px 18px 24px;background:#FFFFFF;overflow-x:hidden}
     .kb-page::before,.kb-page::after{
-      content:"";position:absolute;top:0;bottom:0;width:22px;pointer-events:none;
-      background-repeat:repeat-y;background-size:22px 35px;
+      content:"";position:absolute;top:0;bottom:0;width:11px;pointer-events:none;opacity:.55;
+      background-repeat:repeat-y;background-size:11px 17.5px;
       background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='44' viewBox='0 0 28 44'%3E%3Crect width='28' height='44' fill='%23FFFFFF'/%3E%3Cpath d='M6 0L0 11L6 22L0 33L6 44Z' fill='%23EA8C16' stroke='%232B1408' stroke-width='0.9'/%3E%3Cpath d='M6 4.5L2.3 11L6 17.5Z M6 26.5L2.3 33L6 39.5Z' fill='%23B82914'/%3E%3Crect x='6' y='0' width='3' height='44' fill='%23FFF3D6'/%3E%3Cline x1='6' y1='0' x2='6' y2='44' stroke='%232B1408' stroke-width='0.8'/%3E%3Cline x1='9' y1='0' x2='9' y2='44' stroke='%239E2513' stroke-width='0.9'/%3E%3Crect x='9' y='0' width='10' height='44' fill='%232B1408'/%3E%3Cpath d='M9 0h2l-2 4z M19 0h-2l2 4z M9 22l2-4v8z M19 22l-2-4v8z M9 44h2l-2-4z M19 44h-2l2-4z' fill='%23F2B632'/%3E%3Cpath d='M14 1L18.6 11L14 21L9.4 11Z M14 23L18.6 33L14 43L9.4 33Z' fill='%23EA8C16' stroke='%23FFF3D6' stroke-width='0.6'/%3E%3Cpath d='M14 5L16.8 11L14 17L11.2 11Z M14 27L16.8 33L14 39L11.2 33Z' fill='%23B82914'/%3E%3Cpath d='M14 8.5L15.3 11L14 13.5L12.7 11Z M14 30.5L15.3 33L14 35.5L12.7 33Z' fill='%232B1408'/%3E%3Crect x='19' y='0' width='3' height='44' fill='%23FFF3D6'/%3E%3Cline x1='19' y1='0' x2='19' y2='44' stroke='%239E2513' stroke-width='0.9'/%3E%3Cline x1='22' y1='0' x2='22' y2='44' stroke='%232B1408' stroke-width='0.8'/%3E%3Cpath d='M22 0L28 11L22 22L28 33L22 44Z' fill='%23EA8C16' stroke='%232B1408' stroke-width='0.9'/%3E%3Cpath d='M22 4.5L25.7 11L22 17.5Z M22 26.5L25.7 33L22 39.5Z' fill='%23B82914'/%3E%3C/svg%3E");
     }
     .kb-page::before{right:0;transform:scaleX(-1)}
     .kb-page::after{left:0}
     .kb-close{display:flex;justify-content:flex-start;margin-bottom:6px}
     .kb-close button{background:#F7EDE0;border:1.5px solid #DFC9A6;border-radius:999px;padding:5px;color:#4A2E18}
-    .kb-promo{background:#FFF7EA;border:1.5px solid #EA8C16;border-radius:14px;padding:10px 12px;margin-bottom:10px;text-align:center}
-    .kb-promo-title{font-size:14px;font-weight:900;color:#B82914;line-height:1.5}
-    .kb-promo-sub{font-size:12px;font-weight:800;color:#3B2A1A;margin-top:2px;line-height:1.5}
+    .kb-promo{background:#FFF7EA;border:1.5px solid #EA8C16;border-radius:12px;padding:7px 10px;margin-bottom:8px;text-align:center}
+    .kb-promo-title{font-size:13.5px;font-weight:900;color:#B82914;line-height:1.4}
+    .kb-promo-sub{font-size:11.5px;font-weight:800;color:#3B2A1A;margin-top:1px;line-height:1.45}
     .kb-promo-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:8px}
     .kb-promo-chips span{background:#fff;border:1px solid #DFC9A6;border-radius:999px;padding:3px 10px;font-size:11px;font-weight:800;color:#2B1A0E}
     .kb-card{display:flex;align-items:center;gap:10px;background:#FFFFFF;border:1.5px solid #E5D4B7;border-radius:14px;padding:10px;box-shadow:0 3px 10px rgba(74,46,24,.06)}
@@ -174,7 +174,8 @@
     .kb-pill{display:inline-flex;align-items:center;gap:6px;background:#F7EDE0;border:1px solid #DFC9A6;border-radius:8px;padding:3px 9px;font-size:12px;font-weight:800;color:#3B2A1A;margin-top:3px}
     .kb-dot{width:12px;height:12px;border-radius:50%;display:inline-block;border:1px solid rgba(0,0,0,.15);flex-shrink:0}
     .kb-label{display:block;font-size:13px;font-weight:800;color:#2B1A0E;margin:10px 0 6px}
-    .kb-sizes,.kb-chips{display:flex;flex-wrap:wrap;gap:6px}
+    .kb-chips{display:flex;flex-wrap:wrap;gap:6px}
+    .kb-sizes{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
     .kb-size{min-width:46px;padding:6px 10px;border:1.5px solid #DFC9A6;border-radius:10px;background:#F7EDE0;font-size:14px;font-weight:800;color:#2B1A0E;text-align:center}
     .kb-chip{display:inline-flex;align-items:center;gap:5px;padding:6px 10px;border:1.5px solid #DFC9A6;border-radius:10px;background:#F7EDE0;font-size:12px;font-weight:800;color:#2B1A0E}
     .kb-size.is-on,.kb-chip.is-on{background:#E07B00;border-color:#C56800;color:#FFFFFF;box-shadow:0 2px 6px rgba(224,123,0,.28)}
@@ -205,9 +206,9 @@
     .kb-btn:active{transform:translateY(2px);box-shadow:0 2px 0 #0F7A30}
     .kb-gallery{margin-top:20px}
     @media (max-width:380px){
-      .kb-page{padding:10px 24px 22px}
-      .kb-page::before,.kb-page::after{width:18px;background-size:18px 29px}
-      .kb-size{min-width:42px;font-size:13px;padding:5px 8px}
+      .kb-page{padding:10px 16px 22px}
+      .kb-page::before,.kb-page::after{width:9px;background-size:9px 14px}
+      .kb-size{min-width:0;font-size:13px;padding:5px 8px}
       .kb-ship{font-size:11.5px;padding:9px 8px}
       .kb-btn{font-size:13px}
     }
@@ -461,7 +462,6 @@
       <div id="ad-match-banner" class="kb-promo hidden">
         <div id="ad-match-title" class="kb-promo-title"></div>
         <div id="ad-match-sub" class="kb-promo-sub"></div>
-        <div id="ad-match-chips" class="kb-promo-chips"></div>
       </div>
 
       <!-- بطاقة المنتج -->
@@ -474,7 +474,8 @@
             <span id="modal-old-price" class="kb-old-price"></span>
             <span id="modal-discount-badge" class="hidden bg-rose-600 text-white text-[10px] font-black px-2 py-0.5 rounded-full"></span>
           </div>
-          <div class="flex items-center flex-wrap gap-1.5 mt-0.5">
+          <!-- أخفيت النجوم الثابتة وشارة اللون (مكررة مع أزرار اللون)؛ العناصر باقية لأن الكود يكتب فيها -->
+          <div style="display:none">
             <div class="kb-stars" style="margin:0;font-size:12px">★★★★★</div>
             <span class="kb-pill" style="margin-top:0"><span id="modal-color-dot" class="kb-dot" style="background:#1E2A78"></span><span>اللون: <span id="modal-color-name"></span></span></span>
           </div>
@@ -1825,8 +1826,7 @@
     const AD_MATCH = {
       'ae19bf5b-015d-4bc8-b5a8-cbb3116debcd': {
         title: 'يناير جاي والحفلة تحب طلة تبان ✨',
-        sub: 'قفطان قبائلي من la Pérla بقماش مازيراتي فخم',
-        chips: ['الأبيض الملكي والأسود الفخم', 'المقاسات من 38 إلى 50', 'تخفيض نهاية السنة', 'التوصيل لكل الولايات']
+        sub: 'قفطان قبائلي من la Pérla بقماش مازيراتي فخم · تخفيض نهاية السنة والتوصيل لكل الولايات'
       }
     };
 
@@ -1837,7 +1837,6 @@
       if (!m) { banner.classList.add('hidden'); return; }
       document.getElementById('ad-match-title').textContent = m.title;
       document.getElementById('ad-match-sub').textContent = m.sub;
-      document.getElementById('ad-match-chips').innerHTML = m.chips.map(c => `<span>${c}</span>`).join('');
       banner.classList.remove('hidden');
     }
 
