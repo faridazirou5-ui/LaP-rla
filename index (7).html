@@ -2108,16 +2108,18 @@
         }]);
       } catch (err) {}
 
-      if (typeof fbq === 'function') {
-        fbq('track', 'Purchase', {
-          value: Number(totalAmount),
-          currency: 'DZD',
-          content_name: productTitleWithBundle,
-          content_ids: [String(currentProduct.id)],
-          content_type: 'product',
-          num_items: selectedBundleQty
-        }, { eventID: orderId });
-      }
+      try {
+        if (typeof fbq === 'function') {
+          fbq('track', 'Purchase', {
+            value: Number(totalAmount),
+            currency: 'DZD',
+            content_name: productTitleWithBundle,
+            content_ids: [String(currentProduct.id)],
+            content_type: 'product',
+            num_items: selectedBundleQty
+          });
+        }
+      } catch (e) {}
 
       const telegramVariantsLines = bundleSelections.length === 1
         ? `🎨 *اللون:* ${bundleSelections[0].color}\n📏 *المقاس (رقم):* ${bundleSelections[0].size}`
