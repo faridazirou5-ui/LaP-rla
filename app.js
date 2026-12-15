@@ -352,8 +352,8 @@
 
         return `
         <div class="bg-white border border-laperla-border rounded-2xl group hover:shadow-xl transition-all duration-300 flex flex-col overflow-hidden">
-          <div class="relative aspect-[3/4] overflow-hidden bg-neutral-100 cursor-pointer" onclick="openProductModal('${prod.id}')">
-            <img src="${coverImg}" alt="${escAttr(prod.title)}${prod.titleFr ? ' - ' + escAttr(prod.titleFr) : ''} | la Pérla" loading="${idx < 4 ? 'eager' : 'lazy'}" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+          <div class="relative aspect-[3/4] overflow-hidden cursor-pointer" style="background:#F7F2EA" onclick="openProductModal('${prod.id}')">
+            <img src="${coverImg}" alt="${escAttr(prod.title)}${prod.titleFr ? ' - ' + escAttr(prod.titleFr) : ''} | la Pérla" loading="${idx < 4 ? 'eager' : 'lazy'}" decoding="async" class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-700">
             ${discountPct > 0
               ? `<span class="absolute top-2 left-2 bg-white/95 border border-rose-500 text-rose-700 text-[11px] sm:text-xs font-black px-2 py-0.5 rounded-md shadow-xs" dir="ltr">-${discountPct}%</span>`
               : (prod.isSale ? `<span class="absolute top-2 left-2 bg-rose-600 text-white text-[10px] font-black px-2 py-0.5 rounded-md shadow">Promo</span>` : '')
