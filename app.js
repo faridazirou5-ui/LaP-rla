@@ -497,7 +497,7 @@
 
       section.classList.remove('hidden');
       grid.innerHTML = reviewImgs.slice(0, 3).map((src, idx) => `
-        <div onclick="openReviewLightbox('${src}')" class="relative aspect-[3/4] rounded-xl overflow-hidden border border-[#E5D4B7] hover:border-[#E07B00] cursor-pointer bg-white shadow-sm group transition">
+        <div onclick="openReviewLightbox('${src}')" class="relative aspect-[3/4] rounded-xl overflow-hidden border border-[#ECECEC] cursor-pointer bg-white shadow-sm group transition">
           <img src="${src}" alt="رأي زبونة رقم ${idx + 1}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
           <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/30 to-transparent p-1.5 flex items-center justify-between text-white text-[10px] font-bold">
             <span>رأي #${idx + 1}</span>
@@ -576,10 +576,10 @@
         const isChecked = (selectedBundleQty === opt.qty);
         return `
           <div onclick="selectBundleQuantity(${opt.qty})"
-               class="relative cursor-pointer border-[1.5px] rounded-xl p-2.5 transition flex items-center justify-between ${isChecked ? 'border-[#E07B00] bg-[#F2DEC0] shadow-sm' : 'border-[#DFC9A6] bg-[#F7EDE0] hover:border-[#E07B00]'}">
-            ${opt.badge ? `<span class="absolute -top-2 left-3 bg-rose-600 text-white text-[9.5px] font-black px-2 py-0.5 rounded-full shadow-xs">${opt.badge}</span>` : ''}
+               class="relative cursor-pointer border-[1.5px] rounded-xl p-2.5 transition flex items-center justify-between ${isChecked ? 'border-[#2B1A0E] bg-[#FAF7F3]' : 'border-[#DADADA] bg-white'}">
+            ${opt.badge ? `<span class="absolute -top-2 left-3 bg-[#4A2E18] text-white text-[9.5px] font-black px-2 py-0.5 rounded-full shadow-xs">${opt.badge}</span>` : ''}
             <div class="flex items-center gap-2.5">
-              <span class="w-4 h-4 rounded-full border-[1.5px] flex items-center justify-center ${isChecked ? 'border-[#E07B00] bg-[#E07B00]' : 'border-neutral-400'}">
+              <span class="w-4 h-4 rounded-full border-[1.5px] flex items-center justify-center ${isChecked ? 'border-[#2B1A0E] bg-[#2B1A0E]' : 'border-neutral-400'}">
                 ${isChecked ? '<span class="w-1.5 h-1.5 rounded-full bg-white"></span>' : ''}
               </span>
               <div>
@@ -857,7 +857,7 @@
       document.getElementById('modal-photo-counter').textContent = `صورة ${activeIndex + 1} من ${images.length}`;
 
       document.getElementById('modal-thumbnails').innerHTML = images.map((imgSrc, idx) => `
-        <div onclick="switchModalGalleryImage(${idx})" class="aspect-square rounded-xl border-2 cursor-pointer overflow-hidden transition ${idx === activeIndex ? 'border-[#E07B00] ring-2 ring-amber-200' : 'border-[#E5D4B7] opacity-65 hover:opacity-100'}">
+        <div onclick="switchModalGalleryImage(${idx})" class="aspect-square rounded-xl border-2 cursor-pointer overflow-hidden transition ${idx === activeIndex ? 'border-[#2B1A0E]' : 'border-[#ECECEC] opacity-65 hover:opacity-100'}">
           <img src="${imgSrc}" alt="صورة مصغرة للقطعة" loading="lazy" class="w-full h-full object-cover">
         </div>
       `).join('');
