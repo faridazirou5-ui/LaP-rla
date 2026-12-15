@@ -1,7 +1,7 @@
 // la Pérla – تسجيل الطلبيات من جيهة السيرفر (Vercel Function)
 // المفاتيح السرية تتحط في Vercel > Settings > Environment Variables، ماشي في كود الصفحة:
 //   SUPABASE_URL          https://duwazuxedzussasjphqe.supabase.co
-//   SUPABASE_SECRET_KEY   المفتاح السري (secret / service_role) تاع Supabase
+//   SUPABASE_SECRET_KEY   (اختياري) المفتاح السري تاع Supabase. بلا بيه يستعمل المفتاح العام + قاعدة insert برك
 //   TELEGRAM_BOT_TOKEN    التوكن الجديد تاع البوت (من BotFather)
 //   TELEGRAM_CHAT_ID      رقم الشات اللي توصلو فيه الطلبيات
 
@@ -48,8 +48,9 @@ module.exports = async function handler(req, res) {
     return res.json({ ok: false, error: 'method_not_allowed' });
   }
 
-  const SUPABASE_URL = process.env.SUPABASE_URL;
-  const SUPABASE_SECRET_KEY = process.env.SUPABASE_SECRET_KEY;
+  const SUPABASE_URL = process.env.SUPABASE_URL || 'https://duwazuxedzussasjphqe.supabase.co';
+  // المفتاح العام يكفي: قاعدة RLS تخلي الزوار يزيدو طلبية برك، ما يقدروش يقراو ولا يمسحو
+  const SUPABASE_SECRET_KEY = process.env.SUPABASE_SECRET_KEY || 'sb_publishable_OXs_iWjYnTZW6mSI7LeN8Q_jQQ7r5aC';
   const TG_TOKEN = process.env.TELEGRAM_BOT_TOKEN;
   const TG_CHAT = process.env.TELEGRAM_CHAT_ID;
   if (!SUPABASE_URL || !SUPABASE_SECRET_KEY) {
