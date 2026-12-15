@@ -4,7 +4,10 @@
 //   SUPABASE_SECRET_KEY   (اختياري) المفتاح السري تاع Supabase. بلا بيه يستعمل المفتاح العام + قاعدة insert برك
 //   TELEGRAM_BOT_TOKEN    التوكن الجديد تاع البوت (من BotFather)
 //   TELEGRAM_CHAT_ID      رقم الشات اللي توصلو فيه الطلبيات
+//   META_CAPI_TOKEN       (اختياري) رمز Conversions API تاع البيكسل: يبعت حدث Purchase من السيرفر
 
+const crypto = require('crypto');
+const META_PIXEL_ID = '2486705951740370';
 const recentByIp = new Map(); // حماية بسيطة من التكرار (best effort)
 
 function clean(v, max = 200) {
@@ -39,6 +42,66 @@ function readBody(req) {
     req.on('end', () => { try { resolve(JSON.parse(data || '{}')); } catch (e) { resolve({}); } });
     req.on('error', () => resolve({}));
   });
+}
+
+function sha256(v) {
+  return crypto.createHash('sha256').update(String(v).trim().toLowerCase()).digest('hex');
+}
+
+function readCookie(req, name) {
+  const m = String(req.headers.cookie || '').match(new RegExp('(?:^|;\\s*)' + name + '=([^;]+)'));
+  return m ? decodeURIComponent(m[1]) : '';
+}
+
+// حدث Purchase من السيرفر (Conversions API) بنفس event_id تاع البيكسل، باش Meta تحسبو مرة وحدة
+async function sendCapiPurchase(req, { orderId, phone, name, wilayaName, total, productId, productTitle, qty, ip }) {
+  const token = process.env.META_CAPI_TOKEN;
+  if (!token) return false;
+  const userData = {
+    ph: [sha256('213' + phone.replace(/^0/, ''))],
+    country: [sha256('dz')],
+    client_user_agent: String(req.headers['user-agent'] || '').slice(0, 400)
+  };
+  const first = String(name).split(/\s+/)[0];
+  if (first) userData.fn = [sha256(first)];
+  if (wilayaName) userData.st = [sha256(wilayaName)];
+  if (ip && ip !== 'unknown') userData.client_ip_address = ip;
+  const fbp = readCookie(req, '_fbp');
+  const fbc = readCookie(req, '_fbc');
+  if (fbp) userData.fbp = fbp;
+  if (fbc) userData.fbc = fbc;
+  const payload = {
+    data: [{
+      event_name: 'Purchase',
+      event_time: Math.floor(Date.now() / 1000),
+      event_id: orderId,
+      action_source: 'website',
+      event_source_url: String(req.headers.referer || 'https://lap-rla.vercel.app/').slice(0, 500),
+      user_data: userData,
+      custom_data: {
+        value: total,
+        currency: 'DZD',
+        content_ids: productId ? [String(productId)] : [],
+        content_name: productTitle,
+        content_type: 'product',
+        num_items: qty
+      }
+    }]
+  };
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 3000);
+  try {
+    const r = await fetch(`https://graph.facebook.com/v21.0/${META_PIXEL_ID}/events?access_token=${encodeURIComponent(token)}`, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload), signal: ctrl.signal
+    });
+    if (!r.ok) console.error('capi failed', r.status, await r.text());
+    return r.ok;
+  } catch (e) {
+    console.error('capi error', e && e.name);
+    return false;
+  } finally {
+    clearTimeout(timer);
+  }
 }
 
 module.exports = async function handler(req, res) {
@@ -173,5 +236,15 @@ module.exports = async function handler(req, res) {
     res.statusCode = 502;
     return res.json({ ok: false, error: 'not_saved' });
   }
+
+  // 3) حدث الشراء لـ Meta من السيرفر (ما يحبسش الطلبية إذا فشل)
+  await sendCapiPurchase(req, {
+    orderId, phone, name, wilayaName, total,
+    productId: clean(b.productId, 60),
+    productTitle: productTitleWithBundle,
+    qty: Math.max(1, parseInt(b.bundleQty, 10) || 1),
+    ip
+  });
+
   return res.json({ ok: true, orderId });
 };
