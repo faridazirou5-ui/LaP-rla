@@ -1,0 +1,176 @@
+// la Pérla – تسجيل الطلبيات من جيهة السيرفر (Vercel Function)
+// المفاتيح السرية تتحط في Vercel > Settings > Environment Variables، ماشي في كود الصفحة:
+//   SUPABASE_URL          https://duwazuxedzussasjphqe.supabase.co
+//   SUPABASE_SECRET_KEY   المفتاح السري (secret / service_role) تاع Supabase
+//   TELEGRAM_BOT_TOKEN    التوكن الجديد تاع البوت (من BotFather)
+//   TELEGRAM_CHAT_ID      رقم الشات اللي توصلو فيه الطلبيات
+
+const recentByIp = new Map(); // حماية بسيطة من التكرار (best effort)
+
+function clean(v, max = 200) {
+  return String(v == null ? '' : v).replace(/[\u0000-\u001f\u007f]/g, ' ').trim().slice(0, max);
+}
+
+function escHtml(s) {
+  return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
+function encodeOrderMetadataToAddress(baseAddress, meta) {
+  const cleanBase = String(baseAddress || '').split('||META:')[0].trim();
+  const safeMeta = {
+    product: meta.product || '',
+    color: meta.color || '',
+    size: meta.size || '',
+    total: parseInt(meta.total) || 0,
+    shippingType: meta.shippingType || 'توصيل للمنزل',
+    notes: meta.notes || ''
+  };
+  return `${cleanBase}||META:${JSON.stringify(safeMeta)}`;
+}
+
+function readBody(req) {
+  if (req.body && typeof req.body === 'object') return Promise.resolve(req.body);
+  if (typeof req.body === 'string') {
+    try { return Promise.resolve(JSON.parse(req.body)); } catch (e) { return Promise.resolve({}); }
+  }
+  return new Promise((resolve) => {
+    let data = '';
+    req.on('data', (c) => { data += c; if (data.length > 20000) req.destroy(); });
+    req.on('end', () => { try { resolve(JSON.parse(data || '{}')); } catch (e) { resolve({}); } });
+    req.on('error', () => resolve({}));
+  });
+}
+
+module.exports = async function handler(req, res) {
+  res.setHeader('Cache-Control', 'no-store');
+  if (req.method !== 'POST') {
+    res.statusCode = 405;
+    return res.json({ ok: false, error: 'method_not_allowed' });
+  }
+
+  const SUPABASE_URL = process.env.SUPABASE_URL;
+  const SUPABASE_SECRET_KEY = process.env.SUPABASE_SECRET_KEY;
+  const TG_TOKEN = process.env.TELEGRAM_BOT_TOKEN;
+  const TG_CHAT = process.env.TELEGRAM_CHAT_ID;
+  if (!SUPABASE_URL || !SUPABASE_SECRET_KEY) {
+    res.statusCode = 500;
+    return res.json({ ok: false, error: 'server_not_configured' });
+  }
+
+  const b = await readBody(req);
+
+  // فخ الروبوتات
+  if (b.website) return res.json({ ok: true, orderId: clean(b.orderId, 20) });
+
+  const name = clean(b.name, 80);
+  const phone = clean(b.phone, 20).replace(/[^0-9]/g, '');
+  const wilayaCode = parseInt(b.wilayaCode, 10);
+  const wilayaName = clean(b.wilayaName, 60);
+  const commune = clean(b.commune, 80) || 'المركز';
+  const shippingType = clean(b.shippingType, 40) || 'توصيل للمنزل';
+  const productTitle = clean(b.productTitle, 150);
+  const productTitleWithBundle = clean(b.productTitleWithBundle, 180) || productTitle;
+  const variantsDetailText = clean(b.variantsDetailText, 400);
+  const colorSummary = clean(b.colorSummary, 200);
+  const sizeSummary = clean(b.sizeSummary, 200);
+  const total = Math.round(Number(b.total) || 0);
+  let orderId = clean(b.orderId, 20);
+  if (!/^LP-\d{6}$/.test(orderId)) orderId = 'LP-' + Math.floor(100000 + Math.random() * 900000);
+  const variants = Array.isArray(b.variants) ? b.variants.slice(0, 5).map(v => ({ color: clean(v && v.color, 40), size: clean(v && v.size, 20) })) : [];
+
+  if (!name || name.length < 2 || !/^(05|06|07)\d{8}$/.test(phone) || /^0[567](\d)\1{7}$/.test(phone)
+      || !(wilayaCode >= 1 && wilayaCode <= 69) || !productTitle || !(total > 0 && total < 10000000)) {
+    res.statusCode = 400;
+    return res.json({ ok: false, error: 'invalid_order' });
+  }
+
+  // نفس الرقم ما يقدرش يبعت بزاف طلبيات في دقيقة
+  const ip = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() || 'unknown';
+  const key = ip + '|' + phone;
+  const now = Date.now();
+  const last = recentByIp.get(key);
+  if (last && now - last < 30000) {
+    return res.json({ ok: true, orderId, duplicate: true });
+  }
+  recentByIp.set(key, now);
+  if (recentByIp.size > 5000) recentByIp.clear();
+
+  // 1) تسجيل الطلبية في Supabase بالمفتاح السري (من السيرفر برك)
+  const headers = {
+    apikey: SUPABASE_SECRET_KEY,
+    'Content-Type': 'application/json',
+    Prefer: 'return=minimal'
+  };
+  if (SUPABASE_SECRET_KEY.startsWith('eyJ')) headers.Authorization = `Bearer ${SUPABASE_SECRET_KEY}`;
+
+  const row = {
+    order_number: orderId,
+    customer_name: `${name} (${variantsDetailText})`,
+    phone,
+    wilaya_code: wilayaCode,
+    wilaya_name: wilayaName,
+    commune,
+    address: encodeOrderMetadataToAddress(`${shippingType} - ${commune}`, {
+      product: productTitleWithBundle,
+      color: colorSummary,
+      size: sizeSummary,
+      total,
+      shippingType,
+      notes: ''
+    }),
+    status: 'قيد الانتظار'
+  };
+
+  let saved = false;
+  try {
+    const r = await fetch(`${SUPABASE_URL.replace(/\/$/, '')}/rest/v1/orders`, {
+      method: 'POST', headers, body: JSON.stringify([row])
+    });
+    saved = r.ok;
+    if (!r.ok) console.error('supabase insert failed', r.status, await r.text());
+  } catch (e) {
+    console.error('supabase insert error', e);
+  }
+
+  // 2) إشعار التيليغرام
+  let notified = false;
+  if (TG_TOKEN && TG_CHAT) {
+    const variantLines = variants.length <= 1
+      ? `🎨 <b>اللون:</b> ${escHtml(variants[0] ? variants[0].color : colorSummary)}\n📏 <b>المقاس:</b> ${escHtml(variants[0] ? variants[0].size : sizeSummary)}`
+      : `🎁 <b>العرض:</b> باقة (${variants.length} قطع)\n` + variants.map((v, i) => `   • قطعة ${i + 1}: اللون <b>${escHtml(v.color)}</b> | المقاس <b>${escHtml(v.size)}</b>`).join('\n');
+    const date = new Date().toLocaleString('ar-DZ', { timeZone: 'Africa/Algiers' });
+    const text =
+      `👑 <b>طلب جديد - دار la Pérla</b> 👑\n\n` +
+      `🔖 <b>رقم الطلبية:</b> <code>${escHtml(orderId)}</code>\n` +
+      `👗 <b>القطعة:</b> ${escHtml(productTitle)}\n` +
+      `${variantLines}\n` +
+      `💰 <b>المبلغ الإجمالي:</b> <b>${total.toLocaleString('ar-DZ')} دج</b>\n` +
+      `----------------------------------------\n` +
+      `👤 <b>بيانات الزبونة:</b>\n` +
+      `• الاسم: ${escHtml(name)}\n` +
+      `• الهاتف: <code>${escHtml(phone)}</code>\n` +
+      `• الولاية: ${escHtml(wilayaName)}\n` +
+      `• البلدية: ${escHtml(commune)}\n` +
+      `• خيار التوصيل: ${escHtml(shippingType)}\n` +
+      `----------------------------------------\n` +
+      `🕒 التاريخ: ${escHtml(date)}` +
+      (saved ? '' : `\n\n⚠️ <b>ما تسجلتش في Supabase</b> – سجلها باليد`);
+    try {
+      const t = await fetch(`https://api.telegram.org/bot${TG_TOKEN}/sendMessage`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ chat_id: TG_CHAT, text, parse_mode: 'HTML', disable_web_page_preview: true })
+      });
+      notified = t.ok;
+      if (!t.ok) console.error('telegram failed', t.status, await t.text());
+    } catch (e) {
+      console.error('telegram error', e);
+    }
+  }
+
+  if (!saved && !notified) {
+    res.statusCode = 502;
+    return res.json({ ok: false, error: 'not_saved' });
+  }
+  return res.json({ ok: true, orderId });
+};

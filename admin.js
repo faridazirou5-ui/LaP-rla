@@ -1,1069 +1,13 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>la Pérla | فساتين نسائية راقية وملابس أطفال – توصيل لـ 58 ولاية</title>
-  <meta name="description" content="متجر la Pérla الجزائري لفساتين نسائية وطقم أطفال بأقمشة فاخرة. توصيل لـ 58 ولاية والدفع عند الاستلام مع المعاينة قبل الدفع. اطلبي قطعتك الآن.">
-  <link rel="canonical" href="https://lap-rla.vercel.app/">
 
-  <!-- Open Graph / بطاقات المشاركة لفيسبوك وواتساب -->
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="la Pérla">
-  <meta property="og:locale" content="ar_DZ">
-  <meta property="og:title" content="la Pérla | فساتين نسائية راقية وملابس أطفال – توصيل لـ 58 ولاية">
-  <meta property="og:description" content="تشكيلة فساتين وأطقم بأقمشة فاخرة. توصيل لـ 58 ولاية والدفع عند الاستلام مع المعاينة قبل الدفع.">
-  <meta property="og:url" content="https://lap-rla.vercel.app/">
-  <meta property="og:image" content="https://lap-rla.vercel.app/1.png">
-  <meta name="twitter:card" content="summary_large_image">
-
-  <!-- بيانات منظمة Google Schema JSON-LD للمتجر -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "ClothingStore",
-        "@id": "https://lap-rla.vercel.app/#store",
-        "name": "la Pérla",
-        "slogan": "L'élégance au féminin",
-        "url": "https://lap-rla.vercel.app/",
-        "image": "https://lap-rla.vercel.app/1.png",
-        "telephone": "+213542634573",
-        "areaServed": { "@type": "Country", "name": "Algeria" },
-        "address": { "@type": "PostalAddress", "addressCountry": "DZ" },
-        "sameAs": [
-          "https://www.instagram.com/la_perla2027",
-          "https://www.facebook.com/share/1E3YfXJyKX/",
-          "https://www.tiktok.com/@_perla102"
-        ],
-        "contactPoint": {
-          "@type": "ContactPoint",
-          "telephone": "+213542634573",
-          "contactType": "sales",
-          "availableLanguage": ["ar", "fr"]
-        }
-      },
-      {
-        "@type": "WebSite",
-        "@id": "https://lap-rla.vercel.app/#website",
-        "url": "https://lap-rla.vercel.app/",
-        "name": "la Pérla",
-        "inLanguage": "ar",
-        "publisher": { "@id": "https://lap-rla.vercel.app/#store" }
-      }
-    ]
-  }
-  </script>
-
-  <!-- إعدادات تطبيق الهاتف PWA -->
-  <link rel="manifest" href="manifest.json">
-  <meta name="theme-color" content="#FAF6F0">
-  <script>
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => {
-        navigator.serviceWorker.register('sw.js').catch(err => console.log('SW setup'));
-      });
-    }
-  </script>
-
-  <link rel="preconnect" href="https://images.unsplash.com">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com">
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Playfair+Display:ital,wght@0,600;0,800;1,600&family=Cairo:wght@600;700;800;900&display=swap" rel="stylesheet">
-
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://duwazuxedzussasjphqe.supabase.co" crossorigin>
-  <script defer src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
-  <!-- فيسبوك بيكسل الرسمي -->
-  <script>
-    !function(f,b,e,v,n,t,s)
-    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-    n.queue=[];t=b.createElement(e);t.async=!0;
-    t.src=v;s=b.getElementsByTagName(e)[0];
-    s.parentNode.insertBefore(t,s)}(window, document,'script',
-    'https://connect.facebook.net/en_US/fbevents.js');
-    fbq('init', '2486705951740370');
-    fbq('track', 'PageView');
-  </script>
-  <noscript>
-    <img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=2486705951740370&ev=PageView&noscript=1"/>
-  </noscript>
-
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            laperla: {
-              cream: '#FAF6F0',
-              silk: '#F3ECE2',
-              gold: '#D4AF37',
-              goldDark: '#996515',
-              brown: '#4A2E18',
-              darkText: '#1A1410',
-              border: '#E2D1BE'
-            }
-          },
-          fontFamily: {
-            sans: ['Cairo', 'sans-serif'],
-            cinzel: ['Cinzel', 'serif'],
-            serif: ['Playfair Display', 'serif']
-          }
-        }
-      }
-    }
-  </script>
-
-  <style>
-    body { background-color: #FAF6F0; color: #1A1410; font-family: 'Cairo', sans-serif; font-weight: 600; touch-action: manipulation; }
-    .gold-btn {
-      background: linear-gradient(135deg, #E6C264 0%, #C99E2A 100%);
-      color: #261605;
-      font-weight: 800;
-      box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
-    }
-    .gold-btn:hover {
-      background: linear-gradient(135deg, #F0D07C 0%, #D4AF37 100%);
-      transform: translateY(-1px);
-    }
-    .sr-only-seo { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
-    .size-badge-active {
-      background: #D4AF37 !important;
-      color: #000 !important;
-      border-color: #996515 !important;
-      font-weight: 900;
-    }
-    .variant-out-of-stock {
-      opacity: 0.42;
-      background-color: #f5f5f4 !important;
-      border-color: #d6d3d1 !important;
-      color: #78716c !important;
-      text-decoration: line-through;
-      position: relative;
-    }
-
-    /* ===== صفحة الشراء – تصميم قبائلي ===== */
-    .kb-modal{background:#FFFFFF}
-    .kb-page{position:relative;max-width:480px;min-height:100%;margin:0 auto;padding:12px 30px 24px;background:#FFFFFF;overflow-x:hidden}
-    .kb-page::before,.kb-page::after{
-      content:"";position:absolute;top:0;bottom:0;width:22px;pointer-events:none;
-      background-repeat:repeat-y;background-size:22px 35px;
-      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='44' viewBox='0 0 28 44'%3E%3Crect width='28' height='44' fill='%23FFFFFF'/%3E%3Cpath d='M6 0L0 11L6 22L0 33L6 44Z' fill='%23EA8C16' stroke='%232B1408' stroke-width='0.9'/%3E%3Cpath d='M6 4.5L2.3 11L6 17.5Z M6 26.5L2.3 33L6 39.5Z' fill='%23B82914'/%3E%3Crect x='6' y='0' width='3' height='44' fill='%23FFF3D6'/%3E%3Cline x1='6' y1='0' x2='6' y2='44' stroke='%232B1408' stroke-width='0.8'/%3E%3Cline x1='9' y1='0' x2='9' y2='44' stroke='%239E2513' stroke-width='0.9'/%3E%3Crect x='9' y='0' width='10' height='44' fill='%232B1408'/%3E%3Cpath d='M9 0h2l-2 4z M19 0h-2l2 4z M9 22l2-4v8z M19 22l-2-4v8z M9 44h2l-2-4z M19 44h-2l2-4z' fill='%23F2B632'/%3E%3Cpath d='M14 1L18.6 11L14 21L9.4 11Z M14 23L18.6 33L14 43L9.4 33Z' fill='%23EA8C16' stroke='%23FFF3D6' stroke-width='0.6'/%3E%3Cpath d='M14 5L16.8 11L14 17L11.2 11Z M14 27L16.8 33L14 39L11.2 33Z' fill='%23B82914'/%3E%3Cpath d='M14 8.5L15.3 11L14 13.5L12.7 11Z M14 30.5L15.3 33L14 35.5L12.7 33Z' fill='%232B1408'/%3E%3Crect x='19' y='0' width='3' height='44' fill='%23FFF3D6'/%3E%3Cline x1='19' y1='0' x2='19' y2='44' stroke='%239E2513' stroke-width='0.9'/%3E%3Cline x1='22' y1='0' x2='22' y2='44' stroke='%232B1408' stroke-width='0.8'/%3E%3Cpath d='M22 0L28 11L22 22L28 33L22 44Z' fill='%23EA8C16' stroke='%232B1408' stroke-width='0.9'/%3E%3Cpath d='M22 4.5L25.7 11L22 17.5Z M22 26.5L25.7 33L22 39.5Z' fill='%23B82914'/%3E%3C/svg%3E");
-    }
-    .kb-page::before{right:0;transform:scaleX(-1)}
-    .kb-page::after{left:0}
-    .kb-close{display:flex;justify-content:flex-start;margin-bottom:6px}
-    .kb-close button{background:#F7EDE0;border:1.5px solid #DFC9A6;border-radius:999px;padding:5px;color:#4A2E18}
-    .kb-card{display:flex;align-items:center;gap:10px;background:#FFFFFF;border:1.5px solid #E5D4B7;border-radius:14px;padding:10px;box-shadow:0 3px 10px rgba(74,46,24,.06)}
-    .kb-card img{width:68px;height:76px;object-fit:cover;object-position:top;border-radius:10px;border:1.5px solid #E5D4B7;flex-shrink:0;cursor:pointer}
-    .kb-card h2{font-size:15px;font-weight:800;color:#2B1A0E;line-height:1.35}
-    .kb-price-row{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:3px 0}
-    .kb-price{font-size:15px;font-weight:900;color:#B5361C}
-    .kb-old-price{font-size:11.5px;font-weight:700;color:#9A8A78;text-decoration:line-through}
-    .kb-stars{color:#F08A00;font-size:14px;letter-spacing:1.5px;line-height:1.2;margin:2px 0}
-    .kb-pill{display:inline-flex;align-items:center;gap:6px;background:#F7EDE0;border:1px solid #DFC9A6;border-radius:8px;padding:3px 9px;font-size:12px;font-weight:800;color:#3B2A1A;margin-top:3px}
-    .kb-dot{width:12px;height:12px;border-radius:50%;display:inline-block;border:1px solid rgba(0,0,0,.15);flex-shrink:0}
-    .kb-label{display:block;font-size:13px;font-weight:800;color:#2B1A0E;margin:10px 0 6px}
-    .kb-sizes,.kb-chips{display:flex;flex-wrap:wrap;gap:6px}
-    .kb-size{min-width:46px;padding:6px 10px;border:1.5px solid #DFC9A6;border-radius:10px;background:#F7EDE0;font-size:14px;font-weight:800;color:#2B1A0E;text-align:center}
-    .kb-chip{display:inline-flex;align-items:center;gap:5px;padding:6px 10px;border:1.5px solid #DFC9A6;border-radius:10px;background:#F7EDE0;font-size:12px;font-weight:800;color:#2B1A0E}
-    .kb-size.is-on,.kb-chip.is-on{background:#E07B00;border-color:#C56800;color:#FFFFFF;box-shadow:0 2px 6px rgba(224,123,0,.28)}
-    .kb-size.is-off,.kb-chip.is-off{opacity:.4;text-decoration:line-through;background:#F3F0EC}
-    .kb-slot{background:#FFFFFF;border:1.5px dashed #DFC9A6;border-radius:14px;padding:4px 10px 10px;margin-bottom:8px}
-    .kb-slot-title{font-size:12.5px;font-weight:800;color:#B5361C;margin-top:6px}
-    .kb-hr{border:0;border-top:1px solid #EFE4D2;margin:14px 0 4px}
-    .kb-h3{display:flex;align-items:center;gap:6px;font-size:15px;font-weight:800;color:#4A2E18;margin:8px 0 2px}
-    .kb-input{width:100%;background:#F7EDE0;border:1.5px solid #DFC9A6;border-radius:11px;padding:10px 12px;font-size:13px;font-weight:700;color:#2B1A0E;outline:none}
-    .kb-input:focus{border-color:#E07B00}
-    .kb-input::placeholder{color:#9A8A78;font-size:12.5px}
-    select.kb-input{font-weight:800;padding:10px 8px;font-size:12.5px}
-    .kb-ship-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-    .kb-ship{position:relative;display:flex;align-items:center;justify-content:space-between;gap:6px;background:#F7EDE0;border:1.5px solid #DFC9A6;border-radius:12px;padding:10px;cursor:pointer;font-size:12.5px;font-weight:800;color:#2B1A0E;line-height:1.3}
-    .kb-ship input{position:absolute;opacity:0;pointer-events:none}
-    .kb-radio{width:20px;height:20px;border:1.5px solid #8A7A68;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
-    .kb-radio svg{display:none;width:11px;height:11px}
-    .kb-ship:has(input:checked){border-color:#E07B00;background:#F2DEC0;box-shadow:0 2px 8px rgba(224,123,0,.16)}
-    .kb-ship:has(input:checked) .kb-radio{background:#E07B00;border-color:#E07B00}
-    .kb-ship:has(input:checked) .kb-radio svg{display:block}
-    .kb-sum{position:relative;margin-top:14px;background:#FFFFFF;border:1.5px solid #D9542B;border-radius:14px;padding:22px 12px 12px}
-    .kb-sum-deco{position:absolute;top:-1px;left:50%;transform:translateX(-50%)}
-    .kb-row{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;font-weight:700;color:#3B2A1A;margin-bottom:6px}
-    .kb-row span:last-child{white-space:nowrap;flex-shrink:0}
-    .kb-total{display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:1px solid #EFE4D2;padding-top:8px;margin-top:4px;font-size:15px;font-weight:900;color:#2B1A0E}
-    .kb-total #price-total-summary{color:#C0392B;white-space:nowrap;flex-shrink:0}
-    .kb-btn{width:100%;margin-top:12px;display:flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(180deg,#22B04F,#169A3F);color:#FFFFFF;font-size:14px;font-weight:800;line-height:1.35;border-radius:14px;padding:12px 14px;box-shadow:0 4px 0 #0F7A30,0 6px 14px rgba(22,154,63,.28)}
-    .kb-btn:active{transform:translateY(2px);box-shadow:0 2px 0 #0F7A30}
-    .kb-gallery{margin-top:20px}
-    @media (max-width:380px){
-      .kb-page{padding:10px 24px 22px}
-      .kb-page::before,.kb-page::after{width:18px;background-size:18px 29px}
-      .kb-size{min-width:42px;font-size:13px;padding:5px 8px}
-      .kb-ship{font-size:11.5px;padding:9px 8px}
-      .kb-btn{font-size:13px}
-    }
-  </style>
-</head>
-<body class="selection:bg-laperla-gold selection:text-white">
-
-  <!-- إعدادات المتجر وقاعدة Supabase -->
-  <script>
     const CONFIG = {
       MANAGER_PHONE: "213542634573",
-      ADMIN_PIN: "Farid1994#",
       ADMIN_EMAIL: "faridazirou5@gmail.com",
-      TELEGRAM_BOT_TOKEN: "9009060298:AAEulcwm3lNKSia0QSsxvlI9bHH1cg0b3qI",
-      TELEGRAM_CHAT_ID: "6872953627",
       SUPABASE_URL: "https://duwazuxedzussasjphqe.supabase.co",
       SUPABASE_KEY: "sb_publishable_OXs_iWjYnTZW6mSI7LeN8Q_jQQ7r5aC"
     };
     const db = supabase.createClient(CONFIG.SUPABASE_URL, CONFIG.SUPABASE_KEY);
 
-    /* ================= كود التتبع التلقائي وحماية التكرار ================= */
-    (function trackStoreVisit() {
-      try {
-        const hasTrackedSession = sessionStorage.getItem('laperla_session_logged');
-        if (hasTrackedSession) return;
 
-        const urlParams = new URLSearchParams(window.location.search);
-        const ref = document.referrer.toLowerCase();
-        let source = 'Direct';
-
-        if (urlParams.get('utm_source')) {
-          source = urlParams.get('utm_source');
-        } else if (urlParams.get('ttclid') || ref.includes('tiktok.com')) {
-          source = 'TikTok';
-        } else if (urlParams.get('fbclid') || ref.includes('facebook.com') || ref.includes('fb.com')) {
-          source = 'Facebook';
-        } else if (urlParams.get('igshid') || ref.includes('instagram.com')) {
-          source = 'Instagram';
-        } else if (urlParams.get('gclid') || ref.includes('google.')) {
-          source = 'Google';
-        }
-
-        let sessionId = localStorage.getItem('laperla_vid');
-        if (!sessionId) {
-          sessionId = 'v_' + Math.random().toString(36).substring(2, 10);
-          localStorage.setItem('laperla_vid', sessionId);
-        }
-
-        db.from('store_visits').insert([{
-          source: source,
-          session_id: sessionId,
-          page: window.location.pathname || '/'
-        }]).then(() => {
-          sessionStorage.setItem('laperla_session_logged', 'true');
-        }).catch(() => {});
-      } catch (e) {}
-    })();
-  </script>
-
-  <!-- شريط التحكم العائم الخاص بالمدير -->
-  <div id="admin-floating-switch" class="hidden fixed bottom-6 left-6 z-50 bg-white border-2 border-laperla-gold p-3 shadow-2xl flex items-center gap-3 rounded-2xl">
-    <div class="flex items-center gap-2 px-2 border-l border-neutral-200">
-      <span class="w-3 h-3 rounded-full bg-emerald-500 animate-pulse"></span>
-      <span id="current-mode-label" class="text-xs font-black text-neutral-800">وضع المدير: نشط</span>
-    </div>
-    <button onclick="toggleAdminVisitorView()" class="gold-btn text-xs px-3 py-1.5 rounded-xl flex items-center gap-1.5">
-      <i data-lucide="repeat" class="w-4 h-4"></i>
-      <span id="switch-btn-text">التبديل إلى واجهة الزائر</span>
-    </button>
-    <button onclick="logoutAdmin()" title="خروج نهائي" class="text-neutral-400 hover:text-rose-600 p-1">
-      <i data-lucide="log-out" class="w-4 h-4"></i>
-    </button>
-  </div>
-
-  <!-- الشريط الإعلاني العلوي + التواصل الاجتماعي -->
-  <div class="bg-laperla-silk border-b border-laperla-border py-2 px-6 text-xs flex flex-wrap justify-between items-center text-laperla-darkText font-bold gap-3">
-    <div class="flex items-center gap-4">
-      <a href="https://www.instagram.com/la_perla2027?exln=MXc3MXhnaTZmZmF5Ng==" target="_blank" rel="noopener noreferrer" class="hover:text-laperla-goldDark transition flex items-center gap-1.5 font-bold">
-        <svg class="w-4 h-4 fill-current text-laperla-goldDark" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
-      </a>
-      <a href="https://www.facebook.com/share/1E3YfXJyKX/" target="_blank" rel="noopener noreferrer" class="hover:text-laperla-goldDark transition flex items-center gap-1.5 font-bold">
-        <svg class="w-4 h-4 fill-current text-laperla-goldDark" viewBox="0 0 24 24"><path d="M9 8H6v4h3v12h5V12h3.642L18 8h-4V6.333C14 5.374 14.5 5 15.5 5H18V0h-3.808C10.595 0 9 1.583 9 4.615V8z"/></svg>
-      </a>
-      <a href="https://www.tiktok.com/@_perla102" target="_blank" rel="noopener noreferrer" class="hover:text-laperla-goldDark transition flex items-center gap-1.5 font-bold">
-        <svg class="w-4 h-4 fill-current text-laperla-goldDark" viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.24 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>
-      </a>
-    </div>
-
-    <div class="text-[12px] font-extrabold text-laperla-brown tracking-wide">
-      👑 توصيل لـ 58 ولاية • الدفع عند الاستلام مع المعاينة قبل الدفع (Livraison 58 Wilayas)
-    </div>
-  </div>
-
-  <!-- الهيدر الرسمي للمتجر -->
-  <header class="sticky top-0 z-40 bg-laperla-cream/95 backdrop-blur-md border-b border-laperla-border shadow-sm">
-    <div class="max-w-7xl mx-auto px-6 h-24 flex items-center justify-between">
-      <nav aria-label="التنقل الرئيسي" class="hidden md:flex items-center gap-8 text-sm uppercase tracking-wider text-laperla-darkText font-extrabold">
-        <a href="#categories" class="hover:text-laperla-goldDark transition">التصنيفات • Catégories</a>
-        <a href="#collection" class="hover:text-laperla-goldDark transition">التشكيلة • Collection</a>
-        <a href="brand.html" class="text-laperla-goldDark hover:underline transition">عرض باريس • Runway</a>
-        <a href="#reviews" class="hover:text-laperla-goldDark transition">آراء الزبائن • Avis</a>
-      </nav>
-
-      <div class="text-center cursor-pointer select-none py-1" onclick="handleSecretLogoClicks()">
-        <p class="text-3xl md:text-4xl font-serif font-black text-laperla-brown tracking-wider">
-          la Pérla
-        </p>
-        <p class="text-[11px] font-serif italic text-laperla-goldDark tracking-widest font-bold">L'élégance au féminin</p>
-      </div>
-
-      <div class="flex items-center gap-3">
-        <a href="#collection" class="gold-btn px-5 py-2.5 rounded-full text-xs font-black flex items-center gap-1.5 shadow-sm">
-          <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> اقتناء قطعة
-        </a>
-      </div>
-    </div>
-  </header>
-
-  <!-- الواجهة الرئيسية للمتجر -->
-  <main id="storefront-view">
-    <section class="relative w-full overflow-hidden bg-laperla-silk border-b-2 border-laperla-border">
-      <div class="max-w-7xl mx-auto">
-        <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&q=85&w=1600"
-             alt="تشكيلة فساتين نسائية راقية من la Pérla"
-             width="1600" height="480" fetchpriority="high" decoding="async"
-             class="w-full h-[260px] md:h-[440px] object-cover object-center shadow-inner">
-      </div>
-    </section>
-
-    <!-- تعريف المتجر -->
-    <section class="max-w-4xl mx-auto px-6 pt-8 text-center">
-      <h1 class="text-xl md:text-3xl font-black text-laperla-brown leading-snug">
-        فساتين نسائية راقية وملابس أطفال – توصيل لـ 58 ولاية
-      </h1>
-      <p class="text-xs md:text-base text-neutral-700 font-bold leading-loose mt-2">
-        دار <strong>la Pérla</strong> علامة جزائرية للأزياء النسائية الفاخرة: فساتين جينز وساتان وأطقم عصرية محتشمة وملابس أطفال بأقمشة مختارة.
-        التوصيل لجميع الولايات مع الدفع عند الاستلام والمعاينة قبل الدفع.
-      </p>
-    </section>
-
-    <!-- أقسام التصنيفات -->
-    <section id="categories" class="max-w-7xl mx-auto px-4 sm:px-6 pt-8 pb-4">
-      <div class="text-center mb-5">
-        <h2 class="text-xl md:text-3xl font-extrabold text-laperla-brown">أقسام التشكيلة الفاخرة • Catégories</h2>
-        <p class="text-xs text-neutral-600 font-bold mt-1">اختاري القسم المناسب لتصفح الأزياء الراقية</p>
-      </div>
-
-      <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 text-xs sm:text-sm font-extrabold">
-        <button onclick="filterCategory('all')" id="cat-all" class="cat-pill gold-btn px-4 sm:px-6 py-2 sm:py-2.5 rounded-2xl shadow transition">
-          الكل • Tous
-        </button>
-        <button onclick="filterCategory('women')" id="cat-women" class="cat-pill bg-white border-2 border-laperla-border text-neutral-800 hover:border-laperla-gold px-4 sm:px-6 py-2 sm:py-2.5 rounded-2xl transition">
-          ملابس نسائية • Femme
-        </button>
-        <button onclick="filterCategory('kids')" id="cat-kids" class="cat-pill bg-white border-2 border-laperla-border text-neutral-800 hover:border-laperla-gold px-4 sm:px-6 py-2 sm:py-2.5 rounded-2xl transition">
-          ملابس أطفال • Enfants
-        </button>
-        <button onclick="filterCategory('sales')" id="cat-sales" class="cat-pill bg-white border-2 border-laperla-border text-rose-700 hover:border-rose-400 px-4 sm:px-6 py-2 sm:py-2.5 rounded-2xl transition">
-          تخفيضات • Promos 🔥
-        </button>
-        <button onclick="filterCategory('bestsellers')" id="cat-bestsellers" class="cat-pill bg-white border-2 border-laperla-border text-amber-700 hover:border-amber-400 px-4 sm:px-6 py-2 sm:py-2.5 rounded-2xl transition">
-          الأكثر مبيعاً ⭐
-        </button>
-      </div>
-    </section>
-
-    <!-- كتالوج المنتجات السحابي (2 أعمدة على الهاتف لسهولة التصفح) -->
-    <section id="collection" class="max-w-7xl mx-auto px-3 sm:px-6 py-6">
-      <h2 class="sr-only-seo">تشكيلة فساتين وملابس la Pérla</h2>
-      <noscript><p class="text-center text-neutral-600 font-bold py-8">فعّلي JavaScript لعرض التشكيلة، أو اطلبي مباشرة عبر <a class="underline" href="https://wa.me/213542634573">واتساب</a>.</p></noscript>
-      <div id="products-grid" class="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6"></div>
-    </section>
-
-    <!-- قسم آراء الزبائن العام -->
-    <section id="reviews" class="py-16 bg-laperla-silk/60 border-y-2 border-laperla-border">
-      <div class="max-w-6xl mx-auto px-6">
-        <div class="text-center max-w-lg mx-auto mb-10">
-          <span class="text-xs uppercase tracking-widest text-laperla-goldDark font-black block mb-1">Témoignages Clients</span>
-          <h2 class="text-3xl font-extrabold text-laperla-darkText">آراء وانطباعات سيدات la Pérla</h2>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-sm">
-          <div class="bg-white p-6 border-2 border-laperla-border rounded-2xl shadow-sm">
-            <div class="flex text-amber-500 text-sm gap-1 mb-2 font-bold">★★★★★</div>
-            <p class="text-neutral-700 leading-relaxed font-bold">
-              "فستان رائع جداً والقماش ميكادو فاخر طبق الأصل للصورة تماماً. وصلني لباب المنزل في وهران والتغليف فخم جداً."
-            </p>
-            <div class="border-t border-neutral-100 pt-3 mt-4 text-xs">
-              <span class="font-extrabold text-laperla-brown block">د. نسرين بلقاسم</span>
-              <span class="text-neutral-400">وهران • فستان إمبيريال الملكي</span>
-            </div>
-          </div>
-
-          <div class="bg-white p-6 border-2 border-laperla-border rounded-2xl shadow-sm">
-            <div class="flex text-amber-500 text-sm gap-1 mb-2 font-bold">★★★★★</div>
-            <p class="text-neutral-700 leading-relaxed font-bold">
-              "ميزة المعاينة قبل الدفع رائعة جداً، فتحت الطرد وتأكدت من الخياطة والمقاس ثم دفعت للمندوب. معاملة احترافية."
-            </p>
-            <div class="border-t border-neutral-100 pt-3 mt-4 text-xs">
-              <span class="font-extrabold text-laperla-brown block">السيدة ليلى حامدي</span>
-              <span class="text-neutral-400">قسنطينة • قفطان كوتور عصري</span>
-            </div>
-          </div>
-
-          <div class="bg-white p-6 border-2 border-laperla-border rounded-2xl shadow-sm">
-            <div class="flex text-amber-500 text-sm gap-1 mb-2 font-bold">★★★★★</div>
-            <p class="text-neutral-700 leading-relaxed font-bold">
-              "طقم الأطفال البناتي غاية في الروعة، القماش قطني ناعم ومريح لابنتي وتطريز أنيق مناسب للأعياد والمناسبات."
-            </p>
-            <div class="border-t border-neutral-100 pt-3 mt-4 text-xs">
-              <span class="font-extrabold text-laperla-brown block">صوفيا م.</span>
-              <span class="text-neutral-400">الجزائر العاصمة • طقم الأميرات</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- أسئلة شائعة (FAQ) -->
-    <section id="faq" class="max-w-3xl mx-auto px-6 py-14">
-      <h2 class="text-2xl md:text-3xl font-extrabold text-laperla-brown text-center mb-6">أسئلة شائعة</h2>
-      <div class="space-y-3 text-sm font-bold text-neutral-800">
-        <details class="bg-white border-2 border-laperla-border rounded-2xl p-4">
-          <summary class="cursor-pointer font-black">هل التوصيل متوفر لجميع الولايات؟</summary>
-          <p class="mt-2 leading-relaxed text-neutral-700">نعم، نوصل إلى 58 ولاية. تظهر تكلفة التوصيل (للمنزل أو للمكتب) في استمارة الطلب بعد اختيار الولاية.</p>
-        </details>
-        <details class="bg-white border-2 border-laperla-border rounded-2xl p-4">
-          <summary class="cursor-pointer font-black">كيف يتم الدفع؟</summary>
-          <p class="mt-2 leading-relaxed text-neutral-700">الدفع عند الاستلام مع إمكانية معاينة القطعة قبل الدفع.</p>
-        </details>
-        <details class="bg-white border-2 border-laperla-border rounded-2xl p-4">
-          <summary class="cursor-pointer font-black">كيف أطلب قطعة؟</summary>
-          <p class="mt-2 leading-relaxed text-neutral-700">اختاري القطعة من التشكيلة، واضغطي «طلب القطعة»، ثم املئي الاستمارة وسيتصل بكِ فريقنا لتأكيد الطلب.</p>
-        </details>
-        <details class="bg-white border-2 border-laperla-border rounded-2xl p-4">
-          <summary class="cursor-pointer font-black">هل تتوفر طلبيات الجملة للتجار؟</summary>
-          <p class="mt-2 leading-relaxed text-neutral-700">نعم، تواصلي معنا عبر <a class="underline text-laperla-goldDark" rel="noopener noreferrer" href="https://wa.me/213542634573?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D8%AF%D8%A7%D8%B1%20la%20P%C3%A9rla%D8%8C%20%D8%A3%D9%86%D8%A7%20%D8%AA%D8%A7%D8%AC%D8%B1%20%D9%88%D8%A3%D9%88%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1%20%D8%A7%D9%84%D8%AC%D9%85%D9%84%D8%A9">واتساب</a> للاستفسار عن الأسعار والكميات.</p>
-        </details>
-      </div>
-    </section>
-  </main>
-
-  <!-- نافذة الشراء – تصميم قبائلي -->
-  <div id="product-modal" class="kb-modal fixed inset-0 z-50 hidden overflow-y-auto">
-    <div class="kb-page">
-      <div class="kb-close">
-        <button type="button" onclick="closeProductModal()" aria-label="إغلاق"><i data-lucide="x" class="w-4 h-4"></i></button>
-      </div>
-
-      <!-- بطاقة المنتج -->
-      <div class="kb-card">
-        <img id="modal-thumb" src="" alt="صورة القطعة" onclick="document.getElementById('kb-gallery').scrollIntoView({behavior:'smooth'})">
-        <div class="flex-1 min-w-0">
-          <h2 id="modal-title"></h2>
-          <div class="kb-price-row">
-            <span id="modal-price" class="kb-price"></span>
-            <span id="modal-old-price" class="kb-old-price"></span>
-            <span id="modal-discount-badge" class="hidden bg-rose-600 text-white text-[10px] font-black px-2 py-0.5 rounded-full"></span>
-          </div>
-          <div class="flex items-center flex-wrap gap-1.5 mt-0.5">
-            <div class="kb-stars" style="margin:0;font-size:12px">★★★★★</div>
-            <span class="kb-pill" style="margin-top:0"><span id="modal-color-dot" class="kb-dot" style="background:#1E2A78"></span><span>اللون: <span id="modal-color-name"></span></span></span>
-          </div>
-        </div>
-      </div>
-
-      <form id="order-form" onsubmit="handleCustomerOrder(event)">
-        <input type="text" id="bot-trap-field" name="website_url_check" style="display:none !important;position:absolute;left:-9999px;" tabindex="-1" autocomplete="off">
-
-        <div id="modal-bundle-section" class="hidden">
-          <label class="kb-label">اختاري العرض المناسب لكِ *</label>
-          <div id="modal-bundle-options" class="space-y-2"></div>
-        </div>
-
-        <div id="modal-variants-slots-container"></div>
-
-        <div id="variant-availability-notice" class="hidden mt-2.5 bg-amber-50 border border-amber-300 text-amber-900 p-2.5 rounded-xl text-xs font-bold flex items-start gap-2">
-          <i data-lucide="info" class="w-4 h-4 text-amber-600 shrink-0 mt-0.5"></i>
-          <span id="variant-notice-text"></span>
-        </div>
-
-        <hr class="kb-hr">
-
-        <h3 class="kb-h3">
-          <svg width="18" height="18" viewBox="0 0 26 26" aria-hidden="true"><path d="M13 1 25 13 13 25 1 13z" fill="#EA8C16"/><path d="M13 6 20 13 13 20 6 13z" fill="#B82914"/><path d="M13 10 16 13 13 16 10 13z" fill="#2B1408"/></svg>
-          معلومات التوصيل
-        </h3>
-
-        <label class="kb-label">الاسم واللقب الكامل *</label>
-        <input type="text" id="order-name" required placeholder="مثال: مريم بوجمعة" class="kb-input">
-
-        <label class="kb-label">رقم الهاتف (10 أرقام ويبدأ بـ 05 / 06 / 07) *</label>
-        <input type="tel" id="order-phone" maxlength="10" required placeholder="06XXXXXXXX" class="kb-input" dir="ltr" style="text-align:left;letter-spacing:1px">
-
-        <div class="grid grid-cols-2 gap-2.5">
-          <div>
-            <label class="kb-label">الولاية (58 ولاية) *</label>
-            <select id="order-wilaya" required onchange="onWilayaChange()" class="kb-input"><option value="">اختاري الولاية...</option></select>
-          </div>
-          <div>
-            <label class="kb-label">البلدية *</label>
-            <select id="order-commune" required class="kb-input"><option value="">اختر الولاية أولاً</option></select>
-          </div>
-        </div>
-
-        <label class="kb-label">نوع التوصيل (Mode de livraison) *</label>
-        <div class="kb-ship-grid">
-          <label class="kb-ship">
-            <input type="radio" name="order-shipping-type" value="home" checked onchange="calculateShippingCost()">
-            <span>🏠 توصيل للمنزل</span>
-            <span class="kb-radio"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></span>
-          </label>
-          <label class="kb-ship">
-            <input type="radio" name="order-shipping-type" value="desk" onchange="calculateShippingCost()">
-            <span>🏢 استلام من المكتب</span>
-            <span class="kb-radio"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></span>
-          </label>
-        </div>
-
-        <!-- ملخص الطلبية -->
-        <div class="kb-sum">
-          <svg class="kb-sum-deco" width="150" height="17" viewBox="0 0 200 22" aria-hidden="true">
-            <path d="M0 0L10 12L20 0L30 12L40 0L50 12L60 0L70 12L80 0L90 12L100 0L110 12L120 0L130 12L140 0L150 12L160 0L170 12L180 0L190 12L200 0Z" fill="#EA8C16"/>
-            <path d="M0 0L10 6L20 0L30 6L40 0L50 6L60 0L70 6L80 0L90 6L100 0L110 6L120 0L130 6L140 0L150 6L160 0L170 6L180 0L190 6L200 0Z" fill="#B82914"/>
-            <path d="M86 0L100 21L114 0Z" fill="#B82914"/><path d="M100 4L104 9L100 14L96 9Z" fill="#2B1408"/>
-          </svg>
-          <div class="kb-row"><span id="price-item-label">سعر القطعة (Prix):</span><span id="price-item-summary">0 دج</span></div>
-          <div class="kb-row"><span>تكلفة الشحن (Livraison):</span><span id="price-shipping-summary">حددي الولاية أولاً</span></div>
-          <div class="kb-total"><span>المجموع الكلي الواجب دفعه:</span><span id="price-total-summary">0 دج</span></div>
-        </div>
-
-        <button type="submit" id="submit-order-btn" class="kb-btn">
-          <span>تأكيد حجز الطلبية الآن (الدفع عند الاستلام)</span>
-          <i data-lucide="check-circle" class="w-5 h-5 shrink-0"></i>
-        </button>
-      </form>
-
-      <!-- صور القطعة -->
-      <div id="kb-gallery" class="kb-gallery">
-        <label class="kb-label">صور القطعة</label>
-        <div class="relative w-full overflow-hidden rounded-2xl border border-[#E5D4B7] bg-white" style="aspect-ratio:3/4;max-height:420px">
-          <img id="modal-main-image" src="" alt="صورة الفستان" class="w-full h-full object-cover object-top">
-          <span id="modal-photo-counter" class="absolute bottom-3 left-3 bg-black/70 text-white text-[11px] font-bold px-3 py-1 rounded-full"></span>
-        </div>
-        <div id="modal-thumbnails" class="grid grid-cols-4 gap-2 mt-2"></div>
-      </div>
-
-      <!-- آراء الزبونات -->
-      <div id="modal-reviews-section" class="hidden mt-4">
-        <label class="kb-label">آراء زبوناتنا ★★★★★</label>
-        <div id="modal-review-screenshots-grid" class="grid grid-cols-3 gap-2"></div>
-      </div>
-
-      <!-- الوصف -->
-      <div class="mt-4 bg-white border border-[#E5D4B7] rounded-2xl p-3.5">
-        <label class="kb-label" style="margin-top:0">وصف وخامة القطعة</label>
-        <p id="modal-description" class="text-xs text-neutral-800 leading-relaxed font-bold whitespace-pre-line"></p>
-      </div>
-    </div>
-  </div>
-
-  <!-- نافذة تكبير صورة رأي الزبون -->
-  <div id="review-lightbox-modal" onclick="closeReviewLightbox()" class="fixed inset-0 z-[60] hidden bg-black/90 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="relative max-w-md w-full" onclick="event.stopPropagation()">
-      <button onclick="closeReviewLightbox()" class="absolute -top-3 -left-3 bg-white text-black rounded-full p-2 shadow-lg hover:bg-neutral-200 z-10">
-        <i data-lucide="x" class="w-5 h-5"></i>
-      </button>
-      <img id="review-lightbox-img" src="" alt="رأي زبونة la Pérla" class="w-full max-h-[82vh] object-contain rounded-2xl border-2 border-laperla-gold shadow-2xl bg-black">
-    </div>
-  </div>
-
-  <!-- نافذة الشكر والتقدير الملكية -->
-  <div id="thank-you-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
-    <div class="fixed inset-0 bg-black/75 backdrop-blur-md"></div>
-    <div class="relative bg-white border-2 border-laperla-gold rounded-3xl max-w-md w-full p-8 text-center shadow-2xl z-10 my-auto">
-      <div class="w-20 h-20 bg-laperla-silk border-2 border-laperla-gold rounded-full flex items-center justify-center mx-auto mb-5 shadow-inner">
-        <i data-lucide="crown" class="w-10 h-10 text-laperla-goldDark"></i>
-      </div>
-      <span class="text-xs uppercase tracking-widest text-laperla-goldDark font-black block mb-1">Confirmation Royale</span>
-      <h3 class="text-2xl font-serif font-black text-laperla-brown mb-2">شكراً لثقتكِ بدار la Pérla</h3>
-      <div class="bg-laperla-silk/70 border border-laperla-border rounded-2xl p-4 my-4 space-y-2 text-xs font-bold text-neutral-700">
-        <p class="text-sm font-black text-neutral-900">سيدتي الفاضلة <span id="thank-cust-name" class="text-laperla-brown"></span>،</p>
-        <p class="leading-relaxed">تم تسجيل حجزكِ بنجاح تحت رقم الطلب:</p>
-        <div class="inline-block bg-white border border-laperla-gold px-4 py-1.5 rounded-full font-mono text-sm font-black text-laperla-darkText">
-          <span id="thank-order-id"></span>
-        </div>
-      </div>
-      <button onclick="closeThankYouModal()" class="gold-btn w-full py-3.5 rounded-2xl text-xs font-black uppercase tracking-wider shadow-lg flex items-center justify-center gap-2">
-        <i data-lucide="sparkles" class="w-4 h-4"></i> متابعة تصفح التشكيلة الملكية
-      </button>
-    </div>
-  </div>
-
-  <!-- نافذة تسجيل دخول المدير السرية -->
-  <div id="admin-login-modal" class="fixed inset-0 bg-black/80 backdrop-blur-md z-50 flex items-center justify-center p-4 hidden">
-    <div class="bg-white border-2 border-laperla-gold rounded-3xl max-w-sm w-full p-6 text-center shadow-2xl">
-      <div class="w-12 h-12 bg-laperla-silk border border-laperla-gold rounded-full flex items-center justify-center mx-auto mb-3">
-        <i data-lucide="shield-check" class="w-6 h-6 text-laperla-goldDark"></i>
-      </div>
-      <h3 class="text-lg font-black text-laperla-brown mb-1">لوحة الإدارة الفاخرة</h3>
-      <p class="text-xs text-neutral-500 font-bold mb-4">خاص بالمدير (faridazirou5@gmail.com)</p>
-
-      <form onsubmit="verifyAdminSecret(event)" class="space-y-3 font-bold text-xs">
-        <input type="password" id="secret-pin" required placeholder="أدخل الرمز السري للمدير..." class="w-full bg-laperla-cream border-2 border-laperla-border focus:border-laperla-gold text-center text-neutral-900 p-3 rounded-xl text-base tracking-widest outline-none">
-        <button type="submit" class="w-full gold-btn py-3 rounded-xl text-xs font-black">فتح لوحة الإدارة 🔒</button>
-        <button type="button" onclick="closeAdminModal()" class="w-full bg-neutral-100 text-neutral-600 py-2 rounded-xl">إلغاء</button>
-      </form>
-      <p id="pin-error" class="text-rose-600 text-xs mt-2 hidden font-bold">⚠️ الرمز السري غير صحيح!</p>
-    </div>
-  </div>
-
-  <!-- لوحة تحكم المدير المتكاملة -->
-  <div id="admin-dashboard-view" class="hidden min-h-screen bg-[#F7F2EC] p-6 lg:p-12 font-bold">
-    <div class="max-w-7xl mx-auto space-y-8">
-      <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center pb-6 border-b border-neutral-300 gap-4">
-        <div>
-          <span class="text-xs uppercase tracking-widest text-laperla-goldDark font-black">Administration Privée</span>
-          <h2 class="text-2xl font-black text-laperla-darkText">إدارة متجر دار la Pérla • مرحبا بك فريد</h2>
-        </div>
-        <div class="flex items-center gap-3">
-          <button onclick="toggleAdminVisitorView()" class="bg-white border-2 border-laperla-gold text-neutral-800 px-4 py-2 rounded-xl text-xs font-extrabold hover:bg-laperla-silk transition flex items-center gap-2 shadow-sm">
-            <i data-lucide="eye" class="w-4 h-4 text-laperla-goldDark"></i> معاينة المتجر كزبون
-          </button>
-          <button onclick="logoutAdmin()" class="bg-rose-50 border border-rose-300 text-rose-700 px-4 py-2 rounded-xl text-xs font-extrabold hover:bg-rose-100 transition shadow-sm">
-            تسجيل الخروج 🚪
-          </button>
-        </div>
-      </div>
-
-      <!-- تبويبات لوحة التحكم الثلاثة -->
-      <div class="flex flex-wrap gap-3 border-b border-neutral-200 pb-3">
-        <button onclick="switchAdminTab('analytics')" id="btn-tab-analytics" class="px-5 py-2.5 rounded-xl gold-btn text-xs font-black shadow-sm flex items-center gap-1.5">
-          <i data-lucide="bar-chart-2" class="w-4 h-4"></i> 📊 إحصائيات وزوار المتجر
-        </button>
-        <button onclick="switchAdminTab('orders')" id="btn-tab-orders" class="px-5 py-2.5 rounded-xl bg-white border border-neutral-300 text-neutral-700 text-xs font-black flex items-center gap-1.5">
-          <i data-lucide="package" class="w-4 h-4"></i> 📦 إدارة الطلبيات الواردة
-        </button>
-        <button onclick="switchAdminTab('products')" id="btn-tab-products" class="px-5 py-2.5 rounded-xl bg-white border border-neutral-300 text-neutral-700 text-xs font-black flex items-center gap-1.5">
-          <i data-lucide="shirt" class="w-4 h-4"></i> 👗 المنتجات والتصنيفات
-        </button>
-      </div>
-
-      <!-- ================= 1. قسم الإحصائيات وزوار المتجر ================= -->
-      <div id="admin-analytics-tab" class="space-y-6">
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-          <div class="bg-white p-5 rounded-2xl border-2 border-emerald-400 shadow-sm relative overflow-hidden">
-            <span class="text-xs text-neutral-500 font-bold block mb-1">🟢 زوار اليوم (Aujourd'hui)</span>
-            <h3 id="stat-visits-today" class="text-3xl font-black text-emerald-600">0</h3>
-            <span class="text-[10px] text-neutral-400 font-bold mt-1 block">زيارات حقيقية بدون تكرار</span>
-          </div>
-
-          <div class="bg-white p-5 rounded-2xl border border-neutral-300 shadow-sm">
-            <span class="text-xs text-neutral-500 font-bold block mb-1">⚪ زوار الأمس (Hier)</span>
-            <h3 id="stat-visits-yesterday" class="text-3xl font-black text-neutral-700">0</h3>
-            <span class="text-[10px] text-neutral-400 font-bold mt-1 block">إجمالي اليوم السابق</span>
-          </div>
-
-          <div class="bg-white p-5 rounded-2xl border-2 border-amber-400 shadow-sm">
-            <span class="text-xs text-neutral-500 font-bold block mb-1">🟡 زوار هذا الأسبوع (7 أيام)</span>
-            <h3 id="stat-visits-week" class="text-3xl font-black text-amber-600">0</h3>
-            <span class="text-[10px] text-neutral-400 font-bold mt-1 block">آخر 7 أيام</span>
-          </div>
-
-          <div class="bg-white p-5 rounded-2xl border-2 border-laperla-gold shadow-sm">
-            <span class="text-xs text-neutral-500 font-bold block mb-1">👑 إجمالي الزيارات الكلي</span>
-            <h3 id="stat-visits-total" class="text-3xl font-black text-laperla-brown">0</h3>
-            <span class="text-[10px] text-neutral-400 font-bold mt-1 block">منذ انطلاق المتجر</span>
-          </div>
-        </div>
-
-        <div class="bg-white border border-neutral-200 rounded-2xl p-6 shadow-sm space-y-4">
-          <div class="flex justify-between items-center border-b border-neutral-200 pb-3">
-            <div>
-              <h4 class="text-base font-black text-neutral-900">جدول تفصيلي لمصادر الزوار (من أين جاءت الزبونات؟)</h4>
-              <p class="text-xs text-neutral-500">يعرفك بالمنصة أو الإعلان الذي حقق لك أعلى تفاعل وزيارات</p>
-            </div>
-            <button onclick="loadAnalyticsData()" class="bg-neutral-100 hover:bg-neutral-200 text-neutral-800 px-3 py-1.5 rounded-lg text-xs font-black flex items-center gap-1.5">
-              <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i> تحديث الإحصائيات
-            </button>
-          </div>
-
-          <div id="analytics-sources-list" class="space-y-3 pt-2">
-            <p class="text-xs text-neutral-400 text-center py-6">جاري جلب إحصائيات الزوار من Supabase...</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- ================= 2. قسم إدارة الطلبيات ================= -->
-      <div id="admin-orders-tab" class="hidden space-y-6">
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
-          <div class="bg-white p-6 rounded-2xl border border-neutral-200 shadow-sm">
-            <span id="stat-orders-label" class="text-neutral-500 text-xs block mb-1">إجمالي طلبيات القسم المعروض</span>
-            <h3 id="stat-total-orders" class="text-3xl font-black text-laperla-darkText">0</h3>
-          </div>
-          <div class="bg-white p-6 rounded-2xl border border-neutral-200 shadow-sm">
-            <span id="stat-revenue-label" class="text-neutral-500 text-xs block mb-1">مبيعات القسم المعروض</span>
-            <h3 id="stat-total-revenue" class="text-3xl font-black text-laperla-brown">0 دج</h3>
-          </div>
-          <div class="bg-white p-6 rounded-2xl border border-neutral-200 shadow-sm">
-            <span class="text-neutral-500 text-xs block mb-1">نظام الإشعارات والتخزين السحابي</span>
-            <h3 class="text-sm font-bold text-emerald-600 mt-2 flex items-center gap-2">
-              <i data-lucide="check-circle" class="w-4 h-4"></i>
-              <span>متزامن مع Supabase + تيليجرام</span>
-            </h3>
-          </div>
-        </div>
-
-        <div class="bg-white border border-neutral-200 rounded-2xl overflow-hidden shadow-sm">
-          <div class="p-4 sm:p-5 border-b border-neutral-200 space-y-4">
-            <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-3">
-              <div>
-                <h4 class="text-base text-neutral-800 font-black">سجل الطلبيات المحفوظة سحابياً (Supabase)</h4>
-                <p class="text-[11px] text-neutral-500">محفوظة بشكل دائم ويمكنك عرضها وتعديلها في أي وقت</p>
-              </div>
-              <div class="flex flex-wrap items-center gap-2">
-                <button onclick="toggleOrdersSortDirection()" id="btn-orders-sort" class="bg-laperla-silk hover:bg-laperla-cream border border-laperla-gold text-laperla-brown px-3 py-1.5 rounded-lg text-xs font-extrabold flex items-center gap-1.5">
-                  <i data-lucide="clock" class="w-3.5 h-3.5"></i>
-                  <span id="orders-sort-label">الترتيب: الأحدث ساعة ودقيقة</span>
-                </button>
-                <button onclick="loadOrders()" class="bg-neutral-100 hover:bg-neutral-200 text-neutral-800 px-3 py-1.5 rounded-lg text-xs font-extrabold flex items-center gap-1">
-                  <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i> تحديث السجل
-                </button>
-                <button onclick="clearAllOrders()" class="text-xs text-rose-600 hover:underline font-extrabold px-2">مسح السجل بالكامل</button>
-              </div>
-            </div>
-
-            <div class="flex flex-col md:flex-row justify-between items-stretch md:items-center gap-3 pt-1">
-              <div class="flex flex-wrap gap-2">
-                <button onclick="switchOrderFilter('today')" id="btn-order-filter-today" class="gold-btn px-4 py-2 rounded-xl text-xs font-black flex items-center gap-1.5 transition">
-                  <span>🟢 طلبيات اليوم (بالساعة والدقيقة)</span>
-                  <span id="count-orders-today" class="bg-white/80 text-laperla-brown px-2 py-0.5 rounded-full text-[11px]">0</span>
-                </button>
-                <button onclick="switchOrderFilter('yesterday')" id="btn-order-filter-yesterday" class="bg-neutral-100 border border-neutral-300 text-neutral-700 hover:border-laperla-gold px-4 py-2 rounded-xl text-xs font-black flex items-center gap-1.5 transition">
-                  <span>⚪ طلبيات الأمس</span>
-                  <span id="count-orders-yesterday" class="bg-white text-neutral-700 px-2 py-0.5 rounded-full text-[11px]">0</span>
-                </button>
-                <button onclick="switchOrderFilter('all')" id="btn-order-filter-all" class="bg-neutral-100 border border-neutral-300 text-neutral-700 hover:border-laperla-gold px-4 py-2 rounded-xl text-xs font-black flex items-center gap-1.5 transition">
-                  <span>📦 كل الطلبيات</span>
-                  <span id="count-orders-all" class="bg-white text-neutral-700 px-2 py-0.5 rounded-full text-[11px]">0</span>
-                </button>
-              </div>
-
-              <div class="relative min-w-[220px]">
-                <input type="text" id="orders-search-input" oninput="onOrdersSearchChange(this.value)" placeholder="🔍 بحث بالاسم، الهاتف، رقم الطلب..." class="w-full bg-laperla-cream border border-laperla-border focus:border-laperla-gold rounded-xl px-3 py-2 text-xs font-bold outline-none">
-              </div>
-            </div>
-          </div>
-
-          <div class="overflow-x-auto">
-            <table class="w-full text-right text-xs font-bold">
-              <thead class="bg-neutral-50 text-neutral-700 uppercase tracking-wider border-b border-neutral-200">
-                <tr>
-                  <th class="p-4">رقم الطلب والوقت</th>
-                  <th class="p-4">الزبونة</th>
-                  <th class="p-4">التواصل السريع</th>
-                  <th class="p-4">القطعة والخيارات</th>
-                  <th class="p-4">الولاية والبلدية</th>
-                  <th class="p-4">المبلغ الكلي</th>
-                  <th class="p-4">حالة الطلبية</th>
-                  <th class="p-4">تعديل / حذف</th>
-                </tr>
-              </thead>
-              <tbody id="orders-table-body" class="divide-y divide-neutral-200"></tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-
-      <!-- ================= 3. قسم إدارة المنتجات ================= -->
-      <div id="admin-products-tab" class="hidden space-y-6">
-        <div class="bg-white p-6 rounded-2xl border border-neutral-200 shadow-sm">
-          <div class="flex justify-between items-center mb-4">
-            <h4 id="form-product-mode-title" class="text-base text-neutral-800 font-black">إضافة قطعة جديدة للتشكيلة الفاخرة</h4>
-            <button type="button" id="cancel-edit-btn" onclick="resetProductForm()" class="hidden text-xs text-rose-600 hover:underline font-bold">إلغاء التعديل والعودة للإضافة</button>
-          </div>
-
-          <form onsubmit="handleSaveProduct(event)" class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
-            <input type="hidden" id="editing-product-id">
-
-            <div>
-              <label class="block text-neutral-700 mb-1">اسم القطعة (بالعربية) *</label>
-              <input type="text" id="new-prod-title" required placeholder="مثال: فستان جينز راقٍ" class="w-full bg-laperla-cream border border-laperla-border p-2.5 rounded-xl outline-none font-bold">
-            </div>
-
-            <div>
-              <label class="block text-neutral-700 mb-1">الاسم بالفرنسية *</label>
-              <input type="text" id="new-prod-title-fr" required placeholder="Ex: Robe Jean Chic" class="w-full bg-laperla-cream border border-laperla-border p-2.5 rounded-xl outline-none font-bold">
-            </div>
-
-            <div>
-              <label class="block text-neutral-700 mb-1">السعر الحالي للقطعة الواحدة (دج) *</label>
-              <input type="number" id="new-prod-price" required oninput="updateBundlePreviewInAdmin()" placeholder="مثال: 4200" class="w-full bg-laperla-cream border border-laperla-border p-2.5 rounded-xl outline-none font-bold">
-            </div>
-
-            <div>
-              <label class="block text-neutral-700 mb-1">السعر القديم المشطوب (اختياري)</label>
-              <input type="text" id="new-prod-old-price" placeholder="مثال: 5,500 دج" class="w-full bg-laperla-cream border border-laperla-border p-2.5 rounded-xl outline-none font-bold">
-            </div>
-
-            <div>
-              <label class="block text-rose-700 font-black mb-1">نسبة الخصم % الظاهرة على المنتج (مثلاً: 20 أو 35)</label>
-              <input type="number" id="new-prod-discount-pct" min="0" max="95" placeholder="مثال: 20 (اتركها فارغة أو 0 بدون شارة خصم)" class="w-full bg-rose-50/50 border border-rose-200 p-2.5 rounded-xl outline-none font-black text-rose-800">
-            </div>
-
-            <div>
-              <label class="block text-neutral-700 mb-1">التصنيف الأساسي للمنتج *</label>
-              <select id="new-prod-category" class="w-full bg-laperla-cream border border-laperla-border p-2.5 rounded-xl outline-none font-bold">
-                <option value="women">ملابس نسائية (Mode Femme)</option>
-                <option value="kids">ملابس أطفال (Mode Enfants)</option>
-                <option value="sales">تخفيضات كبرى (Promotions)</option>
-                <option value="bestsellers">الأكثر مبيعاً (Best-Sellers)</option>
-              </select>
-            </div>
-
-            <div class="md:col-span-3 flex flex-wrap items-center gap-6 pt-1">
-              <label class="flex items-center gap-1.5 cursor-pointer">
-                <input type="checkbox" id="new-prod-is-sale" class="accent-rose-600 w-4 h-4">
-                <span class="text-xs font-bold text-rose-700">🔥 إظهار في قسم التخفيضات (Promo)</span>
-              </label>
-              <label class="flex items-center gap-1.5 cursor-pointer">
-                <input type="checkbox" id="new-prod-is-best" class="accent-amber-600 w-4 h-4">
-                <span class="text-xs font-bold text-amber-700">⭐ الأكثر مبيعاً (Best-Seller)</span>
-              </label>
-            </div>
-
-            <!-- إعدادات الباقة والعروض الكمية -->
-            <div class="md:col-span-3 border-2 border-emerald-300 bg-emerald-50/40 p-4 rounded-2xl space-y-3">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <label class="flex items-center gap-2 cursor-pointer">
-                  <input type="checkbox" id="new-prod-bundle-enabled" onchange="toggleAdminBundleFields()" class="accent-emerald-600 w-4 h-4">
-                  <span class="text-xs font-black text-emerald-900">🎁 تفعيل خاصية الباقة والعروض الكمية لهذا المنتج (قطعة / قطعتين / 3 قطع)</span>
-                </label>
-                <span class="text-[11px] text-emerald-700 font-bold">تسمح للزبونة باختيار لون ومقاس مختلف لكل قطعة في الباقة</span>
-              </div>
-
-              <div id="admin-bundle-fields" class="hidden grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 border-t border-emerald-200">
-                <div>
-                  <label class="block text-neutral-800 mb-1 font-black">اسم الوحدة في الباقة (مثال: فستان أو طقم)</label>
-                  <input type="text" id="bundle-unit-label" value="قطعة" placeholder="مثال: روب / فستان / طقم" class="w-full bg-white border border-emerald-300 p-2 rounded-xl outline-none font-bold">
-                </div>
-                <div>
-                  <label class="block text-neutral-800 mb-1 font-black">سعر الباقة لـ (2 قطع) بالدينار *</label>
-                  <input type="number" id="bundle-price-2" oninput="updateBundlePreviewInAdmin()" placeholder="مثال: 7400" class="w-full bg-white border border-emerald-300 p-2 rounded-xl outline-none font-bold">
-                  <span id="bundle-save-2-hint" class="text-[10px] text-emerald-700 font-bold block mt-0.5"></span>
-                </div>
-                <div>
-                  <label class="block text-neutral-800 mb-1 font-black">سعر الباقة لـ (3 قطع - اختياري)</label>
-                  <input type="number" id="bundle-price-3" oninput="updateBundlePreviewInAdmin()" placeholder="مثال: 10600 (اتركه فارغاً لإخفاء خيار 3 قطع)" class="w-full bg-white border border-emerald-300 p-2 rounded-xl outline-none font-bold">
-                  <span id="bundle-save-3-hint" class="text-[10px] text-emerald-700 font-bold block mt-0.5"></span>
-                </div>
-              </div>
-            </div>
-
-            <div class="md:col-span-3">
-              <label class="block text-neutral-700 mb-1.5 font-black">اختيار المقاسات المتوفرة للقطعة (بالأرقام) *</label>
-              <div class="flex flex-wrap gap-2" id="admin-size-options">
-                <button type="button" onclick="toggleSizeBadge(this, '38')" class="size-badge border-2 border-laperla-border px-3.5 py-1.5 rounded-xl text-xs font-bold transition">38</button>
-                <button type="button" onclick="toggleSizeBadge(this, '40')" class="size-badge border-2 border-laperla-border px-3.5 py-1.5 rounded-xl text-xs font-bold transition">40</button>
-                <button type="button" onclick="toggleSizeBadge(this, '42')" class="size-badge border-2 border-laperla-border px-3.5 py-1.5 rounded-xl text-xs font-bold transition">42</button>
-                <button type="button" onclick="toggleSizeBadge(this, '44')" class="size-badge border-2 border-laperla-border px-3.5 py-1.5 rounded-xl text-xs font-bold transition">44</button>
-                <button type="button" onclick="toggleSizeBadge(this, '46')" class="size-badge border-2 border-laperla-border px-3.5 py-1.5 rounded-xl text-xs font-bold transition">46</button>
-                <button type="button" onclick="toggleSizeBadge(this, '48')" class="size-badge border-2 border-laperla-border px-3.5 py-1.5 rounded-xl text-xs font-bold transition">48</button>
-                <button type="button" onclick="toggleSizeBadge(this, '50')" class="size-badge border-2 border-laperla-border px-3.5 py-1.5 rounded-xl text-xs font-bold transition">50</button>
-              </div>
-              <input type="hidden" id="new-prod-sizes" value="38, 40, 42, 44">
-            </div>
-
-            <div class="md:col-span-3 space-y-2">
-              <label class="block text-neutral-800 font-black">إضافة الألوان المتوفرة *</label>
-              <div class="flex gap-2">
-                <input type="text" id="custom-color-input" placeholder="اكتب اسم اللون (مثال: أزرق جينز)..." class="flex-1 bg-laperla-cream border border-laperla-border p-2.5 rounded-xl outline-none font-bold text-xs">
-                <button type="button" onclick="addCustomColorFromInput()" class="gold-btn px-4 py-2 rounded-xl text-xs font-black flex items-center gap-1">
-                  <i data-lucide="plus" class="w-4 h-4"></i> إضافة اللون
-                </button>
-              </div>
-
-              <div class="flex flex-wrap gap-1.5 pt-1">
-                <button type="button" onclick="addAdminColor('أزرق جينز')" class="bg-white border border-neutral-300 hover:border-laperla-gold px-2.5 py-1 rounded-lg text-[11px] font-bold">+ أزرق جينز</button>
-                <button type="button" onclick="addAdminColor('أزرق ليل')" class="bg-white border border-neutral-300 hover:border-laperla-gold px-2.5 py-1 rounded-lg text-[11px] font-bold">+ أزرق ليل</button>
-                <button type="button" onclick="addAdminColor('الأسود الملكي')" class="bg-white border border-neutral-300 hover:border-laperla-gold px-2.5 py-1 rounded-lg text-[11px] font-bold">+ أسود ملكي</button>
-                <button type="button" onclick="addAdminColor('عنابي فاخر')" class="bg-white border border-neutral-300 hover:border-laperla-gold px-2.5 py-1 rounded-lg text-[11px] font-bold">+ عنابي فاخر</button>
-                <button type="button" onclick="addAdminColor('بيج ذهبي')" class="bg-white border border-neutral-300 hover:border-laperla-gold px-2.5 py-1 rounded-lg text-[11px] font-bold">+ بيج ذهبي</button>
-                <button type="button" onclick="addAdminColor('أبيض عاجي')" class="bg-white border border-neutral-300 hover:border-laperla-gold px-2.5 py-1 rounded-lg text-[11px] font-bold">+ أبيض عاجي</button>
-              </div>
-
-              <div id="admin-colors-tags-list" class="flex flex-wrap gap-1.5 min-h-[36px] p-2 bg-laperla-silk/50 rounded-xl border border-laperla-border"></div>
-              <input type="hidden" id="new-prod-colors" value="أزرق جينز, أزرق ليل">
-            </div>
-
-            <!-- جدول التحكم في توفر المتغيرات -->
-            <div class="md:col-span-3 border-2 border-laperla-gold/50 bg-laperla-cream/60 p-4 rounded-2xl space-y-3">
-              <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-1">
-                <div>
-                  <h5 class="text-xs font-black text-laperla-brown flex items-center gap-1.5">
-                    <i data-lucide="sliders" class="w-4 h-4 text-laperla-goldDark"></i>
-                    <span>المتغيرات المتاحة (إخفاء المقاس النافد حسب اللون)</span>
-                  </h5>
-                  <p class="text-[11px] text-neutral-500">اضغط على أيقونة العين بجانب التركيبة لإيقافها مؤقتاً ومنع طلبها عند نفاد المخزون</p>
-                </div>
-                <span id="variants-summary-badge" class="bg-white border border-laperla-border px-2.5 py-1 rounded-lg text-[11px] font-black text-neutral-700"></span>
-              </div>
-              <div id="admin-variants-matrix" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 max-h-64 overflow-y-auto pr-1"></div>
-            </div>
-
-            <!-- تحميل صور المنتج -->
-            <div class="md:col-span-3 border-2 border-dashed border-laperla-border p-4 rounded-2xl bg-laperla-silk/30 space-y-3">
-              <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
-                <div>
-                  <label class="block text-neutral-800 font-black">📁 تحميل صور القطعة من الهاتف (حتى 8 صور كاملة) *</label>
-                  <p class="text-[11px] text-neutral-500">اختاري حتى 8 صور من ألبوم هاتفك لمعاينة الفستان والظهر والتطريز بدقة.</p>
-                </div>
-                <span id="photo-upload-count" class="bg-white border border-laperla-gold text-laperla-brown text-[11px] font-bold px-3 py-1 rounded-full">0 / 8 صور محددة</span>
-              </div>
-              <input type="file" id="new-prod-files" accept="image/*" multiple onchange="handleMultipleImagesUpload(event)" class="w-full bg-white border border-neutral-300 p-2 rounded-xl text-xs cursor-pointer font-bold">
-              <div id="multi-images-preview-grid" class="grid grid-cols-4 sm:grid-cols-8 gap-2 pt-2"></div>
-            </div>
-
-            <!-- تحميل صور آراء الزبائن -->
-            <div class="md:col-span-3 border-2 border-dashed border-amber-400 p-4 rounded-2xl bg-amber-50/40 space-y-3">
-              <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
-                <div>
-                  <label class="block text-amber-950 font-black">💬 صور شاشة لآراء الزبائن حول هذا المنتج (3 صور كحد أقصى - اختياري)</label>
-                  <p class="text-[11px] text-amber-800">ارفعي لقطات شاشة لمحادثات واتساب أو إنستغرام لزبونات جربن هذا الموديل؛ ستظهر مباشرة تحت الصور في صفحة الشراء.</p>
-                </div>
-                <span id="review-photo-upload-count" class="bg-white border border-amber-400 text-amber-900 text-[11px] font-black px-3 py-1 rounded-full">0 / 3 صور آراء</span>
-              </div>
-              <input type="file" id="new-prod-review-files" accept="image/*" multiple onchange="handleMultipleReviewImagesUpload(event)" class="w-full bg-white border border-amber-300 p-2 rounded-xl text-xs cursor-pointer font-bold">
-              <div id="multi-review-images-preview-grid" class="grid grid-cols-3 sm:grid-cols-6 gap-2 pt-2"></div>
-            </div>
-
-            <div class="md:col-span-3">
-              <label class="block text-neutral-700 mb-1">وصف وخامة القطعة</label>
-              <textarea id="new-prod-desc" rows="2" placeholder="نوع القماش، تفاصيل الخياطة والتطريز..." class="w-full bg-laperla-cream border border-laperla-border p-2.5 rounded-xl outline-none font-bold"></textarea>
-            </div>
-
-            <div class="md:col-span-3 flex justify-end gap-2">
-              <button type="submit" id="save-product-submit-btn" class="gold-btn px-8 py-3 rounded-xl text-xs font-black shadow-md">
-                + نشر القطعة سحابياً لجميع الزبائن
-              </button>
-            </div>
-          </form>
-        </div>
-
-        <div class="bg-white p-6 rounded-2xl border border-neutral-200 shadow-sm">
-          <h4 class="text-base text-neutral-800 font-black mb-4">القطع المعروضة حالياً</h4>
-          <div id="admin-products-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- نافذة تعديل الطلبية وحفظها في Supabase -->
-  <div id="edit-order-modal" class="fixed inset-0 z-[70] hidden overflow-y-auto bg-black/75 backdrop-blur-sm p-3 sm:p-6">
-    <div class="relative bg-white border-2 border-laperla-gold rounded-3xl max-w-xl w-full mx-auto my-6 p-5 sm:p-7 shadow-2xl">
-      <div class="flex items-center justify-between border-b border-neutral-200 pb-3 mb-4">
-        <div>
-          <span class="text-[11px] font-black text-laperla-goldDark block">تحديث وحفظ دائم في Supabase</span>
-          <h3 class="text-lg font-black text-laperla-brown">تعديل الطلبية <span id="edit-order-title-id" class="font-mono text-sm"></span></h3>
-        </div>
-        <button type="button" onclick="closeEditOrderModal()" class="text-neutral-400 hover:text-black p-1.5 rounded-full hover:bg-neutral-100">
-          <i data-lucide="x" class="w-5 h-5"></i>
-        </button>
-      </div>
-
-      <form onsubmit="handleSaveOrderEdit(event)" class="space-y-3.5 text-xs font-bold">
-        <input type="hidden" id="edit-order-id">
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div>
-            <label class="block text-neutral-700 mb-1">اسم الزبونة *</label>
-            <input type="text" id="edit-order-name" required class="w-full bg-laperla-cream border border-laperla-border rounded-xl px-3 py-2.5 outline-none focus:border-laperla-gold font-bold">
-          </div>
-          <div>
-            <label class="block text-neutral-700 mb-1">رقم الهاتف *</label>
-            <input type="tel" id="edit-order-phone" required dir="ltr" class="w-full bg-laperla-cream border border-laperla-border rounded-xl px-3 py-2.5 outline-none focus:border-laperla-gold font-bold text-left">
-          </div>
-        </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div>
-            <label class="block text-neutral-700 mb-1">الولاية *</label>
-            <select id="edit-order-wilaya" class="w-full bg-laperla-cream border border-laperla-border rounded-xl px-3 py-2.5 outline-none focus:border-laperla-gold font-bold"></select>
-          </div>
-          <div>
-            <label class="block text-neutral-700 mb-1">البلدية</label>
-            <input type="text" id="edit-order-commune" class="w-full bg-laperla-cream border border-laperla-border rounded-xl px-3 py-2.5 outline-none focus:border-laperla-gold font-bold">
-          </div>
-        </div>
-        <div>
-          <label class="block text-neutral-700 mb-1">القطعة / المنتج *</label>
-          <input type="text" id="edit-order-product" required class="w-full bg-laperla-cream border border-laperla-border rounded-xl px-3 py-2.5 outline-none focus:border-laperla-gold font-bold">
-        </div>
-        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
-          <div>
-            <label class="block text-neutral-700 mb-1">اللون</label>
-            <input type="text" id="edit-order-color" class="w-full bg-laperla-cream border border-laperla-border rounded-xl px-3 py-2.5 outline-none focus:border-laperla-gold font-bold">
-          </div>
-          <div>
-            <label class="block text-neutral-700 mb-1">المقاس</label>
-            <input type="text" id="edit-order-size" class="w-full bg-laperla-cream border border-laperla-border rounded-xl px-3 py-2.5 outline-none focus:border-laperla-gold font-bold">
-          </div>
-          <div class="col-span-2 sm:col-span-1">
-            <label class="block text-neutral-700 mb-1">المبلغ الكلي (دج) *</label>
-            <input type="number" id="edit-order-total" required min="0" class="w-full bg-laperla-cream border border-laperla-border rounded-xl px-3 py-2.5 outline-none focus:border-laperla-gold font-black text-laperla-brown">
-          </div>
-        </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div>
-            <label class="block text-neutral-700 mb-1">نوع التوصيل</label>
-            <select id="edit-order-shipping" class="w-full bg-laperla-cream border border-laperla-border rounded-xl px-3 py-2.5 outline-none focus:border-laperla-gold font-bold">
-              <option value="توصيل للمنزل">🏠 توصيل للمنزل</option>
-              <option value="استلام من مكتب التوصيل">🏢 استلام من مكتب التوصيل</option>
-            </select>
-          </div>
-          <div>
-            <label class="block text-neutral-700 mb-1">حالة الطلبية</label>
-            <select id="edit-order-status" class="w-full bg-laperla-cream border border-laperla-border rounded-xl px-3 py-2.5 outline-none focus:border-laperla-gold font-black">
-              <option value="قيد الانتظار">🟡 قيد الانتظار</option>
-              <option value="مؤكدة">🟢 مؤكدة</option>
-              <option value="في مكتب التوصيل">🔵 في مكتب التوصيل</option>
-              <option value="تم التوصيل">✅ تم التوصيل</option>
-              <option value="ملغاة">🔴 ملغاة</option>
-            </select>
-          </div>
-        </div>
-        <div>
-          <label class="block text-neutral-700 mb-1">ملاحظات الإدارة (اختياري)</label>
-          <textarea id="edit-order-notes" rows="2" placeholder="مثال: الزبونة طلبت الاتصال بعد الخامسة مساءً..." class="w-full bg-laperla-cream border border-laperla-border rounded-xl px-3 py-2 outline-none focus:border-laperla-gold font-bold"></textarea>
-        </div>
-        <div class="flex justify-end gap-2 pt-3 border-t border-neutral-200">
-          <button type="button" onclick="closeEditOrderModal()" class="bg-neutral-100 hover:bg-neutral-200 text-neutral-700 px-4 py-2.5 rounded-xl font-black">إلغاء</button>
-          <button type="submit" id="save-order-edit-btn" class="gold-btn px-6 py-2.5 rounded-xl font-black flex items-center gap-1.5 shadow">
-            <i data-lucide="save" class="w-4 h-4"></i> حفظ التعديل في Supabase
-          </button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- الفوتر الرسمي -->
-  <footer class="bg-laperla-silk border-t-2 border-laperla-border py-8 px-6 text-center text-xs text-neutral-700 font-bold">
-    <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
-      <div>
-        <p class="text-2xl font-serif font-black text-laperla-brown">la Pérla</p>
-        <p class="text-[11px] text-laperla-goldDark font-extrabold">L'élégance au féminin • الجزائر</p>
-      </div>
-      <div class="flex items-center gap-4 text-xs">
-        <a href="https://www.instagram.com/la_perla2027?exln=MXc3MXhnaTZmZmF5Ng==" target="_blank" rel="noopener noreferrer" class="hover:text-laperla-brown">Instagram</a>
-        <span>•</span>
-        <a href="https://www.facebook.com/share/1E3YfXJyKX/" target="_blank" rel="noopener noreferrer" class="hover:text-laperla-brown">Facebook</a>
-        <span>•</span>
-        <a href="https://www.tiktok.com/@_perla102" target="_blank" rel="noopener noreferrer" class="hover:text-laperla-brown">TikTok</a>
-        <span>•</span>
-        <a href="brand.html" class="hover:text-laperla-brown">عن الدار وعرض باريس</a>
-      </div>
-      <div class="text-neutral-500">
-        <span>© 2026 la Pérla. جميع الحقوق محفوظة.</span>
-      </div>
-    </div>
-  </footer>
-
-  <!-- سكريبت العمليات والإحصائيات المكتمل -->
-  <script>
     const shippingRatesByWilaya = {
       "01": { home: 1300, desk: 900 }, "02": { home: 750, desk: 450 }, "03": { home: 900, desk: 550 }, "04": { home: 800, desk: 450 },
       "05": { home: 800, desk: 450 }, "06": { home: 750, desk: 450 }, "07": { home: 950, desk: 550 }, "08": { home: 1100, desk: 700 },
@@ -1141,10 +85,8 @@
       const qs = new URLSearchParams(window.location.search);
       const adProductId = qs.get('p') || qs.get('product');
       if (adProductId) await openAdProductFast(adProductId);
-      fetchCommunesData();
       await loadLiveProducts();
-      checkAdminParam();
-      if (isAdminLoggedIn) loadOrders();
+      await checkAdminParam();
       renderAdminColorTags();
       renderAdminVariantsMatrix();
       lucide.createIcons();
@@ -1239,15 +181,19 @@
       });
     }
 
-    function checkAdminParam() {
-      const urlParams = new URLSearchParams(window.location.search);
-      if (urlParams.get('admin') === '1' || window.location.hash === '#admin') {
-        openAdminModal();
-      }
-      if (localStorage.getItem('laperla_admin_auth') === 'true') {
-        isAdminLoggedIn = true;
-        document.getElementById('admin-floating-switch').classList.remove('hidden');
-      }
+    async function checkAdminParam() {
+      // الدخول للإدارة يتأكد منو Supabase Auth (ماشي رمز مكتوب في الصفحة)
+      try {
+        const { data } = await db.auth.getSession();
+        const email = data?.session?.user?.email || '';
+        if (email.toLowerCase() === CONFIG.ADMIN_EMAIL.toLowerCase()) {
+          isAdminLoggedIn = true;
+          document.getElementById('admin-floating-switch').classList.remove('hidden');
+          switchToAdminDashboard();
+          return;
+        }
+      } catch (e) {}
+      openAdminModal();
     }
 
     function handleSecretLogoClicks() {
@@ -1311,7 +257,7 @@
     }
 
     async function loadLiveProducts() {
-      const isAdmin = isAdminLoggedIn || localStorage.getItem('laperla_admin_auth') === 'true';
+      const isAdmin = isAdminLoggedIn;
       const cols = isAdmin ? '*' : 'id,name,title_fr,price,old_price,category,is_sale,is_best,sizes,colors,description,image_url,created_at';
       try {
         const { data, error } = await db.from('products').select(cols).order('created_at', { ascending: false });
@@ -1455,19 +401,29 @@
       });
     }
 
-    async function fetchCommunesData() {
-      try {
-        const res = await fetch('https://cdn.jsdelivr.net/gh/AbderrahmeneDZ/Wilaya-Of-Algeria@master/Commune_Of_Algeria.json');
-        allCommunesData = await res.json();
-      } catch (e) {}
+    let communesPromise = null;
+    function fetchCommunesData() {
+      if (!communesPromise) {
+        communesPromise = fetch('https://cdn.jsdelivr.net/gh/AbderrahmeneDZ/Wilaya-Of-Algeria@master/Commune_Of_Algeria.json')
+          .then(res => res.json())
+          .then(data => { allCommunesData = Array.isArray(data) ? data : []; })
+          .catch(() => { communesPromise = null; });
+      }
+      return communesPromise;
     }
 
-    function onWilayaChange() {
+    async function onWilayaChange() {
       const wilayaCode = document.getElementById('order-wilaya').value;
       const communeSelect = document.getElementById('order-commune');
       communeSelect.innerHTML = '<option value="">-- اختاري البلدية --</option>';
 
-      if (!wilayaCode) return;
+      if (!wilayaCode) { calculateShippingCost(); return; }
+      if (!NEW_WILAYAS_COMMUNES[wilayaCode] && allCommunesData.length === 0) {
+        communeSelect.innerHTML = '<option value="">جاري التحميل...</option>';
+        await fetchCommunesData();
+        if (document.getElementById('order-wilaya').value !== wilayaCode) return;
+        communeSelect.innerHTML = '<option value="">-- اختاري البلدية --</option>';
+      }
 
       if (NEW_WILAYAS_COMMUNES[wilayaCode]) {
         NEW_WILAYAS_COMMUNES[wilayaCode].forEach(c => {
@@ -1696,7 +652,7 @@
 
         const colorsHtml = prodColors.length > 1
           ? `<div>
-               <label class="kb-label">اللون (Couleur) *</label>
+               <label class="kb-label">اللون *</label>
                <div class="kb-chips">
                  ${prodColors.map(c => {
                    const isSelected = (c === sel.color);
@@ -1725,7 +681,7 @@
             ${slotHeader}
             ${colorsHtml}
             <div>
-              <label class="kb-label">المقاس (Taille) *</label>
+              <label class="kb-label">المقاس *</label>
               <div class="kb-sizes">${sizesHtml}</div>
             </div>
           </div>
@@ -1741,7 +697,7 @@
       } else {
         submitBtn.disabled = false;
         submitBtn.classList.remove('opacity-50', 'cursor-not-allowed');
-        submitBtn.innerHTML = `<span>تأكيد حجز الطلبية الآن (الدفع عند الاستلام)</span><i data-lucide="check-circle" class="w-5 h-5 shrink-0"></i>`;
+        submitBtn.innerHTML = `<span>أطلبي الآن – الدفع عند الاستلام</span><i data-lucide="check-circle" class="w-5 h-5 shrink-0"></i>`;
       }
       lucide.createIcons();
     }
@@ -1809,9 +765,28 @@
       return unitPrice * selectedBundleQty;
     }
 
+    // مطابقة الإعلان مع صفحة الشراء: نفس كلمات الإعلان تظهر أعلى النافذة
+    const AD_MATCH = {
+      'ae19bf5b-015d-4bc8-b5a8-cbb3116debcd': {
+        title: 'يناير جاي والحفلة تحب طلة تبان ✨',
+        sub: 'قفطان قبائلي من la Pérla بقماش مازيراتي فخم · تخفيض نهاية السنة والتوصيل لكل الولايات'
+      }
+    };
+
+    function applyAdMatch(prodId) {
+      const banner = document.getElementById('ad-match-banner');
+      if (!banner) return;
+      const m = AD_MATCH[String(prodId)];
+      if (!m) { banner.classList.add('hidden'); return; }
+      document.getElementById('ad-match-title').textContent = m.title;
+      document.getElementById('ad-match-sub').textContent = m.sub;
+      banner.classList.remove('hidden');
+    }
+
     function openProductModal(productId) {
       currentProduct = liveProducts.find(p => p.id == productId);
       if (!currentProduct) return;
+      applyAdMatch(currentProduct.id);
 
       selectedImageIndex = 0;
       selectedBundleQty = 1;
@@ -1867,7 +842,8 @@
         currency: 'DZD'
       });
 
-      trackCheckoutForCurrentSelection(1);
+      // InitiateCheckout لم يعد يُرسل عند فتح النافذة، بل عند أول تفاعل فعلي مع الطلب
+      checkoutTrackedFor = null;
 
       const modal = document.getElementById('product-modal');
       modal.classList.remove('hidden');
@@ -1916,12 +892,12 @@
       const total = itemsPrice + shipping;
       const itemLabelEl = document.getElementById('price-item-label');
       if (itemLabelEl) {
-        itemLabelEl.textContent = selectedBundleQty > 1 ? `سعر الباقة (${selectedBundleQty} قطع):` : 'سعر القطعة (Prix):';
+        itemLabelEl.textContent = selectedBundleQty > 1 ? `سعر الباقة (${selectedBundleQty} قطع):` : 'سعر القطعة:';
       }
 
       document.getElementById('price-item-summary').textContent = `${itemsPrice.toLocaleString('ar-DZ')} دج`;
-      document.getElementById('price-shipping-summary').textContent = wilayaCode ? `${shipping.toLocaleString('ar-DZ')} دج` : 'حددي الولاية أولاً';
-      document.getElementById('price-total-summary').textContent = `${total.toLocaleString('ar-DZ')} دج`;
+      document.getElementById('price-shipping-summary').textContent = wilayaCode ? `${shipping.toLocaleString('ar-DZ')} دج` : 'حسب الولاية';
+      document.getElementById('price-total-summary').textContent = wilayaCode ? `${total.toLocaleString('ar-DZ')} دج` : `${itemsPrice.toLocaleString('ar-DZ')} دج + التوصيل`;
     }
 
     function encodeOrderMetadataToAddress(baseAddress, meta) {
@@ -2013,8 +989,23 @@
       }, orderId);
     }
 
+    // يُرسل InitiateCheckout مرة واحدة فقط لكل فتح لنافذة المنتج
+    var checkoutTrackedFor = null;
+
+    // أول تفاعل مع نموذج الطلب (نقر على حقل أو اختيار) = بدء الطلب فعلاً
+    document.addEventListener('focusin', (ev) => {
+      const t = ev.target;
+      if (t && t.closest && t.closest('#order-form')) {
+        fetchCommunesData();
+        trackCheckoutForCurrentSelection(selectedBundleQty || 1);
+      }
+    });
+
     function trackCheckoutForCurrentSelection(qty = 1) {
       if (!currentProduct) return;
+      const trackKey = String(currentProduct.id);
+      if (checkoutTrackedFor === trackKey) return;
+      checkoutTrackedFor = trackKey;
       const itemsPrice = getCurrentBundleItemsPrice();
       const titleWithBundle = qty > 1
         ? `${currentProduct.title} [باقة ${qty} قطع]`
@@ -2105,8 +1096,6 @@
         ? `${currentProduct.title} [باقة ${selectedBundleQty} قطع]`
         : currentProduct.title;
 
-      // إرسال حدث Purchase فوراً قبل أي طلبات شبكة أو إغلاق نافذة
-      firePurchasePixelImmediate(orderId, totalAmount, productTitleWithBundle, currentProduct.id, selectedBundleQty);
 
       const orderData = {
         id: orderId,
@@ -2126,56 +1115,54 @@
         notes: ''
       };
 
-      localStorage.setItem('laperla_last_submit_time', nowTs);
-      saveOrder(orderData);
-
+      // الطلبية تتبعث للسيرفر تاعنا (/api/order): هو اللي يسجلها في Supabase ويبعت التيليغرام
+      let apiOk = false;
       try {
-        await db.from('orders').insert([{
-          order_number: orderId,
-          customer_name: `${name} (${variantsDetailText})`,
-          phone: cleanPhone,
-          wilaya_code: parseInt(wilayaCode) || 0,
-          wilaya_name: wilayaName,
-          commune: commune,
-          address: encodeOrderMetadataToAddress(`${shippingType} - ${commune}`, {
-            product: productTitleWithBundle,
-            color: colorSummary,
-            size: sizeSummary,
+        const res = await fetch('/api/order', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            orderId,
+            productId: currentProduct.id,
+            productTitle: currentProduct.title,
+            productTitleWithBundle,
+            bundleQty: selectedBundleQty || 1,
+            variants: bundleSelections.map(s => ({ color: s.color, size: s.size })),
+            variantsDetailText,
+            colorSummary,
+            sizeSummary,
+            name,
+            phone: cleanPhone,
+            wilayaCode,
+            wilayaName,
+            commune,
+            shippingType,
+            itemsPrice,
+            shippingCost,
             total: totalAmount,
-            shippingType: shippingType,
-            notes: ''
-          }),
-          status: 'قيد الانتظار'
-        }]);
+            website: document.getElementById('bot-trap-field')?.value || ''
+          })
+        });
+        const out = await res.json().catch(() => ({}));
+        apiOk = res.ok && out && out.ok === true;
       } catch (err) {}
 
-      const telegramVariantsLines = bundleSelections.length === 1
-        ? `🎨 *اللون:* ${bundleSelections[0].color}\n📏 *المقاس (رقم):* ${bundleSelections[0].size}`
-        : `🎁 *نوع العرض:* باقة (${bundleSelections.length} قطع)\n` + bundleSelections.map((s, i) => `   • قطعة ${i + 1}: اللون *${s.color}* | المقاس *${s.size}*`).join('\n');
+      if (!apiOk) {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = `<span>أطلبي الآن – الدفع عند الاستلام</span><i data-lucide="check-circle" class="w-5 h-5 shrink-0"></i>`;
+        lucide.createIcons();
+        alert('⚠️ تعذّر تسجيل طلبيتك بسبب مشكل في الاتصال. يرجى المحاولة مرة أخرى، أو الاتصال بنا على الرقم 0' + String(CONFIG.MANAGER_PHONE).slice(3));
+        return;
+      }
 
-      const telegramMessage =
-        `👑 *طلب جديد فاخر - دار la Pérla* 👑\n\n` +
-        `🔖 *رقم الطلبية:* \`${orderId}\`\n` +
-        `👗 *القطعة:* ${currentProduct.title}\n` +
-        `${telegramVariantsLines}\n` +
-        `💰 *المبلغ الإجمالي:* *${totalAmount.toLocaleString('ar-DZ')} دج*\n` +
-        `----------------------------------------\n` +
-        `👤 *بيانات الزبونة:*\n` +
-        `• الاسم: ${name}\n` +
-        `• الهاتف: \`${cleanPhone}\`\n` +
-        `• الولاية: ${wilayaName}\n` +
-        `• البلدية: ${commune}\n` +
-        `• خيار التوصيل: ${shippingType}\n` +
-        `----------------------------------------\n` +
-        `🕒 التاريخ: ${orderDate}`;
-
-      const telegramUrl = `https://api.telegram.org/bot${CONFIG.TELEGRAM_BOT_TOKEN}/sendMessage?chat_id=${CONFIG.TELEGRAM_CHAT_ID}&text=${encodeURIComponent(telegramMessage)}&parse_mode=Markdown`;
-      fetch(telegramUrl, { method: 'GET', mode: 'no-cors' }).catch(e => console.log(e));
+      localStorage.setItem('laperla_last_submit_time', nowTs);
+      // حدث Purchase يتبعث غير بعد ما الطلبية تتسجل فعلاً
+      firePurchasePixelImmediate(orderId, totalAmount, productTitleWithBundle, currentProduct.id, selectedBundleQty);
 
       closeProductModal();
       document.getElementById('order-form').reset();
       submitBtn.disabled = false;
-      submitBtn.innerHTML = `<span>تأكيد حجز الطلبية الآن (الدفع عند الاستلام)</span><i data-lucide="check-circle" class="w-5 h-5 shrink-0"></i>`;
+      submitBtn.innerHTML = `<span>أطلبي الآن – الدفع عند الاستلام</span><i data-lucide="check-circle" class="w-5 h-5 shrink-0"></i>`;
 
       document.getElementById('thank-cust-name').textContent = name;
       document.getElementById('thank-order-id').textContent = orderId;
@@ -2709,7 +1696,7 @@
       const remainingSlots = 8 - currentUploadedImages.length;
       if (remainingSlots <= 0) { alert("⚠️ لقد وصلت للحد الأقصى المسموح به (8 صور للقطعة)."); return; }
       for (const file of files.slice(0, remainingSlots)) {
-        currentUploadedImages.push(await compressImageFile(file));
+        currentUploadedImages.push(await uploadImageDataUrl(await compressImageFile(file), 'products'));
       }
       renderUploadedImagesGrid();
     }
@@ -2738,7 +1725,7 @@
       if (remainingSlots <= 0) { alert("⚠️ الحد الأقصى لصور آراء الزبائن هو 3 صور شاشة لكل منتج."); e.target.value = ''; return; }
       if (files.length > remainingSlots) alert(`ℹ️ سيتم اختيار أول ${remainingSlots} صور فقط.`);
       for (const file of files.slice(0, remainingSlots)) {
-        currentUploadedReviewImages.push(await compressImageFile(file, 750, 0.78));
+        currentUploadedReviewImages.push(await uploadImageDataUrl(await compressImageFile(file, 750, 0.78), 'reviews'));
       }
       e.target.value = '';
       renderUploadedReviewImagesGrid();
@@ -3072,6 +2059,8 @@
     }
 
     function openAdminModal() {
+      const emailEl = document.getElementById('admin-email');
+      if (emailEl && !emailEl.value) emailEl.value = CONFIG.ADMIN_EMAIL;
       document.getElementById('admin-login-modal').classList.remove('hidden');
       document.getElementById('secret-pin').focus();
     }
@@ -3081,17 +2070,23 @@
       document.getElementById('pin-error').classList.add('hidden');
     }
 
-    function verifyAdminSecret(e) {
+    async function verifyAdminSecret(e) {
       e.preventDefault();
-      const pin = document.getElementById('secret-pin').value;
-      if (pin === CONFIG.ADMIN_PIN) {
-        isAdminLoggedIn = true;
-        closeAdminModal();
-        document.getElementById('admin-floating-switch').classList.remove('hidden');
-        switchToAdminDashboard();
-      } else {
-        document.getElementById('pin-error').classList.remove('hidden');
+      const email = document.getElementById('admin-email').value.trim();
+      const password = document.getElementById('secret-pin').value;
+      const errEl = document.getElementById('pin-error');
+      errEl.classList.add('hidden');
+      const { data, error } = await db.auth.signInWithPassword({ email, password });
+      if (error || !data?.session || email.toLowerCase() !== CONFIG.ADMIN_EMAIL.toLowerCase()) {
+        if (data?.session) await db.auth.signOut();
+        errEl.classList.remove('hidden');
+        return;
       }
+      document.getElementById('secret-pin').value = '';
+      isAdminLoggedIn = true;
+      closeAdminModal();
+      document.getElementById('admin-floating-switch').classList.remove('hidden');
+      switchToAdminDashboard();
     }
 
     function toggleAdminVisitorView() {
@@ -3120,12 +2115,83 @@
       lucide.createIcons();
     }
 
-    function logoutAdmin() {
+    async function logoutAdmin() {
       isAdminLoggedIn = false;
-      document.getElementById('admin-floating-switch').classList.add('hidden');
-      document.getElementById('admin-dashboard-view').classList.add('hidden');
-      document.getElementById('storefront-view').classList.remove('hidden');
+      try { await db.auth.signOut(); } catch (e) {}
+      window.location.href = '/';
     }
-  </script>
-</body>
-</html>
+  
+
+    /* ================= تخزين الصور في Supabase Storage (بلاصة base64 في قاعدة البيانات) ================= */
+    const IMAGES_BUCKET = 'product-images';
+
+    function dataUrlToBlob(dataUrl) {
+      const [meta, b64] = String(dataUrl).split(',');
+      const mime = (meta.match(/data:([^;]+)/) || [])[1] || 'image/jpeg';
+      const bin = atob(b64);
+      const arr = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+      return new Blob([arr], { type: mime });
+    }
+
+    async function uploadImageDataUrl(dataUrl, folder) {
+      if (typeof dataUrl !== 'string' || !dataUrl.startsWith('data:')) return dataUrl;
+      try {
+        const blob = dataUrlToBlob(dataUrl);
+        const ext = blob.type === 'image/png' ? 'png' : (blob.type === 'image/webp' ? 'webp' : 'jpg');
+        const path = `${folder}/${Date.now()}-${Math.random().toString(36).slice(2, 10)}.${ext}`;
+        const { error } = await db.storage.from(IMAGES_BUCKET).upload(path, blob, {
+          contentType: blob.type, cacheControl: '31536000', upsert: false
+        });
+        if (error) throw error;
+        return db.storage.from(IMAGES_BUCKET).getPublicUrl(path).data.publicUrl;
+      } catch (e) {
+        console.warn('upload failed, keeping inline image', e);
+        return dataUrl;
+      }
+    }
+
+    async function migrateImagesToStorage() {
+      const btn = document.getElementById('migrate-images-btn');
+      const status = document.getElementById('migrate-images-status');
+      if (!confirm('نقل كل صور المنتجات القديمة من قاعدة البيانات إلى التخزين؟ (يصير الموقع أخف بزاف)')) return;
+      btn.disabled = true;
+      let moved = 0, failed = 0, updatedProducts = 0;
+      try {
+        const { data: rows, error } = await db.from('products').select('id,images,image_url');
+        if (error) throw error;
+        for (let r = 0; r < rows.length; r++) {
+          const row = rows[r];
+          status.textContent = `المنتج ${r + 1} من ${rows.length}... (${moved} صورة تنقلت)`;
+          let changed = false;
+          const newImages = [];
+          for (const img of (Array.isArray(row.images) ? row.images : [])) {
+            if (typeof img !== 'string') { newImages.push(img); continue; }
+            const isReview = img.startsWith(REVIEW_IMG_PREFIX);
+            const raw = isReview ? img.slice(REVIEW_IMG_PREFIX.length) : img;
+            if (raw.startsWith('data:')) {
+              const url = await uploadImageDataUrl(raw, isReview ? 'reviews' : 'products');
+              if (url.startsWith('data:')) { failed++; newImages.push(img); }
+              else { moved++; changed = true; newImages.push(isReview ? REVIEW_IMG_PREFIX + url : url); }
+            } else newImages.push(img);
+          }
+          const update = {};
+          if (changed) update.images = newImages;
+          if (typeof row.image_url === 'string' && row.image_url.startsWith('data:')) {
+            const firstProduct = newImages.find(x => typeof x === 'string' && !x.startsWith(REVIEW_IMG_PREFIX) && !x.startsWith('data:'));
+            const url = firstProduct || await uploadImageDataUrl(row.image_url, 'products');
+            if (!url.startsWith('data:')) { update.image_url = url; if (!firstProduct) moved++; }
+            else failed++;
+          }
+          if (Object.keys(update).length) {
+            const { error: upErr } = await db.from('products').update(update).eq('id', row.id);
+            if (upErr) failed++; else updatedProducts++;
+          }
+        }
+        status.textContent = `✅ كملت: ${moved} صورة تنقلت، ${updatedProducts} منتج تحدّث${failed ? `، ${failed} ما تنقلوش` : ''}.`;
+        await loadLiveProducts();
+      } catch (e) {
+        status.textContent = '⚠️ صرا مشكل: ' + (e.message || e);
+      }
+      btn.disabled = false;
+    }

@@ -1,0 +1,1211 @@
+
+    const CONFIG = {
+      MANAGER_PHONE: "213542634573",
+      SUPABASE_URL: "https://duwazuxedzussasjphqe.supabase.co",
+      SUPABASE_KEY: "sb_publishable_OXs_iWjYnTZW6mSI7LeN8Q_jQQ7r5aC"
+    };
+    const db = supabase.createClient(CONFIG.SUPABASE_URL, CONFIG.SUPABASE_KEY);
+
+    /* ================= كود التتبع التلقائي وحماية التكرار ================= */
+    (function trackStoreVisit() {
+      try {
+        const hasTrackedSession = sessionStorage.getItem('laperla_session_logged');
+        if (hasTrackedSession) return;
+
+        const urlParams = new URLSearchParams(window.location.search);
+        const ref = document.referrer.toLowerCase();
+        let source = 'Direct';
+
+        if (urlParams.get('utm_source')) {
+          source = urlParams.get('utm_source');
+        } else if (urlParams.get('ttclid') || ref.includes('tiktok.com')) {
+          source = 'TikTok';
+        } else if (urlParams.get('fbclid') || ref.includes('facebook.com') || ref.includes('fb.com')) {
+          source = 'Facebook';
+        } else if (urlParams.get('igshid') || ref.includes('instagram.com')) {
+          source = 'Instagram';
+        } else if (urlParams.get('gclid') || ref.includes('google.')) {
+          source = 'Google';
+        }
+
+        let sessionId = localStorage.getItem('laperla_vid');
+        if (!sessionId) {
+          sessionId = 'v_' + Math.random().toString(36).substring(2, 10);
+          localStorage.setItem('laperla_vid', sessionId);
+        }
+
+        db.from('store_visits').insert([{
+          source: source,
+          session_id: sessionId,
+          page: window.location.pathname || '/'
+        }]).then(() => {
+          sessionStorage.setItem('laperla_session_logged', 'true');
+        }).catch(() => {});
+      } catch (e) {}
+    })();
+  
+
+    const shippingRatesByWilaya = {
+      "01": { home: 1300, desk: 900 }, "02": { home: 750, desk: 450 }, "03": { home: 900, desk: 550 }, "04": { home: 800, desk: 450 },
+      "05": { home: 800, desk: 450 }, "06": { home: 750, desk: 450 }, "07": { home: 950, desk: 550 }, "08": { home: 1100, desk: 700 },
+      "09": { home: 600, desk: 400 }, "10": { home: 650, desk: 450 }, "11": { home: 1600, desk: 1100 }, "12": { home: 850, desk: 500 },
+      "13": { home: 800, desk: 500 }, "14": { home: 850, desk: 450 }, "15": { home: 700, desk: 450 }, "16": { home: 600, desk: 400 },
+      "17": { home: 900, desk: 550 }, "18": { home: 750, desk: 450 }, "19": { home: 750, desk: 450 }, "20": { home: 850, desk: 500 },
+      "21": { home: 800, desk: 450 }, "22": { home: 800, desk: 450 }, "23": { home: 800, desk: 450 }, "24": { home: 850, desk: 450 },
+      "25": { home: 750, desk: 450 }, "26": { home: 700, desk: 450 }, "27": { home: 800, desk: 450 }, "28": { home: 800, desk: 450 },
+      "29": { home: 800, desk: 500 }, "30": { home: 950, desk: 600 }, "31": { home: 750, desk: 450 }, "32": { home: 1100, desk: 700 },
+      "33": { home: 1500, desk: 1100 }, "34": { home: 750, desk: 450 }, "35": { home: 450, desk: 300 }, "36": { home: 850, desk: 450 },
+      "37": { home: 1500, desk: 950 }, "38": { home: 800, desk: 500 }, "39": { home: 950, desk: 600 }, "40": { home: 850, desk: 500 },
+      "41": { home: 850, desk: 500 }, "42": { home: 600, desk: 450 }, "43": { home: 850, desk: 450 }, "44": { home: 800, desk: 450 },
+      "45": { home: 1100, desk: 600 }, "46": { home: 850, desk: 450 }, "47": { home: 950, desk: 550 }, "48": { home: 800, desk: 450 },
+      "49": { home: 1400, desk: 750 }, "51": { home: 950, desk: 550 }, "52": { home: 1300, desk: 800 }, "53": { home: 1500, desk: 1100 },
+      "55": { home: 950, desk: 600 }, "56": { home: 2200, desk: 1550 }, "57": { home: 950, desk: 700 }, "58": { home: 1000, desk: 700 }
+    };
+
+    const wilayasList = [
+      { code: "01", name: "أدرار" }, { code: "02", name: "الشلف" }, { code: "03", name: "الأغواط" }, { code: "04", name: "أم البواقي" },
+      { code: "05", name: "باتنة" }, { code: "06", name: "بجاية" }, { code: "07", name: "بسكرة" }, { code: "08", name: "بشار" },
+      { code: "09", name: "البليدة" }, { code: "10", name: "البويرة" }, { code: "11", name: "تمنراست" }, { code: "12", name: "تبسة" },
+      { code: "13", name: "تلمسان" }, { code: "14", name: "تيارت" }, { code: "15", name: "تيزي وزو" }, { code: "16", name: "الجزائر" },
+      { code: "17", name: "الجلفة" }, { code: "18", name: "جيجل" }, { code: "19", name: "سطيف" }, { code: "20", name: "سعيدة" },
+      { code: "21", name: "سكيكدة" }, { code: "22", name: "سيدي بلعباس" }, { code: "23", name: "عنابة" }, { code: "24", name: "قالمة" },
+      { code: "25", name: "قسنطينة" }, { code: "26", name: "المدية" }, { code: "27", name: "مستغانم" }, { code: "28", name: "المسيلة" },
+      { code: "29", name: "معسكر" }, { code: "30", name: "ورقلة" }, { code: "31", name: "وهران" }, { code: "32", name: "البيض" },
+      { code: "33", name: "إليزي" }, { code: "34", name: "برج بوعريريج" }, { code: "35", name: "بومرداس" }, { code: "36", name: "الطارف" },
+      { code: "37", name: "تندوف" }, { code: "38", name: "تسمسيلت" }, { code: "39", name: "الوادي" }, { code: "40", name: "خنشلة" },
+      { code: "41", name: "سوق أهراس" }, { code: "42", name: "تيبازة" }, { code: "43", name: "ميلة" }, { code: "44", name: "عين الدفلى" },
+      { code: "45", name: "النعامة" }, { code: "46", name: "عين تموشنت" }, { code: "47", name: "غرداية" }, { code: "48", name: "غليزان" },
+      { code: "49", name: "تيميمون" }, { code: "50", name: "برج باجي مختار" }, { code: "51", name: "أولاد جلال" }, { code: "52", name: "بني عباس" },
+      { code: "53", name: "عين صالح" }, { code: "54", name: "عين قزام" }, { code: "55", name: "تقرت" }, { code: "56", name: "جانت" },
+      { code: "57", name: "المغير" }, { code: "58", name: "المنيعة" }
+    ];
+
+    const NEW_WILAYAS_COMMUNES = {
+      "49": ["تيميمون", "أولاد سعيد", "أنزاغمير", "أوقروت", "دلدول", "المطارفة", "شروين", "طالمين", "أولاد عيسى", "تينركوك"],
+      "50": ["برج باجي مختار", "تيمياوين"],
+      "51": ["أولاد جلال", "سيدي خالد", "الدوسن", "الشعيبة", "البسباس", "رأس الميعاد"],
+      "52": ["بني عباس", "أقلي", "الواتة", "كرزاز", "أولاد خضير", "تبلبلة", "تامترت", "بني يخلف", "تيمودي", "قصابي"],
+      "53": ["عين صالح", "إن غار", "فقارة الزاوية"],
+      "54": ["عين قزام", "تين زواتين"],
+      "55": ["توقرت", "النزلة", "تبسبست", "الزاوية العابدية", "تماسين", "بلدة عمر", "المقارين", "سيدي سليمان", "الطيبات", "بن ناصر", "المنقر", "الحجيرة", "العالية", "البرمة"],
+      "56": ["جانت", "برج الحواس"],
+      "57": ["المغير", "أم الطيور", "سطيل", "سيدي خليل", "جامعة", "سيدي عمران", "تندلة", "مرارة"],
+      "58": ["المنيعة", "حاسي القارة", "حاسي الفحل"]
+    };
+
+    const REVIEW_IMG_PREFIX = 'REVIEW::';
+
+    let liveProducts = [];
+    let currentProduct = null;
+    let selectedImageIndex = 0;
+    let allCommunesData = [];
+    let isAdminLoggedIn = false;
+    let logoClicks = 0;
+    let logoTimer = null;
+    let editingProductId = null;
+    let currentUploadedImages = [];
+    let currentUploadedReviewImages = [];
+    let currentAdminColors = ['أزرق جينز', 'أزرق ليل'];
+    let currentDisabledVariants = [];
+
+    let selectedBundleQty = 1;
+    let bundleSelections = [];
+
+    let allOrdersList = [];
+    let activeOrderFilter = 'today';
+    let ordersSortAsc = false;
+    let ordersSearchQuery = '';
+    let ordersRealtimeSubscribed = false;
+
+    window.addEventListener('DOMContentLoaded', async () => {
+      populateWilayas();
+      const qs = new URLSearchParams(window.location.search);
+      const adProductId = qs.get('p') || qs.get('product');
+      if (adProductId) await openAdProductFast(adProductId);
+      await loadLiveProducts();
+      checkAdminParam();
+      lucide.createIcons();
+    });
+
+    function parseProductMetadataFromColors(rawColorsField) {
+      const str = String(rawColorsField || 'أزرق جينز, أزرق ليل');
+      let cleanColors = str;
+      let disabled = [];
+      let discountPct = 0;
+      let bundleConfig = { enabled: false, unitLabel: 'قطعة', price2: 0, price3: 0 };
+
+      const metaMarker = '||META:';
+      const disabledMarker = '||DISABLED:';
+
+      if (cleanColors.includes(metaMarker)) {
+        const parts = cleanColors.split(metaMarker);
+        cleanColors = parts[0];
+        try {
+          const metaObj = JSON.parse(parts[1]);
+          if (Array.isArray(metaObj.disabled)) disabled = metaObj.disabled;
+          if (metaObj.discountPct) discountPct = parseInt(metaObj.discountPct) || 0;
+          if (metaObj.bundle && metaObj.bundle.enabled) {
+            bundleConfig = {
+              enabled: true,
+              unitLabel: metaObj.bundle.unitLabel || 'قطعة',
+              price2: parseInt(metaObj.bundle.price2) || 0,
+              price3: parseInt(metaObj.bundle.price3) || 0
+            };
+          }
+        } catch (e) {}
+      } else if (cleanColors.includes(disabledMarker)) {
+        const parts = cleanColors.split(disabledMarker);
+        cleanColors = parts[0];
+        try {
+          disabled = JSON.parse(parts[1]) || [];
+        } catch (e) {}
+      }
+
+      return {
+        cleanColors: cleanColors.trim(),
+        disabled: Array.isArray(disabled) ? disabled : [],
+        discountPct,
+        bundleConfig
+      };
+    }
+
+    
+
+    function isVariantAvailable(product, color, size) {
+      if (!product || !product.disabledVariants || product.disabledVariants.length === 0) return true;
+      return !product.disabledVariants.includes(`${color}||${size}`);
+    }
+
+    function checkDirectProductLink() {
+      const urlParams = new URLSearchParams(window.location.search);
+      const prodId = urlParams.get('p') || urlParams.get('product');
+      if (prodId) {
+        setTimeout(() => { openProductModal(prodId); }, 350);
+      }
+    }
+
+    
+
+    function checkAdminParam() {
+      const urlParams = new URLSearchParams(window.location.search);
+      if (urlParams.get('admin') === '1' || window.location.hash === '#admin') {
+        window.location.href = '/admin.html';
+      }
+    }
+
+    function handleSecretLogoClicks() {
+      logoClicks++;
+      clearTimeout(logoTimer);
+      logoTimer = setTimeout(() => { logoClicks = 0; }, 1500);
+      if (logoClicks >= 5) {
+        logoClicks = 0;
+        window.location.href = '/admin.html';
+      }
+    }
+
+    function mapProductRow(p) {
+      const parsed = parseProductMetadataFromColors(p.colors);
+      const hasFull = Array.isArray(p.images);
+      const rawImages = hasFull && p.images.length > 0 ? p.images : (p.image_url ? [p.image_url] : []);
+      const productImages = rawImages.filter(img => typeof img === 'string' && !img.startsWith(REVIEW_IMG_PREFIX));
+      const reviewImages = rawImages
+        .filter(img => typeof img === 'string' && img.startsWith(REVIEW_IMG_PREFIX))
+        .map(img => img.slice(REVIEW_IMG_PREFIX.length))
+        .slice(0, 3);
+
+      return {
+        id: p.id,
+        title: p.name,
+        titleFr: p.title_fr || '',
+        price: p.price,
+        oldPrice: p.old_price || '',
+        category: p.category || 'women',
+        isSale: p.is_sale || false,
+        isBest: p.is_best || false,
+        sizes: p.sizes || '38, 40, 42',
+        colors: parsed.cleanColors,
+        disabledVariants: parsed.disabled,
+        discountPct: parsed.discountPct,
+        bundleConfig: parsed.bundleConfig,
+        description: p.description || '',
+        images: productImages,
+        reviewImages: reviewImages,
+        fullLoaded: hasFull
+      };
+    }
+
+    async function ensureFullProduct(id) {
+      const idx = liveProducts.findIndex(p => p.id == id);
+      if (idx > -1 && liveProducts[idx].fullLoaded) return liveProducts[idx];
+      try {
+        const { data } = await db.from('products').select('*').eq('id', id).maybeSingle();
+        if (!data) return idx > -1 ? liveProducts[idx] : null;
+        const full = mapProductRow(data);
+        if (idx > -1) liveProducts[idx] = full; else liveProducts.push(full);
+        return full;
+      } catch (e) {
+        return idx > -1 ? liveProducts[idx] : null;
+      }
+    }
+
+    async function openAdProductFast(id) {
+      const prod = await ensureFullProduct(id);
+      if (prod) openProductModal(prod.id);
+    }
+
+    async function loadLiveProducts() {
+      const isAdmin = false;
+      const cols = isAdmin ? '*' : 'id,name,title_fr,price,old_price,category,is_sale,is_best,sizes,colors,description,image_url,created_at';
+      try {
+        const { data, error } = await db.from('products').select(cols).order('created_at', { ascending: false });
+        if (!error && data && data.length > 0) {
+          const opened = (currentProduct && currentProduct.fullLoaded) ? currentProduct : null;
+          liveProducts = data.map(mapProductRow).map(p => (opened && p.id == opened.id) ? opened : p);
+          try {
+            localStorage.setItem('laperla_custom_products', JSON.stringify(
+              liveProducts.map(p => ({ ...p, images: p.images.slice(0, 1), reviewImages: [], fullLoaded: false }))
+            ));
+          } catch (e) {}
+        } else {
+          liveProducts = JSON.parse(localStorage.getItem('laperla_custom_products') || '[]');
+        }
+      } catch (e) {
+        try {
+          liveProducts = JSON.parse(localStorage.getItem('laperla_custom_products') || '[]');
+        } catch (_) {
+          liveProducts = [];
+        }
+      }
+
+      renderProducts(liveProducts);
+      updateProductsSchema(liveProducts);
+    }
+
+    function updateProductsSchema(list) {
+      try {
+        const items = (list || []).slice(0, 30).map((p, i) => {
+          const imgs = (p.images || []).filter(u => typeof u === 'string' && /^https?:\/\//.test(u));
+          const price = parseInt(p.price);
+          if (!p.title || !price) return null;
+          return {
+            "@type": "ListItem",
+            "position": i + 1,
+            "item": {
+              "@type": "Product",
+              "name": p.title + (p.titleFr ? ' - ' + p.titleFr : ''),
+              "image": imgs.slice(0, 4),
+              "description": (p.description || p.title).toString().slice(0, 300),
+              "brand": { "@type": "Brand", "name": "la Pérla" },
+              "offers": {
+                "@type": "Offer",
+                "url": "https://lap-rla.vercel.app/#collection",
+                "priceCurrency": "DZD",
+                "price": String(price),
+                "availability": "https://schema.org/InStock",
+                "itemCondition": "https://schema.org/NewCondition"
+              }
+            }
+          };
+        }).filter(Boolean);
+        if (!items.length) return;
+        let tag = document.getElementById('products-jsonld');
+        if (!tag) {
+          tag = document.createElement('script');
+          tag.type = 'application/ld+json';
+          tag.id = 'products-jsonld';
+          document.head.appendChild(tag);
+        }
+        tag.textContent = JSON.stringify({ "@context": "https://schema.org", "@type": "ItemList", "itemListElement": items });
+      } catch (e) {}
+    }
+
+    function filterCategory(cat) {
+      document.querySelectorAll('.cat-pill').forEach(btn => {
+        btn.className = "cat-pill bg-white border-2 border-laperla-border text-neutral-800 px-4 sm:px-6 py-2 sm:py-2.5 rounded-2xl transition";
+      });
+
+      const activeBtn = document.getElementById(`cat-${cat}`);
+      if (activeBtn) activeBtn.className = "cat-pill gold-btn px-4 sm:px-6 py-2 sm:py-2.5 rounded-2xl shadow transition";
+
+      if (cat === 'all') renderProducts(liveProducts);
+      else if (cat === 'women') renderProducts(liveProducts.filter(p => p.category === 'women'));
+      else if (cat === 'kids') renderProducts(liveProducts.filter(p => p.category === 'kids'));
+      else if (cat === 'sales') renderProducts(liveProducts.filter(p => p.isSale || p.category === 'sales' || (p.discountPct && p.discountPct > 0)));
+      else if (cat === 'bestsellers') renderProducts(liveProducts.filter(p => p.isBest || p.category === 'bestsellers'));
+    }
+
+    const escAttr = (v) => String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/'/g, '&#39;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    const escHtml = (v) => String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+    function renderProducts(list) {
+      const container = document.getElementById('products-grid');
+      if (list.length === 0) {
+        container.innerHTML = `<p class="col-span-full text-center text-neutral-400 py-12">لا توجد قطع معروضة في هذا القسم حالياً.</p>`;
+        return;
+      }
+      container.innerHTML = list.map((prod, idx) => {
+        const coverImg = (prod.images && prod.images.length > 0) ? prod.images[0] : 'https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&q=80&w=800';
+        const imgCount = (prod.images && prod.images.length > 0) ? prod.images.length : 1;
+        const discountPct = parseInt(prod.discountPct) || 0;
+        const hasBundle = prod.bundleConfig && prod.bundleConfig.enabled;
+        const colorsArr = getProductColorsArray(prod);
+
+        return `
+        <div class="bg-white border border-laperla-border rounded-2xl group hover:shadow-xl transition-all duration-300 flex flex-col overflow-hidden">
+          <div class="relative aspect-[3/4] overflow-hidden bg-neutral-100 cursor-pointer" onclick="openProductModal('${prod.id}')">
+            <img src="${coverImg}" alt="${escAttr(prod.title)}${prod.titleFr ? ' - ' + escAttr(prod.titleFr) : ''} | la Pérla" loading="${idx < 4 ? 'eager' : 'lazy'}" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+            ${discountPct > 0
+              ? `<span class="absolute top-2 left-2 bg-white/95 border border-rose-500 text-rose-700 text-[11px] sm:text-xs font-black px-2 py-0.5 rounded-md shadow-xs" dir="ltr">-${discountPct}%</span>`
+              : (prod.isSale ? `<span class="absolute top-2 left-2 bg-rose-600 text-white text-[10px] font-black px-2 py-0.5 rounded-md shadow">Promo</span>` : '')
+            }
+            ${hasBundle ? `<span class="absolute bottom-2 right-2 bg-emerald-700/95 text-white text-[9px] sm:text-[10px] font-black px-2 py-0.5 rounded-md shadow">🎁 عرض باقة</span>` : ''}
+            <span class="absolute top-2 right-2 bg-black/55 text-white text-[9px] font-bold px-1.5 py-0.5 rounded flex items-center gap-1">
+              <i data-lucide="images" class="w-2.5 h-2.5 text-laperla-gold"></i> ${imgCount}
+            </span>
+          </div>
+
+          <div class="p-2.5 sm:p-4 flex flex-col flex-1 justify-between">
+            <div>
+              <span class="text-[9px] sm:text-[11px] text-neutral-400 uppercase tracking-wide font-bold block truncate">${prod.titleFr || (prod.category === 'kids' ? 'ENFANTS' : 'FEMME')}</span>
+              <h3 onclick="openProductModal('${prod.id}')" class="cursor-pointer text-xs sm:text-base text-neutral-900 font-black leading-snug line-clamp-1 mt-0.5 hover:text-laperla-brown">${prod.title}</h3>
+              <div class="flex items-center gap-1.5 mt-1.5 flex-wrap">
+                <span class="text-laperla-brown font-black text-sm sm:text-lg">${parseInt(prod.price).toLocaleString('ar-DZ')} دج</span>
+                ${prod.oldPrice ? `<span class="text-[10px] sm:text-xs text-neutral-400 line-through font-bold">${prod.oldPrice}</span>` : ''}
+              </div>
+              <div class="flex items-center justify-between mt-1.5 text-[10px] text-neutral-500">
+                <span class="truncate">المقاسات: ${prod.sizes || '38-44'}</span>
+                <span class="shrink-0 bg-laperla-silk px-1.5 py-0.5 rounded text-laperla-brown font-bold">${colorsArr.length} ألوان</span>
+              </div>
+            </div>
+            <button onclick="openProductModal('${prod.id}')" class="gold-btn w-full mt-2.5 py-2 sm:py-2.5 text-[11px] sm:text-xs font-black rounded-xl transition flex items-center justify-center gap-1">
+              <span>اطلبي الآن</span>
+            </button>
+          </div>
+        </div>
+      `}).join('');
+      lucide.createIcons();
+    }
+
+    function populateWilayas() {
+      const select = document.getElementById('order-wilaya');
+      select.innerHTML = '<option value="">-- اختاري الولاية --</option>';
+      wilayasList.forEach(w => {
+        const opt = document.createElement('option');
+        opt.value = w.code;
+        opt.textContent = `${w.code} - ${w.name}`;
+        select.appendChild(opt);
+      });
+    }
+
+    let communesPromise = null;
+    function fetchCommunesData() {
+      if (!communesPromise) {
+        communesPromise = fetch('https://cdn.jsdelivr.net/gh/AbderrahmeneDZ/Wilaya-Of-Algeria@master/Commune_Of_Algeria.json')
+          .then(res => res.json())
+          .then(data => { allCommunesData = Array.isArray(data) ? data : []; })
+          .catch(() => { communesPromise = null; });
+      }
+      return communesPromise;
+    }
+
+    async function onWilayaChange() {
+      const wilayaCode = document.getElementById('order-wilaya').value;
+      const communeSelect = document.getElementById('order-commune');
+      communeSelect.innerHTML = '<option value="">-- اختاري البلدية --</option>';
+
+      if (!wilayaCode) { calculateShippingCost(); return; }
+      if (!NEW_WILAYAS_COMMUNES[wilayaCode] && allCommunesData.length === 0) {
+        communeSelect.innerHTML = '<option value="">جاري التحميل...</option>';
+        await fetchCommunesData();
+        if (document.getElementById('order-wilaya').value !== wilayaCode) return;
+        communeSelect.innerHTML = '<option value="">-- اختاري البلدية --</option>';
+      }
+
+      if (NEW_WILAYAS_COMMUNES[wilayaCode]) {
+        NEW_WILAYAS_COMMUNES[wilayaCode].forEach(c => {
+          const opt = document.createElement('option');
+          opt.value = c;
+          opt.textContent = c;
+          communeSelect.appendChild(opt);
+        });
+      } else {
+        const codeNum = parseInt(wilayaCode);
+        const filtered = allCommunesData.filter(c => parseInt(c.wilaya_id) === codeNum);
+
+        if (filtered.length > 0) {
+          filtered.forEach(c => {
+            const opt = document.createElement('option');
+            opt.value = c.ar_name || c.name;
+            opt.textContent = c.ar_name || c.name;
+            communeSelect.appendChild(opt);
+          });
+        } else {
+          const selectedW = wilayasList.find(w => w.code === wilayaCode);
+          const opt = document.createElement('option');
+          opt.value = `${selectedW.name} (البلدية المركزية)`;
+          opt.textContent = `${selectedW.name} (البلدية المركزية)`;
+          communeSelect.appendChild(opt);
+        }
+      }
+
+      calculateShippingCost();
+    }
+
+    function getProductColorsArray(prod) {
+      let rawColors = prod.colors || 'أزرق جينز, أزرق ليل';
+      rawColors = rawColors.replace(/[+\/\n|]/g, ',');
+      return rawColors.split(',').map(c => c.trim()).filter(c => c.length > 0);
+    }
+
+    function getProductSizesArray(prod) {
+      return (prod.sizes || '38, 40, 42, 44').split(',').map(s => s.trim()).filter(s => s.length > 0);
+    }
+
+    function getFirstValidPair(prod) {
+      const colors = getProductColorsArray(prod);
+      const sizes = getProductSizesArray(prod);
+      for (const c of colors) {
+        for (const s of sizes) {
+          if (isVariantAvailable(prod, c, s)) return { color: c, size: s };
+        }
+      }
+      return { color: colors[0] || 'افتراضي', size: sizes[0] || '38' };
+    }
+
+    function showVariantNotice(msg) {
+      const box = document.getElementById('variant-availability-notice');
+      const txt = document.getElementById('variant-notice-text');
+      if (!msg) {
+        box.classList.add('hidden');
+        txt.textContent = '';
+        return;
+      }
+      txt.textContent = msg;
+      box.classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function renderModalProductReviews(reviewImgs) {
+      const section = document.getElementById('modal-reviews-section');
+      const grid = document.getElementById('modal-review-screenshots-grid');
+
+      if (!Array.isArray(reviewImgs) || reviewImgs.length === 0) {
+        section.classList.add('hidden');
+        grid.innerHTML = '';
+        return;
+      }
+
+      section.classList.remove('hidden');
+      grid.innerHTML = reviewImgs.slice(0, 3).map((src, idx) => `
+        <div onclick="openReviewLightbox('${src}')" class="relative aspect-[3/4] rounded-xl overflow-hidden border border-[#E5D4B7] hover:border-[#E07B00] cursor-pointer bg-white shadow-sm group transition">
+          <img src="${src}" alt="رأي زبونة رقم ${idx + 1}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+          <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/30 to-transparent p-1.5 flex items-center justify-between text-white text-[10px] font-bold">
+            <span>رأي #${idx + 1}</span>
+            <i data-lucide="zoom-in" class="w-3.5 h-3.5 text-laperla-gold"></i>
+          </div>
+        </div>
+      `).join('');
+      lucide.createIcons();
+    }
+
+    function openReviewLightbox(src) {
+      const lightbox = document.getElementById('review-lightbox-modal');
+      document.getElementById('review-lightbox-img').src = src;
+      lightbox.classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function closeReviewLightbox() {
+      document.getElementById('review-lightbox-modal').classList.add('hidden');
+    }
+
+    function renderModalBundleSelector() {
+      const section = document.getElementById('modal-bundle-section');
+      const container = document.getElementById('modal-bundle-options');
+      if (!currentProduct) return;
+
+      const cfg = currentProduct.bundleConfig;
+      const unitPrice = parseInt(currentProduct.price) || 0;
+
+      if (!cfg || !cfg.enabled || (!cfg.price2 && !cfg.price3)) {
+        section.classList.add('hidden');
+        selectedBundleQty = 1;
+        return;
+      }
+
+      section.classList.remove('hidden');
+      const unitLabel = cfg.unitLabel || 'قطعة';
+      const options = [
+        {
+          qty: 1,
+          title: `1 ${unitLabel}`,
+          subtitle: 'السعر العادي للقطعة',
+          price: unitPrice,
+          save: 0,
+          badge: ''
+        }
+      ];
+
+      if (cfg.price2 && cfg.price2 > 0) {
+        const save2 = (unitPrice * 2) - cfg.price2;
+        const perUnit2 = Math.round(cfg.price2 / 2);
+        options.push({
+          qty: 2,
+          title: `2 ${unitLabel}`,
+          subtitle: `${perUnit2.toLocaleString('ar-DZ')} دج لكل ${unitLabel}`,
+          price: cfg.price2,
+          save: save2 > 0 ? save2 : 0,
+          badge: !cfg.price3 ? 'الأكثر طلباً' : ''
+        });
+      }
+
+      if (cfg.price3 && cfg.price3 > 0) {
+        const save3 = (unitPrice * 3) - cfg.price3;
+        const perUnit3 = Math.round(cfg.price3 / 3);
+        options.push({
+          qty: 3,
+          title: `3 ${unitLabel}`,
+          subtitle: `${perUnit3.toLocaleString('ar-DZ')} دج لكل ${unitLabel}`,
+          price: cfg.price3,
+          save: save3 > 0 ? save3 : 0,
+          badge: 'أفضل قيمة'
+        });
+      }
+
+      container.innerHTML = options.map(opt => {
+        const isChecked = (selectedBundleQty === opt.qty);
+        return `
+          <div onclick="selectBundleQuantity(${opt.qty})"
+               class="relative cursor-pointer border-[1.5px] rounded-xl p-2.5 transition flex items-center justify-between ${isChecked ? 'border-[#E07B00] bg-[#F2DEC0] shadow-sm' : 'border-[#DFC9A6] bg-[#F7EDE0] hover:border-[#E07B00]'}">
+            ${opt.badge ? `<span class="absolute -top-2 left-3 bg-rose-600 text-white text-[9.5px] font-black px-2 py-0.5 rounded-full shadow-xs">${opt.badge}</span>` : ''}
+            <div class="flex items-center gap-2.5">
+              <span class="w-4 h-4 rounded-full border-[1.5px] flex items-center justify-center ${isChecked ? 'border-[#E07B00] bg-[#E07B00]' : 'border-neutral-400'}">
+                ${isChecked ? '<span class="w-1.5 h-1.5 rounded-full bg-white"></span>' : ''}
+              </span>
+              <div>
+                <span class="text-xs font-black text-neutral-900 block">${opt.title}</span>
+                <span class="text-[10.5px] text-neutral-600 font-bold">${opt.subtitle}</span>
+              </div>
+            </div>
+            <div class="text-left">
+              <span class="text-sm font-black text-laperla-brown block whitespace-nowrap">${opt.price.toLocaleString('ar-DZ')} دج</span>
+              ${opt.save > 0 ? `<span class="inline-block bg-emerald-700 text-white text-[9.5px] font-black px-1.5 py-0.5 rounded-md mt-0.5">وفّر ${opt.save.toLocaleString('ar-DZ')} دج</span>` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function selectBundleQuantity(qty) {
+      if (!currentProduct) return;
+      selectedBundleQty = qty;
+      const defaultPair = getFirstValidPair(currentProduct);
+
+      while (bundleSelections.length < qty) {
+        bundleSelections.push({ color: defaultPair.color, size: defaultPair.size });
+      }
+      if (bundleSelections.length > qty) {
+        bundleSelections = bundleSelections.slice(0, qty);
+      }
+
+      showVariantNotice('');
+      renderModalBundleSelector();
+      renderModalVariantSlots();
+      calculateShippingCost();
+      trackCheckoutForCurrentSelection(qty);
+    }
+
+    function colorToHex(name) {
+      const n = String(name || '');
+      const map = [['أسود','#111111'],['أبيض','#F5F1E6'],['عاجي','#EFE6D0'],['بيج','#D9C29A'],['ذهبي','#D4AF37'],['عنابي','#7B1E2B'],['أحمر','#C62828'],['وردي','#E991B0'],['أخضر','#2E7D32'],['زيتي','#6B6B2E'],['بني','#6D4C2F'],['رمادي','#9E9E9E'],['بنفسجي','#6A3D9A'],['موف','#9C7BB8'],['جينز','#4A6FA5'],['سماوي','#7EC8E3'],['برتقالي','#E07B00'],['أصفر','#F2C230'],['غامق','#1E2A78'],['ليل','#1E2A78'],['أزرق','#2346A0']];
+      for (const [k, v] of map) if (n.includes(k)) return v;
+      return '#1E2A78';
+    }
+
+    function updateModalHeaderColorBadge() {
+      if (!bundleSelections || !bundleSelections[0]) return;
+      const firstColor = bundleSelections[0].color || '';
+      const dotEl = document.getElementById('modal-color-dot');
+      const nameEl = document.getElementById('modal-color-name');
+      if (dotEl) dotEl.style.background = colorToHex(firstColor);
+      if (nameEl) nameEl.textContent = firstColor;
+    }
+
+    function renderModalVariantSlots() {
+      if (!currentProduct) return;
+      const container = document.getElementById('modal-variants-slots-container');
+      const prodColors = getProductColorsArray(currentProduct);
+      const prodSizes = getProductSizesArray(currentProduct);
+      const unitLabel = (currentProduct.bundleConfig && currentProduct.bundleConfig.unitLabel) ? currentProduct.bundleConfig.unitLabel : 'قطعة';
+      const isMulti = bundleSelections.length > 1;
+
+      updateModalHeaderColorBadge();
+
+      container.innerHTML = bundleSelections.map((sel, slotIdx) => {
+        const slotHeader = isMulti
+          ? `<div class="kb-slot-title">${escHtml(unitLabel)} ${slotIdx + 1} — ${escHtml(sel.color)} (${escHtml(sel.size)})</div>`
+          : '';
+
+        const colorsHtml = prodColors.length > 1
+          ? `<div>
+               <label class="kb-label">اللون *</label>
+               <div class="kb-chips">
+                 ${prodColors.map(c => {
+                   const isSelected = (c === sel.color);
+                   const availInCurrentSize = isVariantAvailable(currentProduct, c, sel.size);
+                   const availAnywhere = prodSizes.some(s => isVariantAvailable(currentProduct, c, s));
+                   let cls = 'kb-chip ';
+                   if (isSelected) cls += 'is-on';
+                   else if (!availAnywhere || !availInCurrentSize) cls += 'is-off';
+                   return `<button type="button" onclick="onCustomerSelectSlotColor(${slotIdx}, '${escAttr(c)}')" class="${cls}"><span class="kb-dot" style="background:${colorToHex(c)}"></span><span>${escHtml(c)}</span></button>`;
+                 }).join('')}
+               </div>
+             </div>`
+          : '';
+
+        const sizesHtml = prodSizes.map(s => {
+          const isSelected = (s === sel.size);
+          const isAvail = isVariantAvailable(currentProduct, sel.color, s);
+          let cls = 'kb-size ';
+          if (isSelected && isAvail) cls += 'is-on';
+          else if (!isAvail) cls += 'is-off';
+          return `<button type="button" onclick="onCustomerSelectSlotSize(${slotIdx}, '${escAttr(s)}')" class="${cls}">${escHtml(s)}</button>`;
+        }).join('');
+
+        return `
+          <div class="${isMulti ? 'kb-slot' : ''}">
+            ${slotHeader}
+            ${colorsHtml}
+            <div>
+              <label class="kb-label">المقاس *</label>
+              <div class="kb-sizes">${sizesHtml}</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const allValid = bundleSelections.every(sel => isVariantAvailable(currentProduct, sel.color, sel.size));
+      const submitBtn = document.getElementById('submit-order-btn');
+      if (!allValid) {
+        submitBtn.disabled = true;
+        submitBtn.classList.add('opacity-50', 'cursor-not-allowed');
+        submitBtn.innerHTML = `<span>⚠️ أحد المقاسات المختارة غير متوفر</span>`;
+      } else {
+        submitBtn.disabled = false;
+        submitBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+        submitBtn.innerHTML = `<span>أطلبي الآن – الدفع عند الاستلام</span><i data-lucide="check-circle" class="w-5 h-5 shrink-0"></i>`;
+      }
+      lucide.createIcons();
+    }
+
+    function onCustomerSelectSlotColor(slotIdx, color) {
+      if (!currentProduct || !bundleSelections[slotIdx]) return;
+      const prodSizes = getProductSizesArray(currentProduct);
+      const currentSize = bundleSelections[slotIdx].size;
+
+      if (isVariantAvailable(currentProduct, color, currentSize)) {
+        bundleSelections[slotIdx].color = color;
+        showVariantNotice('');
+        renderModalVariantSlots();
+        return;
+      }
+
+      const firstAvailSize = prodSizes.find(s => isVariantAvailable(currentProduct, color, s));
+      if (firstAvailSize) {
+        bundleSelections[slotIdx].color = color;
+        bundleSelections[slotIdx].size = firstAvailSize;
+        showVariantNotice(`مقاس (${currentSize}) غير متوفر في لون (${color})، تم تحديد المقاس المتوفر (${firstAvailSize}) تلقائياً.`);
+        renderModalVariantSlots();
+      } else {
+        showVariantNotice(`عذراً، جميع مقاسات لون (${color}) غير متوفرة حالياً.`);
+      }
+    }
+
+    function onCustomerSelectSlotSize(slotIdx, size) {
+      if (!currentProduct || !bundleSelections[slotIdx]) return;
+      const prodColors = getProductColorsArray(currentProduct);
+      const prodSizes = getProductSizesArray(currentProduct);
+      const currentColor = bundleSelections[slotIdx].color;
+
+      if (isVariantAvailable(currentProduct, currentColor, size)) {
+        bundleSelections[slotIdx].size = size;
+        showVariantNotice('');
+        renderModalVariantSlots();
+        return;
+      }
+
+      const altColor = prodColors.find(c => isVariantAvailable(currentProduct, c, size));
+      if (altColor) {
+        bundleSelections[slotIdx].color = altColor;
+        bundleSelections[slotIdx].size = size;
+        showVariantNotice(`مقاس (${size}) غير متوفر في لون (${currentColor})، وهو متوفر في لون (${altColor}) — تم التبديل تلقائياً.`);
+        renderModalVariantSlots();
+      } else {
+        const availableSizesInColor = prodSizes.filter(s => isVariantAvailable(currentProduct, currentColor, s));
+        if (availableSizesInColor.length > 0) {
+          showVariantNotice(`مقاس (${size}) نفد من المخزون بالكامل. المقاسات المتوفرة حالياً: ${availableSizesInColor.join(' ، ')}`);
+        } else {
+          showVariantNotice(`عذراً، هذا المقاس غير متوفر حالياً.`);
+        }
+      }
+    }
+
+    function getCurrentBundleItemsPrice() {
+      if (!currentProduct) return 0;
+      const unitPrice = parseInt(currentProduct.price) || 0;
+      const cfg = currentProduct.bundleConfig;
+      if (cfg && cfg.enabled) {
+        if (selectedBundleQty === 2 && cfg.price2 > 0) return parseInt(cfg.price2);
+        if (selectedBundleQty === 3 && cfg.price3 > 0) return parseInt(cfg.price3);
+      }
+      return unitPrice * selectedBundleQty;
+    }
+
+    // مطابقة الإعلان مع صفحة الشراء: نفس كلمات الإعلان تظهر أعلى النافذة
+    const AD_MATCH = {
+      'ae19bf5b-015d-4bc8-b5a8-cbb3116debcd': {
+        title: 'يناير جاي والحفلة تحب طلة تبان ✨',
+        sub: 'قفطان قبائلي من la Pérla بقماش مازيراتي فخم · تخفيض نهاية السنة والتوصيل لكل الولايات'
+      }
+    };
+
+    function applyAdMatch(prodId) {
+      const banner = document.getElementById('ad-match-banner');
+      if (!banner) return;
+      const m = AD_MATCH[String(prodId)];
+      if (!m) { banner.classList.add('hidden'); return; }
+      document.getElementById('ad-match-title').textContent = m.title;
+      document.getElementById('ad-match-sub').textContent = m.sub;
+      banner.classList.remove('hidden');
+    }
+
+    function openProductModal(productId) {
+      currentProduct = liveProducts.find(p => p.id == productId);
+      if (!currentProduct) return;
+      applyAdMatch(currentProduct.id);
+
+      selectedImageIndex = 0;
+      selectedBundleQty = 1;
+      const initialPair = getFirstValidPair(currentProduct);
+      bundleSelections = [{ color: initialPair.color, size: initialPair.size }];
+
+      document.getElementById('modal-title').textContent = currentProduct.title;
+      document.getElementById('modal-price').textContent = `${parseInt(currentProduct.price).toLocaleString('ar-DZ')} دج`;
+      document.getElementById('modal-old-price').textContent = currentProduct.oldPrice || '';
+      document.getElementById('modal-description').textContent = currentProduct.description || '';
+
+      const discBadge = document.getElementById('modal-discount-badge');
+      const discountPct = parseInt(currentProduct.discountPct) || 0;
+      if (discountPct > 0) {
+        discBadge.textContent = `خصم -${discountPct}%`;
+        discBadge.classList.remove('hidden');
+      } else {
+        discBadge.classList.add('hidden');
+      }
+
+      showVariantNotice('');
+      renderModalProductReviews(currentProduct.reviewImages || []);
+      renderModalBundleSelector();
+      renderModalVariantSlots();
+
+      const imagesList = (currentProduct.images && currentProduct.images.length > 0) ? currentProduct.images : [
+        'https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&q=80&w=800'
+      ];
+      document.getElementById('modal-thumb').src = imagesList[0];
+
+      renderModalImageGallery(imagesList, 0);
+      if (!currentProduct.fullLoaded) {
+        const pid = currentProduct.id;
+        ensureFullProduct(pid).then(full => {
+          if (!full || !currentProduct || currentProduct.id != pid) return;
+          currentProduct = full;
+          const imgs = full.images.length ? full.images : imagesList;
+          document.getElementById('modal-thumb').src = imgs[0];
+          renderModalImageGallery(imgs, selectedImageIndex);
+          renderModalProductReviews(full.reviewImages || []);
+        });
+      }
+      calculateShippingCost();
+
+      const numericPrice = Number(currentProduct.price) || 0;
+      const prodIdStr = String(currentProduct.id);
+
+      trackPixelEvent('ViewContent', {
+        content_name: currentProduct.title,
+        content_ids: [prodIdStr],
+        content_type: 'product',
+        value: numericPrice,
+        currency: 'DZD'
+      });
+
+      // InitiateCheckout لم يعد يُرسل عند فتح النافذة، بل عند أول تفاعل فعلي مع الطلب
+      checkoutTrackedFor = null;
+
+      const modal = document.getElementById('product-modal');
+      modal.classList.remove('hidden');
+      modal.scrollTop = 0;
+      lucide.createIcons();
+    }
+
+    function closeProductModal() {
+      document.getElementById('product-modal').classList.add('hidden');
+    }
+
+    function renderModalImageGallery(images, activeIndex) {
+      selectedImageIndex = activeIndex;
+      document.getElementById('modal-main-image').src = images[activeIndex];
+      document.getElementById('modal-photo-counter').textContent = `صورة ${activeIndex + 1} من ${images.length}`;
+
+      document.getElementById('modal-thumbnails').innerHTML = images.map((imgSrc, idx) => `
+        <div onclick="switchModalGalleryImage(${idx})" class="aspect-square rounded-xl border-2 cursor-pointer overflow-hidden transition ${idx === activeIndex ? 'border-[#E07B00] ring-2 ring-amber-200' : 'border-[#E5D4B7] opacity-65 hover:opacity-100'}">
+          <img src="${imgSrc}" alt="صورة مصغرة للقطعة" loading="lazy" class="w-full h-full object-cover">
+        </div>
+      `).join('');
+    }
+
+    function switchModalGalleryImage(index) {
+      const imagesList = (currentProduct.images && currentProduct.images.length > 0) ? currentProduct.images : [];
+      if (imagesList.length > 0) {
+        renderModalImageGallery(imagesList, index);
+      }
+    }
+
+    function calculateShippingCost() {
+      if (!currentProduct) return;
+      const wilayaCode = document.getElementById('order-wilaya').value;
+      const shippingType = document.querySelector('input[name="order-shipping-type"]:checked')?.value || 'home';
+
+      let shipping = 0;
+      if (wilayaCode) {
+        if (shippingRatesByWilaya[wilayaCode]) {
+          shipping = shippingType === 'home' ? shippingRatesByWilaya[wilayaCode].home : shippingRatesByWilaya[wilayaCode].desk;
+        } else {
+          shipping = shippingType === 'home' ? 900 : 700;
+        }
+      }
+
+      const itemsPrice = getCurrentBundleItemsPrice();
+      const total = itemsPrice + shipping;
+      const itemLabelEl = document.getElementById('price-item-label');
+      if (itemLabelEl) {
+        itemLabelEl.textContent = selectedBundleQty > 1 ? `سعر الباقة (${selectedBundleQty} قطع):` : 'سعر القطعة:';
+      }
+
+      document.getElementById('price-item-summary').textContent = `${itemsPrice.toLocaleString('ar-DZ')} دج`;
+      document.getElementById('price-shipping-summary').textContent = wilayaCode ? `${shipping.toLocaleString('ar-DZ')} دج` : 'حسب الولاية';
+      document.getElementById('price-total-summary').textContent = wilayaCode ? `${total.toLocaleString('ar-DZ')} دج` : `${itemsPrice.toLocaleString('ar-DZ')} دج + التوصيل`;
+    }
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    function trackPixelEvent(eventName, params = {}, eventId = null) {
+      try {
+        if (typeof fbq !== 'function' || !eventName) return;
+        if (eventId) {
+          fbq('track', eventName, params, { eventID: String(eventId) });
+        } else {
+          fbq('track', eventName, params);
+        }
+      } catch (e) {}
+    }
+
+    function firePurchasePixelImmediate(orderId, totalAmount, productTitleWithBundle, productId, qty) {
+      const val = Number(totalAmount) || 0;
+      const pId = String(productId || '');
+      const pName = String(productTitleWithBundle || '');
+      const numItems = Number(qty) || 1;
+
+      trackPixelEvent('Purchase', {
+        value: val,
+        currency: 'DZD',
+        content_name: pName,
+        content_ids: [pId],
+        content_type: 'product',
+        num_items: numItems
+      }, orderId);
+    }
+
+    // يُرسل InitiateCheckout مرة واحدة فقط لكل فتح لنافذة المنتج
+    var checkoutTrackedFor = null;
+
+    // أول تفاعل مع نموذج الطلب (نقر على حقل أو اختيار) = بدء الطلب فعلاً
+    document.addEventListener('focusin', (ev) => {
+      const t = ev.target;
+      if (t && t.closest && t.closest('#order-form')) {
+        fetchCommunesData();
+        trackCheckoutForCurrentSelection(selectedBundleQty || 1);
+      }
+    });
+
+    function trackCheckoutForCurrentSelection(qty = 1) {
+      if (!currentProduct) return;
+      const trackKey = String(currentProduct.id);
+      if (checkoutTrackedFor === trackKey) return;
+      checkoutTrackedFor = trackKey;
+      const itemsPrice = getCurrentBundleItemsPrice();
+      const titleWithBundle = qty > 1
+        ? `${currentProduct.title} [باقة ${qty} قطع]`
+        : currentProduct.title;
+
+      trackPixelEvent('InitiateCheckout', {
+        content_name: titleWithBundle,
+        content_ids: [String(currentProduct.id)],
+        content_type: 'product',
+        num_items: Number(qty) || 1,
+        value: Number(itemsPrice) || 0,
+        currency: 'DZD'
+      });
+    }
+
+    async function handleCustomerOrder(e) {
+      e.preventDefault();
+
+      const botTrap = document.getElementById('bot-trap-field')?.value;
+      if (botTrap) return false;
+
+      const allValid = bundleSelections.every(sel => isVariantAvailable(currentProduct, sel.color, sel.size));
+      if (!allValid) {
+        alert(`⚠️ عذراً، أحد المقاسات المختارة غير متوفر حالياً. يرجى اختيار مقاس أو لون متوفر.`);
+        return;
+      }
+
+      const lastOrderTime = localStorage.getItem('laperla_last_submit_time');
+      const now = Date.now();
+      if (lastOrderTime && (now - parseInt(lastOrderTime)) < 90000) {
+        alert("⚠️ لقد قمت بإرسال طلب مؤخراً، يرجى الانتظار دقيقة حتى يتواصل معك فريقنا.");
+        return;
+      }
+
+      const phone = document.getElementById('order-phone').value.trim();
+      const cleanPhone = phone.replace(/[^0-9]/g, '');
+
+      const dzRegex = /^(05|06|07)[0-9]{8}$/;
+      if (!dzRegex.test(cleanPhone)) {
+        alert("⚠️ رقم الهاتف غير صحيح!\nيجب أن يتكون رقم الهاتف الجزائري من 10 أرقام تماماً ويبدأ بـ (05، 06، أو 07).");
+        document.getElementById('order-phone').focus();
+        return;
+      }
+
+      if (/^0[567](\d)\1{7}$/.test(cleanPhone)) {
+        alert("⚠️ يرجى إدخال رقم هاتف حقيقي للتواصل.");
+        return;
+      }
+
+      const submitBtn = document.getElementById('submit-order-btn');
+      submitBtn.disabled = true;
+      submitBtn.textContent = "جاري التحقق وتثبيت الحجز...";
+
+      const name = document.getElementById('order-name').value.trim();
+      const wilayaSelect = document.getElementById('order-wilaya');
+      const wilayaName = wilayaSelect.options[wilayaSelect.selectedIndex]?.text || '';
+      const commune = document.getElementById('order-commune').value || 'المركز';
+      const isHome = document.querySelector('input[name="order-shipping-type"]:checked')?.value === 'home';
+      const shippingType = isHome ? 'توصيل للمنزل' : 'استلام من مكتب التوصيل';
+
+      const wilayaCode = wilayaSelect.value;
+      let shippingCost = isHome ? 900 : 700;
+      if (shippingRatesByWilaya[wilayaCode]) {
+        shippingCost = isHome ? shippingRatesByWilaya[wilayaCode].home : shippingRatesByWilaya[wilayaCode].desk;
+      }
+
+      const itemsPrice = getCurrentBundleItemsPrice();
+      const totalAmount = itemsPrice + shippingCost;
+      const orderId = 'LP-' + Math.floor(100000 + Math.random() * 900000);
+      const nowTs = Date.now();
+      const orderDate = new Date(nowTs).toLocaleString('ar-DZ');
+
+      let colorSummary = '';
+      let sizeSummary = '';
+      let variantsDetailText = '';
+
+      if (bundleSelections.length === 1) {
+        colorSummary = bundleSelections[0].color;
+        sizeSummary = bundleSelections[0].size;
+        variantsDetailText = `مقاس: ${sizeSummary} | لون: ${colorSummary}`;
+      } else {
+        colorSummary = bundleSelections.map((s, i) => `#${i + 1}: ${s.color}`).join(' ، ');
+        sizeSummary = bundleSelections.map((s, i) => `#${i + 1}: ${s.size}`).join(' ، ');
+        variantsDetailText = `باقة (${bundleSelections.length} قطع): ` + bundleSelections.map((s, i) => `(${i + 1}: ${s.color} / ${s.size})`).join(' + ');
+      }
+
+      const productTitleWithBundle = selectedBundleQty > 1
+        ? `${currentProduct.title} [باقة ${selectedBundleQty} قطع]`
+        : currentProduct.title;
+
+
+      const orderData = {
+        id: orderId,
+        createdAt: nowTs,
+        date: orderDate,
+        product: productTitleWithBundle,
+        color: colorSummary,
+        size: sizeSummary,
+        customerName: name,
+        phone: cleanPhone,
+        wilaya: wilayaName,
+        wilayaCode: wilayaCode,
+        commune: commune,
+        shippingType: shippingType,
+        total: totalAmount,
+        status: 'قيد الانتظار',
+        notes: ''
+      };
+
+      // الطلبية تتبعث للسيرفر تاعنا (/api/order): هو اللي يسجلها في Supabase ويبعت التيليغرام
+      let apiOk = false;
+      try {
+        const res = await fetch('/api/order', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            orderId,
+            productId: currentProduct.id,
+            productTitle: currentProduct.title,
+            productTitleWithBundle,
+            bundleQty: selectedBundleQty || 1,
+            variants: bundleSelections.map(s => ({ color: s.color, size: s.size })),
+            variantsDetailText,
+            colorSummary,
+            sizeSummary,
+            name,
+            phone: cleanPhone,
+            wilayaCode,
+            wilayaName,
+            commune,
+            shippingType,
+            itemsPrice,
+            shippingCost,
+            total: totalAmount,
+            website: document.getElementById('bot-trap-field')?.value || ''
+          })
+        });
+        const out = await res.json().catch(() => ({}));
+        apiOk = res.ok && out && out.ok === true;
+      } catch (err) {}
+
+      if (!apiOk) {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = `<span>أطلبي الآن – الدفع عند الاستلام</span><i data-lucide="check-circle" class="w-5 h-5 shrink-0"></i>`;
+        lucide.createIcons();
+        alert('⚠️ تعذّر تسجيل طلبيتك بسبب مشكل في الاتصال. يرجى المحاولة مرة أخرى، أو الاتصال بنا على الرقم 0' + String(CONFIG.MANAGER_PHONE).slice(3));
+        return;
+      }
+
+      localStorage.setItem('laperla_last_submit_time', nowTs);
+      // حدث Purchase يتبعث غير بعد ما الطلبية تتسجل فعلاً
+      firePurchasePixelImmediate(orderId, totalAmount, productTitleWithBundle, currentProduct.id, selectedBundleQty);
+
+      closeProductModal();
+      document.getElementById('order-form').reset();
+      submitBtn.disabled = false;
+      submitBtn.innerHTML = `<span>أطلبي الآن – الدفع عند الاستلام</span><i data-lucide="check-circle" class="w-5 h-5 shrink-0"></i>`;
+
+      document.getElementById('thank-cust-name').textContent = name;
+      document.getElementById('thank-order-id').textContent = orderId;
+
+      const thankModal = document.getElementById('thank-you-modal');
+      thankModal.classList.remove('hidden');
+      thankModal.classList.add('flex');
+      lucide.createIcons();
+    }
+
+    function closeThankYouModal() {
+      const thankModal = document.getElementById('thank-you-modal');
+      thankModal.classList.add('hidden');
+      thankModal.classList.remove('flex');
+    }
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+  
