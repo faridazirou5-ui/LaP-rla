@@ -1710,9 +1710,22 @@
         <div class="relative aspect-[3/4] rounded-xl overflow-hidden border border-neutral-300 group shadow-xs">
           <img src="${src}" alt="صورة المنتج" loading="lazy" class="w-full h-full object-cover">
           <button type="button" onclick="removeUploadedImage(${idx})" class="absolute top-1 right-1 bg-rose-600 text-white rounded-full p-1 text-[10px] shadow hover:bg-rose-700" title="حذف الصورة">✕</button>
-          <span class="absolute bottom-1 left-1 bg-black/60 text-white text-[9px] px-1.5 py-0.5 rounded">#${idx + 1}</span>
+          <span class="absolute bottom-1 left-1 bg-black/60 text-white text-[9px] px-1.5 py-0.5 rounded">${idx === 0 ? '★ الغلاف' : '#' + (idx + 1)}</span>
+          <div style="position:absolute;top:4px;left:4px;display:flex;gap:4px">
+            ${idx > 0 ? `<button type="button" onclick="moveUploadedImage(${idx},-1)" title="قدّم الصورة" style="width:28px;height:28px;border-radius:999px;background:rgba(0,0,0,.65);color:#fff;font-size:14px;line-height:28px;text-align:center">→</button>` : ''}
+            ${idx < currentUploadedImages.length - 1 ? `<button type="button" onclick="moveUploadedImage(${idx},1)" title="أخّر الصورة" style="width:28px;height:28px;border-radius:999px;background:rgba(0,0,0,.65);color:#fff;font-size:14px;line-height:28px;text-align:center">←</button>` : ''}
+          </div>
+          ${idx > 0 ? `<button type="button" onclick="moveUploadedImage(${idx},-${idx})" title="اجعلها صورة الغلاف" style="position:absolute;bottom:4px;right:4px;border-radius:999px;background:#C99E2A;color:#261605;font-size:10px;font-weight:700;padding:3px 7px">★ غلاف</button>` : ''}
         </div>
       `).join('');
+    }
+
+    function moveUploadedImage(index, delta) {
+      const to = Math.max(0, Math.min(currentUploadedImages.length - 1, index + delta));
+      if (to === index) return;
+      const [img] = currentUploadedImages.splice(index, 1);
+      currentUploadedImages.splice(to, 0, img);
+      renderUploadedImagesGrid();
     }
 
     function removeUploadedImage(index) {
