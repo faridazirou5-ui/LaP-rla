@@ -429,7 +429,7 @@
           <img id="modal-main-image" src="" alt="صورة الفستان" class="w-full h-full object-cover object-top">
           <span id="modal-photo-counter" class="absolute bottom-3 left-3 bg-black/70 text-white text-[11px] font-bold px-3 py-1 rounded-full"></span>
         </div>
-        <div id="modal-thumbnails" class="grid grid-cols-4 gap-2 mt-2"></div>
+        <div id="modal-thumbnails" class="flex gap-2 mt-2 overflow-x-auto pb-1"></div>
       </div>
 
       <form id="order-form" onsubmit="handleCustomerOrder(event)">
@@ -501,7 +501,6 @@
           <span>أطلبي الآن – الدفع عند الاستلام</span>
           <i data-lucide="check-circle" class="w-5 h-5 shrink-0"></i>
         </button>
-        <p style="text-align:center;margin-top:10px;font-size:12.5px;font-weight:700;color:#6b6b6b">عندك سؤال؟ <a href="https://wa.me/213542634573" target="_blank" rel="noopener" onclick="this.href='https://wa.me/213542634573?text='+encodeURIComponent('السلام عليكم، عندي سؤال على: '+(currentProduct&&currentProduct.title||''))" style="color:#1d8a4a;text-decoration:underline">راسلينا على واتساب</a></p>
       </form>
 
 

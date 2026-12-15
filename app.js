@@ -857,7 +857,7 @@
       document.getElementById('modal-photo-counter').textContent = `صورة ${activeIndex + 1} من ${images.length}`;
 
       document.getElementById('modal-thumbnails').innerHTML = images.map((imgSrc, idx) => `
-        <div onclick="switchModalGalleryImage(${idx})" class="aspect-square rounded-xl border-2 cursor-pointer overflow-hidden transition ${idx === activeIndex ? 'border-[#2B1A0E]' : 'border-[#ECECEC] opacity-65 hover:opacity-100'}">
+        <div onclick="switchModalGalleryImage(${idx})" class="w-16 shrink-0 aspect-square rounded-xl border-2 cursor-pointer overflow-hidden transition ${idx === activeIndex ? 'border-[#2B1A0E]' : 'border-[#ECECEC] opacity-65 hover:opacity-100'}">
           <img src="${imgSrc}" alt="صورة مصغرة للقطعة" loading="lazy" class="w-full h-full object-cover">
         </div>
       `).join('');

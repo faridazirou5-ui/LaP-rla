@@ -861,7 +861,7 @@
       document.getElementById('modal-photo-counter').textContent = `صورة ${activeIndex + 1} من ${images.length}`;
 
       document.getElementById('modal-thumbnails').innerHTML = images.map((imgSrc, idx) => `
-        <div onclick="switchModalGalleryImage(${idx})" class="aspect-square rounded-xl border-2 cursor-pointer overflow-hidden transition ${idx === activeIndex ? 'border-[#E07B00] ring-2 ring-amber-200' : 'border-[#E5D4B7] opacity-65 hover:opacity-100'}">
+        <div onclick="switchModalGalleryImage(${idx})" class="w-16 shrink-0 aspect-square rounded-xl border-2 cursor-pointer overflow-hidden transition ${idx === activeIndex ? 'border-[#E07B00] ring-2 ring-amber-200' : 'border-[#E5D4B7] opacity-65 hover:opacity-100'}">
           <img src="${imgSrc}" alt="صورة مصغرة للقطعة" loading="lazy" class="w-full h-full object-cover">
         </div>
       `).join('');
@@ -1693,17 +1693,19 @@
     async function handleMultipleImagesUpload(e) {
       const files = Array.from(e.target.files);
       if (!files || files.length === 0) return;
-      const remainingSlots = 8 - currentUploadedImages.length;
-      if (remainingSlots <= 0) { alert("⚠️ لقد وصلت للحد الأقصى المسموح به (8 صور للقطعة)."); return; }
-      for (const file of files.slice(0, remainingSlots)) {
-        currentUploadedImages.push(await uploadImageDataUrl(await compressImageFile(file), 'products'));
+      // بلا حد أقصى لعدد الصور
+      const countEl = document.getElementById('photo-upload-count');
+      for (let i = 0; i < files.length; i++) {
+        countEl.textContent = `جاري رفع الصورة ${i + 1} من ${files.length}...`;
+        currentUploadedImages.push(await uploadImageDataUrl(await compressImageFile(files[i]), 'products'));
       }
+      e.target.value = '';
       renderUploadedImagesGrid();
     }
 
     function renderUploadedImagesGrid() {
       const grid = document.getElementById('multi-images-preview-grid');
-      document.getElementById('photo-upload-count').textContent = `${currentUploadedImages.length} / 8 صور محددة`;
+      document.getElementById('photo-upload-count').textContent = `${currentUploadedImages.length} صور محددة`;
       grid.innerHTML = currentUploadedImages.map((src, idx) => `
         <div class="relative aspect-[3/4] rounded-xl overflow-hidden border border-neutral-300 group shadow-xs">
           <img src="${src}" alt="صورة المنتج" loading="lazy" class="w-full h-full object-cover">

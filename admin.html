@@ -401,7 +401,7 @@
           <img id="modal-main-image" src="" alt="صورة الفستان" class="w-full h-full object-cover object-top">
           <span id="modal-photo-counter" class="absolute bottom-3 left-3 bg-black/70 text-white text-[11px] font-bold px-3 py-1 rounded-full"></span>
         </div>
-        <div id="modal-thumbnails" class="grid grid-cols-4 gap-2 mt-2"></div>
+        <div id="modal-thumbnails" class="flex gap-2 mt-2 overflow-x-auto pb-1"></div>
       </div>
 
       <form id="order-form" onsubmit="handleCustomerOrder(event)">
@@ -845,10 +845,10 @@
             <div class="md:col-span-3 border-2 border-dashed border-laperla-border p-4 rounded-2xl bg-laperla-silk/30 space-y-3">
               <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
                 <div>
-                  <label class="block text-neutral-800 font-black">📁 تحميل صور القطعة من الهاتف (حتى 8 صور كاملة) *</label>
-                  <p class="text-[11px] text-neutral-500">اختاري حتى 8 صور من ألبوم هاتفك لمعاينة الفستان والظهر والتطريز بدقة.</p>
+                  <label class="block text-neutral-800 font-black">📁 تحميل صور القطعة من الهاتف (بلا حد) *</label>
+                  <p class="text-[11px] text-neutral-500">اختاري الصور اللي تحبي من ألبوم هاتفك لمعاينة الفستان والظهر والتطريز بدقة.</p>
                 </div>
-                <span id="photo-upload-count" class="bg-white border border-laperla-gold text-laperla-brown text-[11px] font-bold px-3 py-1 rounded-full">0 / 8 صور محددة</span>
+                <span id="photo-upload-count" class="bg-white border border-laperla-gold text-laperla-brown text-[11px] font-bold px-3 py-1 rounded-full">0 صور محددة</span>
               </div>
               <input type="file" id="new-prod-files" accept="image/*" multiple onchange="handleMultipleImagesUpload(event)" class="w-full bg-white border border-neutral-300 p-2 rounded-xl text-xs cursor-pointer font-bold">
               <div id="multi-images-preview-grid" class="grid grid-cols-4 sm:grid-cols-8 gap-2 pt-2"></div>
