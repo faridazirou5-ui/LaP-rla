@@ -849,7 +849,10 @@
 
       document.getElementById('modal-title').textContent = currentProduct.title;
       document.getElementById('modal-price').textContent = `${parseInt(currentProduct.price).toLocaleString('ar-DZ')} دج`;
-      document.getElementById('modal-old-price').textContent = currentProduct.oldPrice || '';
+      const titleFrEl = document.getElementById('modal-title-fr');
+      if (titleFrEl) titleFrEl.textContent = currentProduct.titleFr || '';
+      const oldPriceNum = parseInt(String(currentProduct.oldPrice || '').replace(/[^0-9]/g, ''), 10);
+      document.getElementById('modal-old-price').textContent = oldPriceNum ? `${oldPriceNum.toLocaleString('ar-DZ')} دج` : (currentProduct.oldPrice || '');
       document.getElementById('modal-description').textContent = currentProduct.description || '';
 
       const discBadge = document.getElementById('modal-discount-badge');
@@ -988,7 +991,7 @@
       document.getElementById('price-item-summary').textContent = `${itemsPrice.toLocaleString('ar-DZ')} دج`;
       updateStickyPrice();
       document.getElementById('price-shipping-summary').textContent = wilayaCode ? `${shipping.toLocaleString('ar-DZ')} دج` : 'حسب الولاية';
-      document.getElementById('price-total-summary').textContent = wilayaCode ? `${total.toLocaleString('ar-DZ')} دج` : `${itemsPrice.toLocaleString('ar-DZ')} دج + التوصيل`;
+      document.getElementById('price-total-summary').textContent = `${total.toLocaleString('ar-DZ')} دج`;
     }
 
     

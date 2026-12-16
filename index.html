@@ -201,6 +201,13 @@
     .kb-hero-frame{background:#F3EFEA;min-height:60vh}
     .kb-hero-frame img{display:block;width:100%;height:auto}
     #kb-gallery.kb-hero #modal-thumbnails{padding:0 18px}
+    /* الاسم والسعر تحت الصور، في الوسط وبلا إطار */
+    .kb-title-block{display:block;text-align:center;border:0 !important;box-shadow:none;padding:6px 0 4px}
+    .kb-title-block h2{font-size:20px;font-weight:900;line-height:1.35}
+    .kb-title-fr{font-size:14px;font-weight:700;color:#5A4A3A;margin-top:2px;letter-spacing:.2px}
+    .kb-title-block .kb-price-row{justify-content:center;gap:10px;margin-top:8px}
+    .kb-title-block .kb-old-price{font-size:16px}
+    .kb-title-block .kb-price{font-size:24px}
     @media (max-width:380px){#kb-gallery.kb-hero{margin:0 -16px 10px}#kb-gallery.kb-hero #modal-thumbnails{padding:0 16px}}
     /* ===== تبسيط صفحة الشراء: لون قوي واحد (زر الطلب) والباقي هادي ===== */
     .kb-page::before,.kb-page::after,.kb-sum-deco{display:none}
@@ -422,20 +429,15 @@
         <div id="modal-thumbnails" class="flex gap-2 mt-2 overflow-x-auto pb-1"></div>
       </div>
 
-      <!-- شريط مطابقة الإعلان (يتطابق مع نص إعلان فيسبوك) -->
-      <div id="ad-match-banner" class="kb-promo hidden">
-        <div id="ad-match-title" class="kb-promo-title"></div>
-        <div id="ad-match-sub" class="kb-promo-sub"></div>
-      </div>
-
-      <!-- بطاقة المنتج -->
-      <div class="kb-card">
+      <!-- بطاقة المنتج: الاسم بالعربية والفرنسية ثم السعر القديم والسعر بعد التخفيض -->
+      <div class="kb-card kb-title-block">
         <img id="modal-thumb" src="" alt="صورة القطعة" onclick="document.getElementById('kb-gallery').scrollIntoView({behavior:'smooth'})">
         <div class="flex-1 min-w-0">
           <h2 id="modal-title"></h2>
+          <div id="modal-title-fr" class="kb-title-fr" dir="ltr"></div>
           <div class="kb-price-row">
-            <span id="modal-price" class="kb-price"></span>
             <span id="modal-old-price" class="kb-old-price"></span>
+            <span id="modal-price" class="kb-price"></span>
             <span id="modal-discount-badge" class="hidden bg-rose-600 text-white text-[10px] font-black px-2 py-0.5 rounded-full"></span>
           </div>
           <!-- أخفيت النجوم الثابتة وشارة اللون (مكررة مع أزرار اللون)؛ العناصر باقية لأن الكود يكتب فيها -->
@@ -444,6 +446,12 @@
             <span class="kb-pill" style="margin-top:0"><span id="modal-color-dot" class="kb-dot" style="background:#1E2A78"></span><span>اللون: <span id="modal-color-name"></span></span></span>
           </div>
         </div>
+      </div>
+
+      <!-- شريط مطابقة الإعلان (يتطابق مع نص إعلان فيسبوك) -->
+      <div id="ad-match-banner" class="kb-promo hidden">
+        <div id="ad-match-title" class="kb-promo-title"></div>
+        <div id="ad-match-sub" class="kb-promo-sub"></div>
       </div>
 
       <!-- آراء الزبونات: قبل الاستمارة باش الزبونة تشوفها قبل ما تقرر -->
@@ -474,15 +482,15 @@
           معلومات التوصيل
         </h3>
 
-        <label class="kb-label">الاسم واللقب الكامل *</label>
-        <input type="text" id="order-name" required placeholder="مثال: مريم بوجمعة" class="kb-input">
+        <label class="kb-label">الاسم *</label>
+        <input type="text" id="order-name" required placeholder="مثال: مريم" class="kb-input">
 
-        <label class="kb-label">رقم الهاتف (10 أرقام ويبدأ بـ 05 / 06 / 07) *</label>
+        <label class="kb-label">رقم الهاتف *</label>
         <input type="tel" id="order-phone" maxlength="10" required placeholder="06XXXXXXXX" class="kb-input" dir="ltr" style="text-align:left;letter-spacing:1px">
 
         <div class="grid grid-cols-2 gap-2.5">
           <div>
-            <label class="kb-label">الولاية (58 ولاية) *</label>
+            <label class="kb-label">الولاية *</label>
             <select id="order-wilaya" required onchange="onWilayaChange()" class="kb-input"><option value="">اختاري الولاية...</option></select>
           </div>
           <div>
@@ -515,7 +523,7 @@
           </svg>
           <div class="kb-row"><span id="price-item-label">سعر القطعة:</span><span id="price-item-summary">0 دج</span></div>
           <div class="kb-row"><span>تكلفة التوصيل:</span><span id="price-shipping-summary">حسب الولاية</span></div>
-          <div class="kb-total"><span>المجموع عند الاستلام:</span><span id="price-total-summary">0 دج</span></div>
+          <div class="kb-total"><span>المجموع:</span><span id="price-total-summary">0 دج</span></div>
         </div>
 
         <button type="submit" id="submit-order-btn" class="kb-btn">
@@ -617,6 +625,6 @@
       } catch (e) {}
     });
   </script>
-  <script defer src="/app.js?v=20261216c"></script>
+  <script defer src="/app.js?v=20261216d"></script>
 </body>
 </html>
