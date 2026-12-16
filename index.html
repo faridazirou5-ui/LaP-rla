@@ -177,6 +177,11 @@
     .kb-total #price-total-summary{color:#C0392B;white-space:nowrap;flex-shrink:0}
     .kb-btn{width:100%;margin-top:12px;display:flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(180deg,#22B04F,#169A3F);color:#FFFFFF;font-size:14px;font-weight:800;line-height:1.35;border-radius:14px;padding:12px 14px;box-shadow:0 4px 0 #0F7A30,0 6px 14px rgba(22,154,63,.28)}
     .kb-btn:active{transform:translateY(2px);box-shadow:0 2px 0 #0F7A30}
+    .kb-sticky{position:fixed;left:0;right:0;bottom:0;z-index:55;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(255,255,255,0),#FFFFFF 35%);transform:translateY(120%);transition:transform .25s ease;pointer-events:none}
+    .kb-sticky.is-on{transform:translateY(0);pointer-events:auto}
+    .kb-sticky .kb-btn{max-width:444px;margin-left:auto;margin-right:auto;flex-wrap:wrap}
+    .kb-sticky-price{background:rgba(255,255,255,.22);border-radius:999px;padding:1px 9px;font-size:12.5px;white-space:nowrap}
+    #product-modal .kb-page{padding-bottom:96px}
     .kb-gallery{margin-top:20px}
     @media (max-width:380px){
       .kb-page{padding:10px 16px 22px}
@@ -432,6 +437,12 @@
         <div id="modal-thumbnails" class="flex gap-2 mt-2 overflow-x-auto pb-1"></div>
       </div>
 
+      <!-- آراء الزبونات: قبل الاستمارة باش الزبونة تشوفها قبل ما تقرر -->
+      <div id="modal-reviews-section" class="hidden mt-3">
+        <label class="kb-label" style="margin-top:0">آراء زبوناتنا ★★★★★</label>
+        <div id="modal-review-screenshots-grid" class="grid grid-cols-3 gap-2"></div>
+      </div>
+
       <form id="order-form" onsubmit="handleCustomerOrder(event)">
         <input type="text" id="bot-trap-field" name="website_url_check" style="display:none !important;position:absolute;left:-9999px;" tabindex="-1" autocomplete="off">
 
@@ -504,18 +515,19 @@
         </button>
       </form>
 
-
-      <!-- آراء الزبونات -->
-      <div id="modal-reviews-section" class="hidden mt-4">
-        <label class="kb-label">آراء زبوناتنا ★★★★★</label>
-        <div id="modal-review-screenshots-grid" class="grid grid-cols-3 gap-2"></div>
-      </div>
-
       <!-- الوصف -->
       <div class="mt-4 bg-white border border-[#ECECEC] rounded-2xl p-3.5">
         <label class="kb-label" style="margin-top:0">وصف وخامة القطعة</label>
         <p id="modal-description" class="text-xs text-neutral-800 leading-relaxed font-bold whitespace-pre-line"></p>
       </div>
+    </div>
+
+    <!-- زر طلب ثابت أسفل الشاشة: يبان غير كي الاستمارة ماهيش ظاهرة -->
+    <div id="kb-sticky-order" class="kb-sticky" aria-hidden="true">
+      <button type="button" onclick="scrollToOrderForm()" class="kb-btn" style="margin-top:0">
+        <span>أطلبي الآن – الدفع عند الاستلام</span>
+        <span id="kb-sticky-price" class="kb-sticky-price"></span>
+      </button>
     </div>
   </div>
 
@@ -596,6 +608,6 @@
       } catch (e) {}
     });
   </script>
-  <script defer src="/app.js?v=20261216b"></script>
+  <script defer src="/app.js?v=20261216c"></script>
 </body>
 </html>

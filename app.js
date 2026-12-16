@@ -33,6 +33,7 @@
           sessionId = 'v_' + Math.random().toString(36).substring(2, 10);
           localStorage.setItem('laperla_vid', sessionId);
         }
+        sessionStorage.setItem('laperla_src', source);
 
         db.from('store_visits').insert([{
           source: source,
@@ -43,7 +44,24 @@
         }).catch(() => {});
       } catch (e) {}
     })();
-  
+
+    /* ================= تتبع مراحل الطلب (وين الزبونة توقف) =================
+       كل مرحلة تتسجل مرة وحدة في كل تحميل للصفحة، في نفس جدول store_visits
+       بـ page = 'step:...' (لوحة الإدارة تحسبها وحدها وما تخلطهاش مع الزيارات).
+       المراحل: open (فتحت القطعة) → form (بدات تعمّر الاستمارة) → wilaya (اختارت الولاية)
+                → submit (ضغطت على الزر) → ok (الطلبية تسجلت)
+       + sticky (ضغطت على الزر الثابت) و size (اختارت مقاس/لون) */
+    const trackedSteps = new Set();
+    function trackStep(step) {
+      try {
+        if (!step || trackedSteps.has(step)) return;
+        trackedSteps.add(step);
+        const sessionId = localStorage.getItem('laperla_vid') || 'anon';
+        const source = sessionStorage.getItem('laperla_src') || 'Direct';
+        db.from('store_visits').insert([{ source, session_id: sessionId, page: 'step:' + step }])
+          .then(() => {}).catch(() => {});
+      } catch (e) {}
+    }
 
     const shippingRatesByWilaya = {
       "01": { home: 1300, desk: 900 }, "02": { home: 750, desk: 450 }, "03": { home: 900, desk: 550 }, "04": { home: 800, desk: 450 },
@@ -447,6 +465,7 @@
 
     async function onWilayaChange() {
       const wilayaCode = document.getElementById('order-wilaya').value;
+      if (wilayaCode) trackStep('wilaya');
       const communeSelect = document.getElementById('order-commune');
       setCommuneTextMode(false);
       communeSelect.innerHTML = '<option value="">-- اختاري البلدية --</option>';
@@ -821,6 +840,7 @@
       currentProduct = liveProducts.find(p => p.id == productId);
       if (!currentProduct) return;
       applyAdMatch(currentProduct.id);
+      trackStep('open');
 
       selectedImageIndex = 0;
       selectedBundleQty = 1;
@@ -883,10 +903,46 @@
       modal.classList.remove('hidden');
       modal.scrollTop = 0;
       lucide.createIcons();
+      setupStickyOrderButton();
     }
 
     function closeProductModal() {
       document.getElementById('product-modal').classList.add('hidden');
+      const sticky = document.getElementById('kb-sticky-order');
+      if (sticky) sticky.classList.remove('is-on');
+    }
+
+    /* ===== زر الطلب الثابت: يبان كي الاستمارة ماهيش ظاهرة في الشاشة ===== */
+    let stickyObserver = null;
+    function setupStickyOrderButton() {
+      const sticky = document.getElementById('kb-sticky-order');
+      const modal = document.getElementById('product-modal');
+      const form = document.getElementById('order-form');
+      if (!sticky || !modal || !form) return;
+      updateStickyPrice();
+      if (!('IntersectionObserver' in window)) { sticky.classList.add('is-on'); return; }
+      if (stickyObserver) stickyObserver.disconnect();
+      stickyObserver = new IntersectionObserver((entries) => {
+        const visible = entries.some(en => en.isIntersecting);
+        const open = !modal.classList.contains('hidden');
+        sticky.classList.toggle('is-on', open && !visible);
+        sticky.setAttribute('aria-hidden', (!open || visible) ? 'true' : 'false');
+      }, { root: modal, threshold: 0.15 });
+      stickyObserver.observe(form);
+    }
+
+    function updateStickyPrice() {
+      const el = document.getElementById('kb-sticky-price');
+      if (!el || !currentProduct) return;
+      const price = getCurrentBundleItemsPrice();
+      el.textContent = price ? `${price.toLocaleString('ar-DZ')} دج` : '';
+    }
+
+    function scrollToOrderForm() {
+      trackStep('sticky');
+      const target = document.getElementById('modal-bundle-section');
+      const anchor = (target && !target.classList.contains('hidden')) ? target : document.getElementById('order-form');
+      if (anchor) anchor.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 
     function renderModalImageGallery(images, activeIndex) {
@@ -930,6 +986,7 @@
       }
 
       document.getElementById('price-item-summary').textContent = `${itemsPrice.toLocaleString('ar-DZ')} دج`;
+      updateStickyPrice();
       document.getElementById('price-shipping-summary').textContent = wilayaCode ? `${shipping.toLocaleString('ar-DZ')} دج` : 'حسب الولاية';
       document.getElementById('price-total-summary').textContent = wilayaCode ? `${total.toLocaleString('ar-DZ')} دج` : `${itemsPrice.toLocaleString('ar-DZ')} دج + التوصيل`;
     }
@@ -974,14 +1031,26 @@
     // يُرسل InitiateCheckout مرة واحدة فقط لكل فتح لنافذة المنتج
     var checkoutTrackedFor = null;
 
-    // أول تفاعل مع نموذج الطلب (نقر على حقل أو اختيار) = بدء الطلب فعلاً
+    // بدء الطلب فعلاً = الزبونة دخلت لحقل من حقول المعلومات (الاسم، الهاتف، الولاية، البلدية).
+    // الضغط على المقاس أو اللون وحدو ما يتحسبش "بدء طلب" (كان يكبّر الرقم في Meta).
+    const CHECKOUT_FIELDS = '#order-name, #order-phone, #order-wilaya, #order-commune, #order-commune-text';
     document.addEventListener('focusin', (ev) => {
       const t = ev.target;
-      if (t && t.closest && t.closest('#order-form')) {
-        fetchCommunesData();
+      if (!t || !t.closest || !t.closest('#order-form')) return;
+      fetchCommunesData();
+      if (t.matches && t.matches(CHECKOUT_FIELDS)) {
+        trackStep('form');
         trackCheckoutForCurrentSelection(selectedBundleQty || 1);
       }
     });
+
+    // اختيار مقاس/لون/عرض = مرحلة "size"؛ الضغط على زر الطلب (حتى قبل التحقق من الحقول) = "btn"
+    document.addEventListener('click', (ev) => {
+      const t = ev.target;
+      if (!t || !t.closest) return;
+      if (t.closest('#submit-order-btn')) { trackStep('btn'); return; }
+      if (t.closest('#modal-variants-slots-container, #modal-bundle-options')) trackStep('size');
+    }, true); // capture: لازم نقراو قبل ما أزرار المقاس تتعاود ترسم
 
     function trackCheckoutForCurrentSelection(qty = 1) {
       if (!currentProduct) return;
@@ -1005,6 +1074,7 @@
 
     async function handleCustomerOrder(e) {
       e.preventDefault();
+      trackStep('submit');
 
       const botTrap = document.getElementById('bot-trap-field')?.value;
       if (botTrap) return false;
@@ -1138,6 +1208,7 @@
       }
 
       localStorage.setItem('laperla_last_submit_time', nowTs);
+      trackStep('ok');
       // حدث Purchase يتبعث غير بعد ما الطلبية تتسجل فعلاً
       firePurchasePixelImmediate(orderId, totalAmount, productTitleWithBundle, currentProduct.id, selectedBundleQty);
 

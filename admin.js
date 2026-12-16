@@ -1607,11 +1607,14 @@
     async function loadAnalyticsData() {
       const container = document.getElementById('analytics-sources-list');
       try {
-        const { data, error } = await db.from('store_visits').select('*').order('created_at', { ascending: false });
-        if (error || !data) {
+        const { data: rawData, error } = await db.from('store_visits').select('*').order('created_at', { ascending: false });
+        if (error || !rawData) {
           container.innerHTML = `<p class="text-xs text-rose-500 text-center py-4">⚠️ تعذر جلب الإحصائيات، تأكد من إنشاء جدول store_visits في Supabase.</p>`;
           return;
         }
+        // سطور 'step:...' هي مراحل الطلب، ماشي زيارات: نفصلوهم
+        const data = rawData.filter(v => !String(v.page || '').startsWith('step:'));
+        const stepRows = rawData.filter(v => String(v.page || '').startsWith('step:'));
 
         const now = new Date();
         const startOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 0, 0, 0).getTime();
@@ -1651,7 +1654,39 @@
           return;
         }
 
-        container.innerHTML = sortedSources.map(s => {
+        // مراحل الطلب اليوم: عدد الزائرات (بدون تكرار) اللي وصلو لكل مرحلة
+        const todayVisitors = new Set(data.filter(v => new Date(v.created_at).getTime() >= startOfToday).map(v => v.session_id)).size;
+        const stepSessions = {};
+        stepRows.forEach(v => {
+          if (new Date(v.created_at).getTime() < startOfToday) return;
+          const k = String(v.page).slice(5);
+          (stepSessions[k] = stepSessions[k] || new Set()).add(v.session_id);
+        });
+        const funnelSteps = [
+          ['visit', 'دخلو للموقع', todayVisitors],
+          ['open', 'فتحو القطعة', (stepSessions.open || new Set()).size],
+          ['size', 'اختارو مقاس / لون', (stepSessions.size || new Set()).size],
+          ['form', 'بداو يعمّرو الاستمارة', (stepSessions.form || new Set()).size],
+          ['wilaya', 'اختارو الولاية', (stepSessions.wilaya || new Set()).size],
+          ['btn', 'ضغطو على زر الطلب', (stepSessions.btn || new Set()).size],
+          ['ok', 'الطلبية تسجلت', (stepSessions.ok || new Set()).size]
+        ];
+        const stickyCount = (stepSessions.sticky || new Set()).size;
+        const funnelTop = Math.max(1, todayVisitors);
+        const funnelHtml = `
+          <div class="bg-white border border-neutral-200 p-3.5 rounded-xl space-y-2 mb-3">
+            <div class="font-black text-neutral-900 text-xs">🧭 مراحل الطلب اليوم (وين الزبونات يوقفو)</div>
+            ${funnelSteps.map(([k, label, n]) => {
+              const pct = Math.round((n / funnelTop) * 100);
+              return `<div class="space-y-1">
+                <div class="flex justify-between text-[11px]"><span class="font-bold text-neutral-700">${label}</span><span class="font-mono font-extrabold">${n} (${pct}%)</span></div>
+                <div class="w-full bg-neutral-100 h-1.5 rounded-full overflow-hidden"><div class="bg-emerald-600 h-full rounded-full" style="width:${pct}%"></div></div>
+              </div>`;
+            }).join('')}
+            <div class="text-[10px] text-neutral-500">الزر الثابت أسفل الشاشة استعملوه: ${stickyCount} زائرة</div>
+          </div>`;
+
+        container.innerHTML = funnelHtml + sortedSources.map(s => {
           const percent = countTotal > 0 ? Math.round((s.count / countTotal) * 100) : 0;
           return `
             <div class="bg-neutral-50 border border-neutral-200 p-3.5 rounded-xl space-y-2">
