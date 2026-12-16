@@ -1276,6 +1276,15 @@
         });
         const out = await res.json().catch(() => ({}));
         apiOk = res.ok && out && out.ok === true;
+        if (out && out.error === 'duplicate') {
+          // نفس الرقم عندو طلبية مسجلة ومازالت قيد الانتظار: ما نسجلوش طلبية ثانية
+          trackStep('dup');
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = `<span>أطلبي الآن – الدفع عند الاستلام</span><i data-lucide="check-circle" class="w-5 h-5 shrink-0"></i>`;
+          lucide.createIcons();
+          alert('✅ طلبيتك مسجلة عندنا من قبل بهذا الرقم، وفريقنا راح يتصل بيك قريب باش يأكدها.\nإذا حبيتي تبدلي اللون ولا المقاس ولا تزيدي قطعة، قوليلنا في المكالمة.');
+          return;
+        }
       } catch (err) {}
 
       if (!apiOk) {

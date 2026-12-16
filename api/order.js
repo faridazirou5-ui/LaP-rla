@@ -191,7 +191,14 @@ module.exports = async function handler(req, res) {
       method: 'POST', headers, body: JSON.stringify([row])
     });
     saved = r.ok;
-    if (!r.ok) console.error('supabase insert failed', r.status, await r.text());
+    if (!r.ok) {
+      const errText = await r.text();
+      // نفس الرقم عندو طلبية «قيد الانتظار» في آخر 24 ساعة: قاعدة البيانات ترفض (trigger orders_block_duplicate_phone)
+      if (errText.includes('duplicate_order')) {
+        return res.json({ ok: false, error: 'duplicate' });
+      }
+      console.error('supabase insert failed', r.status, errText);
+    }
   } catch (e) {
     console.error('supabase insert error', e);
   }
