@@ -1007,6 +1007,24 @@
       }
     }
 
+    // حفظ القطعة لوقت لاحق: نافذة المشاركة تاع الهاتف (واتساب، ملاحظات...)، وإلا واتساب مباشرة
+    async function saveProductForLater() {
+      if (!currentProduct) return;
+      trackStep('save');
+      const url = `${location.origin}/?p=${encodeURIComponent(currentProduct.id)}`;
+      const name = currentProduct.title || 'قطعة من la Pérla';
+      const text = `${name} – la Pérla 🔖`;
+      const msg = document.getElementById('kb-save-msg');
+      const say = (t) => { if (msg) { msg.textContent = t; clearTimeout(say._t); say._t = setTimeout(() => { msg.textContent = ''; }, 6000); } };
+      try { if (navigator.clipboard) await navigator.clipboard.writeText(url); } catch (e) {}
+      if (navigator.share) {
+        try { await navigator.share({ title: name, text, url }); say('✅ تحفظت! تقدري ترجعي للقطعة من الرابط وقتما تحبي'); return; }
+        catch (e) { if (e && e.name === 'AbortError') return; }
+      }
+      say('✅ ابعثي الرابط لروحك في واتساب باش تلقاي القطعة من بعد');
+      window.open(`https://wa.me/?text=${encodeURIComponent(text + '\n' + url)}`, '_blank');
+    }
+
     // رقم الهاتف: كي تخرج الزبونة من الخانة والرقم غالط، حواف الخانة تولي حمراء
     function isValidDzPhone(v) { return /^(05|06|07)[0-9]{8}$/.test(String(v || '').replace(/[^0-9]/g, '')); }
     function setupPhoneFieldValidation() {

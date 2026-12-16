@@ -213,6 +213,10 @@
     .kb-title-block .kb-price-row{justify-content:center;gap:10px;margin-top:8px}
     .kb-title-block .kb-old-price{font-size:16px}
     .kb-title-block .kb-price{font-size:24px}
+    .kb-save-btn{margin:10px auto 0;display:inline-flex;align-items:center;gap:6px;background:#FFFFFF;border:1.5px solid #800020;color:#800020;font-size:13px;font-weight:800;border-radius:999px;padding:7px 16px;touch-action:manipulation;cursor:pointer}
+    .kb-save-btn:active{transform:translateY(1px)}
+    .kb-save-msg{font-size:12px;font-weight:700;color:#1F7A3A;margin-top:6px;min-height:0}
+    .kb-save-msg:empty{display:none}
     @media (max-width:380px){#kb-gallery.kb-hero{margin:0 -16px 10px}#kb-gallery.kb-hero #modal-thumbnails{padding:0 16px}}
     /* ===== تبسيط صفحة الشراء: لون قوي واحد (زر الطلب) والباقي هادي ===== */
     .kb-page::before,.kb-page::after,.kb-sum-deco{display:none}
@@ -445,6 +449,9 @@
             <span id="modal-price" class="kb-price"></span>
             <span id="modal-discount-badge" class="hidden bg-rose-600 text-white text-[10px] font-black px-2 py-0.5 rounded-full"></span>
           </div>
+          <!-- زر حفظ القطعة: الزبونة تبعث رابط القطعة لروحها (واتساب، ملاحظات...) باش ترجعلها من بعد -->
+          <button type="button" id="kb-save-btn" class="kb-save-btn" onclick="saveProductForLater()">🔖 احفظي القطعة وارجعيلها وقتما تحبي</button>
+          <div id="kb-save-msg" class="kb-save-msg" role="status" aria-live="polite"></div>
           <!-- أخفيت النجوم الثابتة وشارة اللون (مكررة مع أزرار اللون)؛ العناصر باقية لأن الكود يكتب فيها -->
           <div style="display:none">
             <div class="kb-stars" style="margin:0;font-size:12px">★★★★★</div>
@@ -630,6 +637,6 @@
       } catch (e) {}
     });
   </script>
-  <script defer src="/app.js?v=20261216g"></script>
+  <script defer src="/app.js?v=20261216h"></script>
 </body>
 </html>
