@@ -397,23 +397,64 @@
       });
     }
 
+    // ملف البلديات محفوظ في موقعنا (communes.json). إذا ما تحمّلش نجربو الرابط القديم، وكل محاولة عندها 8 ثواني برك
+    const COMMUNES_SOURCES = [
+      '/communes.json',
+      'https://cdn.jsdelivr.net/gh/AbderrahmeneDZ/Wilaya-Of-Algeria@master/Commune_Of_Algeria.json'
+    ];
+
+    function fetchJsonWithTimeout(url, ms) {
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), ms);
+      return fetch(url, { signal: ctrl.signal })
+        .then(res => { if (!res.ok) throw new Error('http ' + res.status); return res.json(); })
+        .finally(() => clearTimeout(timer));
+    }
+
     let communesPromise = null;
     function fetchCommunesData() {
       if (!communesPromise) {
-        communesPromise = fetch('https://cdn.jsdelivr.net/gh/AbderrahmeneDZ/Wilaya-Of-Algeria@master/Commune_Of_Algeria.json')
-          .then(res => res.json())
-          .then(data => { allCommunesData = Array.isArray(data) ? data : []; })
-          .catch(() => { communesPromise = null; });
+        communesPromise = (async () => {
+          for (const url of COMMUNES_SOURCES) {
+            try {
+              const data = await fetchJsonWithTimeout(url, 8000);
+              if (Array.isArray(data) && data.length > 0) { allCommunesData = data; return; }
+            } catch (e) {}
+          }
+          communesPromise = null; // نعاودو نجربو في المرة الجاية
+        })();
       }
       return communesPromise;
+    }
+
+    // إذا ما كانتش قائمة البلديات، الزبونة تكتب البلدية بيدها بلاصة ما يتحبس الطلب
+    function setCommuneTextMode(on) {
+      const communeSelect = document.getElementById('order-commune');
+      const communeText = document.getElementById('order-commune-text');
+      if (!communeSelect || !communeText) return;
+      communeSelect.style.display = on ? 'none' : '';
+      communeSelect.required = !on;
+      communeText.style.display = on ? '' : 'none';
+      communeText.required = on;
+      if (!on) communeText.value = '';
+    }
+
+    function getSelectedCommune() {
+      const communeText = document.getElementById('order-commune-text');
+      if (communeText && communeText.style.display !== 'none') return communeText.value.trim();
+      return document.getElementById('order-commune').value;
     }
 
     async function onWilayaChange() {
       const wilayaCode = document.getElementById('order-wilaya').value;
       const communeSelect = document.getElementById('order-commune');
+      setCommuneTextMode(false);
       communeSelect.innerHTML = '<option value="">-- اختاري البلدية --</option>';
 
-      if (!wilayaCode) { calculateShippingCost(); return; }
+      // سعر التوصيل يبان دغيا كي تختار الولاية، ما يستناش تحميل البلديات
+      calculateShippingCost();
+
+      if (!wilayaCode) { return; }
       if (!NEW_WILAYAS_COMMUNES[wilayaCode] && allCommunesData.length === 0) {
         communeSelect.innerHTML = '<option value="">جاري التحميل...</option>';
         await fetchCommunesData();
@@ -440,11 +481,8 @@
             communeSelect.appendChild(opt);
           });
         } else {
-          const selectedW = wilayasList.find(w => w.code === wilayaCode);
-          const opt = document.createElement('option');
-          opt.value = `${selectedW.name} (البلدية المركزية)`;
-          opt.textContent = `${selectedW.name} (البلدية المركزية)`;
-          communeSelect.appendChild(opt);
+          // القائمة ما تحمّلتش: الزبونة تكتب بلديتها بيدها
+          setCommuneTextMode(true);
         }
       }
 
@@ -1006,7 +1044,7 @@
       const name = document.getElementById('order-name').value.trim();
       const wilayaSelect = document.getElementById('order-wilaya');
       const wilayaName = wilayaSelect.options[wilayaSelect.selectedIndex]?.text || '';
-      const commune = document.getElementById('order-commune').value || 'المركز';
+      const commune = getSelectedCommune() || 'المركز';
       const isHome = document.querySelector('input[name="order-shipping-type"]:checked')?.value === 'home';
       const shippingType = isHome ? 'توصيل للمنزل' : 'استلام من مكتب التوصيل';
 
