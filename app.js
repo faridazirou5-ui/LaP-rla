@@ -956,7 +956,8 @@
     function scrollSlidesTo(index, smooth) {
       const track = document.getElementById('modal-slides');
       if (!track) return;
-      track.scrollTo({ left: index * track.clientWidth, behavior: smooth ? 'smooth' : 'auto' });
+      // الشريط بالاتجاه العربي (RTL): الصورة اللي بعدها تجي بالسحب لليمين، والإزاحة تكون سالبة
+      track.scrollTo({ left: -index * track.clientWidth, behavior: smooth ? 'smooth' : 'auto' });
     }
     function setActiveSlideUI(images, activeIndex) {
       selectedImageIndex = activeIndex;
@@ -983,7 +984,7 @@
           clearTimeout(slidesScrollTimer);
           slidesScrollTimer = setTimeout(() => {
             const w = track.clientWidth || 1;
-            const idx = Math.max(0, Math.min(images.length - 1, Math.round(track.scrollLeft / w)));
+            const idx = Math.max(0, Math.min(images.length - 1, Math.round(Math.abs(track.scrollLeft) / w)));
             if (idx !== selectedImageIndex) setActiveSlideUI(images, idx);
           }, 80);
         };

@@ -195,7 +195,8 @@
     #kb-gallery{margin-top:12px;margin-bottom:6px}
     /* صورة المنتج بعرض الشاشة كامل (بلا حواف ولا إطار) مثل المتاجر الكبيرة */
     #product-modal .kb-page{padding-top:0}
-    #product-modal .kb-close{position:absolute;top:10px;left:10px;z-index:5;margin:0}
+    #product-modal .kb-close{position:fixed;top:12px;left:max(12px,calc(50% - 228px));z-index:60;margin:0}
+    #product-modal .kb-close button{width:42px;height:42px;display:flex;align-items:center;justify-content:center;padding:0;touch-action:manipulation;cursor:pointer}
     #product-modal .kb-close button{background:rgba(255,255,255,.9);box-shadow:0 1px 4px rgba(0,0,0,.15)}
     #kb-gallery.kb-hero{margin:0 -18px 10px}
     .kb-hero-frame{background:#F3EFEA;min-height:60vh}
@@ -427,7 +428,7 @@
       <!-- صور القطعة: أول حاجة في الصفحة وبعرض الشاشة كامل -->
       <div id="kb-gallery" class="kb-gallery kb-hero">
         <div class="kb-hero-frame relative w-full overflow-hidden">
-          <div id="modal-slides" class="kb-slides" dir="ltr"></div>
+          <div id="modal-slides" class="kb-slides" dir="rtl"></div>
           <span id="modal-photo-counter" class="absolute bottom-3 left-3 bg-black/70 text-white text-[11px] font-bold px-3 py-1 rounded-full"></span>
         </div>
         <div id="modal-thumbnails" class="flex gap-2 mt-2 overflow-x-auto pb-1"></div>
@@ -629,6 +630,6 @@
       } catch (e) {}
     });
   </script>
-  <script defer src="/app.js?v=20261216f"></script>
+  <script defer src="/app.js?v=20261216g"></script>
 </body>
 </html>
