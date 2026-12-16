@@ -826,6 +826,22 @@
       }
     };
 
+    // إضافات خاصة بكل قطعة في الوصف: عنوان كبير ووصف بالفرنسية
+    const PRODUCT_EXTRA = {
+      'ae19bf5b-015d-4bc8-b5a8-cbb3116debcd': {
+        heading: '💙 Caftan 💚 kabyle 2027',
+        descFr: "✨ Caftan kabyle : l'héritage ancestral au service de l'élégance ✨\n\nRayonnez avec le caftan kabyle La PÉRLA, un modèle qui marie l'authenticité kabyle à une touche moderne et raffinée.\n\n🌸 Détails du modèle :\n\n- Tissu : Maserati, élégant et doux.\n- Couleurs : blanc et noir.\n- Broderie kabyle traditionnelle, minutieuse, sur toute la longueur du devant.\n- Motifs amazighs géométriques en fils dorés et bronze, avec des touches d'orange et de jaune.\n- Manches larges ornées de broderie kabyle et bordées de tissu rayé aux couleurs traditionnelles.\n- Ceinture kabyle unique qui sublime la taille et parachève l'élégance du modèle.\n\n📏 Tailles disponibles : du 38 au 50.\n\n👑 Idéal pour les fêtes, les cérémonies et les visites familiales, pour toute femme qui aime l'élégance et cultive ses racines.\n\nLa PÉRLA – votre élégance raconte une histoire d'authenticité et de prestige."
+      }
+    };
+
+    function applyProductExtra(prodId) {
+      const ex = PRODUCT_EXTRA[String(prodId)] || {};
+      const h = document.getElementById('modal-desc-heading');
+      const fr = document.getElementById('modal-description-fr');
+      if (h) { h.textContent = ex.heading || ''; h.style.display = ex.heading ? '' : 'none'; }
+      if (fr) { fr.textContent = ex.descFr || ''; fr.style.display = ex.descFr ? '' : 'none'; }
+    }
+
     function applyAdMatch(prodId) {
       const banner = document.getElementById('ad-match-banner');
       if (!banner) return;
@@ -842,6 +858,7 @@
       currentProduct = liveProducts.find(p => p.id == productId);
       if (!currentProduct) return;
       applyAdMatch(currentProduct.id);
+      applyProductExtra(currentProduct.id);
       trackStep('open');
 
       selectedImageIndex = 0;
