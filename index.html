@@ -199,7 +199,11 @@
     #product-modal .kb-close button{background:rgba(255,255,255,.9);box-shadow:0 1px 4px rgba(0,0,0,.15)}
     #kb-gallery.kb-hero{margin:0 -18px 10px}
     .kb-hero-frame{background:#F3EFEA;min-height:60vh}
-    .kb-hero-frame img{display:block;width:100%;height:auto}
+    .kb-slides{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;align-items:flex-start;overscroll-behavior-x:contain}
+    .kb-slides::-webkit-scrollbar{display:none}
+    .kb-slide{flex:0 0 100%;width:100%;scroll-snap-align:start;scroll-snap-stop:always}
+    .kb-slide img{display:block;width:100%;height:auto;user-select:none;-webkit-user-drag:none}
+    .kb-input.kb-input-error{border-color:#E02424 !important;box-shadow:0 0 0 3px rgba(224,36,36,.15)}
     #kb-gallery.kb-hero #modal-thumbnails{padding:0 18px}
     /* الاسم والسعر تحت الصور، في الوسط وبلا إطار */
     .kb-title-block{display:block;text-align:center;border:0 !important;box-shadow:none;padding:6px 0 4px}
@@ -423,7 +427,7 @@
       <!-- صور القطعة: أول حاجة في الصفحة وبعرض الشاشة كامل -->
       <div id="kb-gallery" class="kb-gallery kb-hero">
         <div class="kb-hero-frame relative w-full overflow-hidden">
-          <img id="modal-main-image" src="" alt="صورة الفستان">
+          <div id="modal-slides" class="kb-slides" dir="ltr"></div>
           <span id="modal-photo-counter" class="absolute bottom-3 left-3 bg-black/70 text-white text-[11px] font-bold px-3 py-1 rounded-full"></span>
         </div>
         <div id="modal-thumbnails" class="flex gap-2 mt-2 overflow-x-auto pb-1"></div>
@@ -625,6 +629,6 @@
       } catch (e) {}
     });
   </script>
-  <script defer src="/app.js?v=20261216d"></script>
+  <script defer src="/app.js?v=20261216e"></script>
 </body>
 </html>

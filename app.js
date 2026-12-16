@@ -821,8 +821,8 @@
     // مطابقة الإعلان مع صفحة الشراء: نفس كلمات الإعلان تظهر أعلى النافذة
     const AD_MATCH = {
       'ae19bf5b-015d-4bc8-b5a8-cbb3116debcd': {
-        title: 'يناير جاي والحفلة تحب طلة تبان ✨',
-        sub: 'قفطان قبائلي من la Pérla بقماش مازيراتي فخم · تخفيض نهاية السنة والتوصيل لكل الولايات'
+        title: '💛 زيني فرحة يناير بقطعة من تراثنا الأصيل 💚',
+        sub: ''
       }
     };
 
@@ -832,7 +832,9 @@
       const m = AD_MATCH[String(prodId)];
       if (!m) { banner.classList.add('hidden'); return; }
       document.getElementById('ad-match-title').textContent = m.title;
-      document.getElementById('ad-match-sub').textContent = m.sub;
+      const subEl = document.getElementById('ad-match-sub');
+      subEl.textContent = m.sub || '';
+      subEl.style.display = m.sub ? '' : 'none';
       banner.classList.remove('hidden');
     }
 
@@ -948,9 +950,44 @@
       if (anchor) anchor.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 
+    // الصورة الكبيرة: شريط صور يتسحب بالإصبع (سحب لليمين/اليسار يبدّل الصورة)
+    let slidesKey = '';
+    let slidesScrollTimer = null;
+    function scrollSlidesTo(index, smooth) {
+      const track = document.getElementById('modal-slides');
+      if (!track) return;
+      track.scrollTo({ left: index * track.clientWidth, behavior: smooth ? 'smooth' : 'auto' });
+    }
+    function setActiveSlideUI(images, activeIndex) {
+      selectedImageIndex = activeIndex;
+      document.getElementById('modal-photo-counter').textContent = `صورة ${activeIndex + 1} من ${images.length}`;
+      document.querySelectorAll('#modal-thumbnails > div').forEach((el, idx) => {
+        const on = idx === activeIndex;
+        el.classList.toggle('border-[#2B1A0E]', on);
+        el.classList.toggle('border-[#ECECEC]', !on);
+        el.classList.toggle('opacity-65', !on);
+      });
+      const thumb = document.querySelectorAll('#modal-thumbnails > div')[activeIndex];
+      if (thumb && thumb.scrollIntoView) thumb.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    }
     function renderModalImageGallery(images, activeIndex) {
       selectedImageIndex = activeIndex;
-      document.getElementById('modal-main-image').src = images[activeIndex];
+      const track = document.getElementById('modal-slides');
+      const key = images.join('|');
+      if (track && key !== slidesKey) {
+        slidesKey = key;
+        track.innerHTML = images.map((src, idx) => `
+          <div class="kb-slide"><img src="${src}" alt="صورة الفستان ${idx + 1}" ${idx === 0 ? 'fetchpriority="high"' : 'loading="lazy"'} draggable="false"></div>
+        `).join('');
+        track.onscroll = () => {
+          clearTimeout(slidesScrollTimer);
+          slidesScrollTimer = setTimeout(() => {
+            const w = track.clientWidth || 1;
+            const idx = Math.max(0, Math.min(images.length - 1, Math.round(track.scrollLeft / w)));
+            if (idx !== selectedImageIndex) setActiveSlideUI(images, idx);
+          }, 80);
+        };
+      }
       document.getElementById('modal-photo-counter').textContent = `صورة ${activeIndex + 1} من ${images.length}`;
 
       document.getElementById('modal-thumbnails').innerHTML = images.map((imgSrc, idx) => `
@@ -958,14 +995,33 @@
           <img src="${imgSrc}" alt="صورة مصغرة للقطعة" loading="lazy" class="w-full h-full object-contain">
         </div>
       `).join('');
+      requestAnimationFrame(() => scrollSlidesTo(activeIndex, false));
     }
 
     function switchModalGalleryImage(index) {
       const imagesList = (currentProduct.images && currentProduct.images.length > 0) ? currentProduct.images : [];
       if (imagesList.length > 0) {
-        renderModalImageGallery(imagesList, index);
+        setActiveSlideUI(imagesList, index);
+        scrollSlidesTo(index, true);
       }
     }
+
+    // رقم الهاتف: كي تخرج الزبونة من الخانة والرقم غالط، حواف الخانة تولي حمراء
+    function isValidDzPhone(v) { return /^(05|06|07)[0-9]{8}$/.test(String(v || '').replace(/[^0-9]/g, '')); }
+    function setupPhoneFieldValidation() {
+      const el = document.getElementById('order-phone');
+      if (!el || el.dataset.vInit) return;
+      el.dataset.vInit = '1';
+      el.addEventListener('blur', () => {
+        const v = el.value.trim();
+        el.classList.toggle('kb-input-error', v !== '' && !isValidDzPhone(v));
+      });
+      el.addEventListener('input', () => {
+        if (el.classList.contains('kb-input-error') && isValidDzPhone(el.value)) el.classList.remove('kb-input-error');
+      });
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', setupPhoneFieldValidation);
+    else setupPhoneFieldValidation();
 
     function calculateShippingCost() {
       if (!currentProduct) return;
@@ -1100,6 +1156,7 @@
 
       const dzRegex = /^(05|06|07)[0-9]{8}$/;
       if (!dzRegex.test(cleanPhone)) {
+        document.getElementById('order-phone').classList.add('kb-input-error');
         alert("⚠️ رقم الهاتف غير صحيح!\nيجب أن يتكون رقم الهاتف الجزائري من 10 أرقام تماماً ويبدأ بـ (05، 06، أو 07).");
         document.getElementById('order-phone').focus();
         return;
