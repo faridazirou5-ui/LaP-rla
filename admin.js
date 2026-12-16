@@ -1670,7 +1670,7 @@
       }
     }
 
-    function compressImageFile(file, maxWidth = 800, quality = 0.75) {
+    function compressImageFile(file, maxWidth = 1400, quality = 0.88) {
       return new Promise((resolve) => {
         const reader = new FileReader();
         reader.onload = (e) => {
@@ -1740,7 +1740,7 @@
       if (remainingSlots <= 0) { alert("⚠️ الحد الأقصى لصور آراء الزبائن هو 3 صور شاشة لكل منتج."); e.target.value = ''; return; }
       if (files.length > remainingSlots) alert(`ℹ️ سيتم اختيار أول ${remainingSlots} صور فقط.`);
       for (const file of files.slice(0, remainingSlots)) {
-        currentUploadedReviewImages.push(await uploadImageDataUrl(await compressImageFile(file, 750, 0.78), 'reviews'));
+        currentUploadedReviewImages.push(await uploadImageDataUrl(await compressImageFile(file, 1080, 0.85), 'reviews'));
       }
       e.target.value = '';
       renderUploadedReviewImagesGrid();
