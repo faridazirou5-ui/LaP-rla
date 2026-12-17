@@ -1625,12 +1625,16 @@
         let countToday = 0, countYesterday = 0, countWeek = 0;
         const countTotal = data.length;
 
+        // نعرضو غير فيسبوك وإنستغرام (fb تتجمع مع Facebook و ig مع Instagram)
         const sourcesMap = {
-          'TikTok': { count: 0, label: 'تيك توك (TikTok)', color: 'bg-neutral-900', icon: '📱' },
-          'Facebook': { count: 0, label: 'فيسبوك (Facebook)', color: 'bg-blue-600', icon: '🌐' },
-          'Instagram': { count: 0, label: 'إنستغرام (Instagram)', color: 'bg-pink-600', icon: '📷' },
-          'Google': { count: 0, label: 'جوجل (Google Search)', color: 'bg-emerald-600', icon: '🔍' },
-          'Direct': { count: 0, label: 'دخول مباشر / المفضلة (Direct)', color: 'bg-amber-600', icon: '🔗' }
+          'Facebook': { count: 0, label: 'فيسبوك', color: 'bg-blue-600', icon: '🌐' },
+          'Instagram': { count: 0, label: 'إنستغرام', color: 'bg-pink-600', icon: '📷' }
+        };
+        const normalizeSource = (src) => {
+          const s = String(src || '').toLowerCase().trim();
+          if (s === 'fb' || s === 'facebook' || s === 'facebook.com' || s === 'm.facebook.com') return 'Facebook';
+          if (s === 'ig' || s === 'instagram' || s === 'instagram.com') return 'Instagram';
+          return null;
         };
 
         data.forEach(v => {
@@ -1638,9 +1642,8 @@
           if (vTime >= startOfToday) countToday++;
           if (vTime >= startOfYesterday && vTime <= endOfYesterday) countYesterday++;
           if (vTime >= startOfWeek) countWeek++;
-          const srcKey = v.source || 'Direct';
-          if (!sourcesMap[srcKey]) sourcesMap[srcKey] = { count: 0, label: srcKey, color: 'bg-purple-600', icon: '📍' };
-          sourcesMap[srcKey].count++;
+          const srcKey = normalizeSource(v.source);
+          if (srcKey) sourcesMap[srcKey].count++;
         });
 
         document.getElementById('stat-visits-today').textContent = countToday;
@@ -1686,8 +1689,9 @@
             <div class="text-[10px] text-neutral-500">الزر الثابت أسفل الشاشة استعملوه: ${stickyCount} زائرة</div>
           </div>`;
 
+        const socialTotal = sortedSources.reduce((sum, s) => sum + s.count, 0);
         container.innerHTML = funnelHtml + sortedSources.map(s => {
-          const percent = countTotal > 0 ? Math.round((s.count / countTotal) * 100) : 0;
+          const percent = socialTotal > 0 ? Math.round((s.count / socialTotal) * 100) : 0;
           return `
             <div class="bg-neutral-50 border border-neutral-200 p-3.5 rounded-xl space-y-2">
               <div class="flex justify-between items-center text-xs">
