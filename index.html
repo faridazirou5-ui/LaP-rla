@@ -255,6 +255,9 @@
     .kb-total{border-top-color:#E6E6E6}
     .kb-total #price-total-summary{color:#1A1410}
     #product-modal:not(.hidden) ~ #wa-float{display:none !important}
+    .kb-info-box{margin-top:14px;background:#FAF7F3;border:2px solid #4A2E18;border-radius:16px;padding:12px 12px 14px;box-shadow:0 2px 10px rgba(43,26,14,.08)}
+    .kb-info-box .kb-h3{margin:0 0 4px;padding-bottom:8px;border-bottom:1px dashed #D8C7AE}
+    .kb-info-box .kb-input,.kb-info-box .kb-ship{background:#FFFFFF}
   </style>
   <link rel="stylesheet" href="/styles.css?v=20261216b">
 </head>
@@ -494,12 +497,9 @@
           <span id="variant-notice-text"></span>
         </div>
 
-        <hr class="kb-hr">
-
-        <h3 class="kb-h3">
-          
-          معلومات التوصيل
-        </h3>
+        <!-- إطار معلومات الزبونة: باش تبان الاستمارة وحدها وما تتشتتش -->
+        <div class="kb-info-box">
+        <h3 class="kb-h3">📝 معلومات التوصيل</h3>
 
         <label class="kb-label">الاسم *</label>
         <input type="text" id="order-name" required placeholder="مثال: مريم" class="kb-input">
@@ -531,6 +531,7 @@
             <span>🏢 استلام من المكتب</span>
             <span class="kb-radio"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></span>
           </label>
+        </div>
         </div>
 
         <!-- ملخص الطلبية -->
