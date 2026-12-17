@@ -188,6 +188,7 @@
         const email = data?.session?.user?.email || '';
         if (email.toLowerCase() === CONFIG.ADMIN_EMAIL.toLowerCase()) {
           isAdminLoggedIn = true;
+          try { localStorage.setItem('laperla_is_admin', '1'); } catch (e) {} // جهاز المسير: ما يتحسبش في الإحصائيات
           document.getElementById('admin-floating-switch').classList.remove('hidden');
           switchToAdminDashboard();
           return;
@@ -2138,6 +2139,7 @@
       }
       document.getElementById('secret-pin').value = '';
       isAdminLoggedIn = true;
+          try { localStorage.setItem('laperla_is_admin', '1'); } catch (e) {} // جهاز المسير: ما يتحسبش في الإحصائيات
       closeAdminModal();
       document.getElementById('admin-floating-switch').classList.remove('hidden');
       switchToAdminDashboard();

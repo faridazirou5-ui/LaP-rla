@@ -9,6 +9,8 @@
     /* ================= كود التتبع التلقائي وحماية التكرار ================= */
     (function trackStoreVisit() {
       try {
+        // جهاز المسير (دخل للوحة الإدارة من قبل) ما يتحسبش في الإحصائيات
+        if (localStorage.getItem('laperla_is_admin') === '1') return;
         const hasTrackedSession = sessionStorage.getItem('laperla_session_logged');
         if (hasTrackedSession) return;
 
@@ -55,6 +57,7 @@
     function trackStep(step) {
       try {
         if (!step || trackedSteps.has(step)) return;
+        if (localStorage.getItem('laperla_is_admin') === '1') return;
         trackedSteps.add(step);
         const sessionId = localStorage.getItem('laperla_vid') || 'anon';
         const source = sessionStorage.getItem('laperla_src') || 'Direct';
