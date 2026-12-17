@@ -1699,13 +1699,13 @@
 
         // الطلبيات اللي تسجلت حسب المصدر (فيسبوك / إنستغرام): من مرحلة 'ok'
         const okRows = stepRows.filter(v => v.page === 'step:ok');
-        const ordersBySrc = { Facebook: { today: 0, week: 0, total: 0 }, Instagram: { today: 0, week: 0, total: 0 } };
+        const ordersBySrc = { Facebook: { today: 0, yesterday: 0, total: 0 }, Instagram: { today: 0, yesterday: 0, total: 0 } };
         okRows.forEach(v => {
           const k = normalizeSource(v.source);
           if (!k) return;
           const t = new Date(v.created_at).getTime();
           ordersBySrc[k].total++;
-          if (t >= startOfWeek) ordersBySrc[k].week++;
+          if (t >= startOfYesterday && t <= endOfYesterday) ordersBySrc[k].yesterday++;
           if (t >= startOfToday) ordersBySrc[k].today++;
         });
         const ordersCell = (n, lbl) => `<div class="flex-1 bg-white border border-neutral-200 rounded-lg py-2 text-center"><div class="font-mono font-black text-base text-neutral-900">${n}</div><div class="text-[10px] text-neutral-500 font-bold">${lbl}</div></div>`;
@@ -1717,7 +1717,7 @@
                 <div class="font-bold text-neutral-700 text-[11px]">${label}</div>
                 <div class="flex gap-2">
                   ${ordersCell(ordersBySrc[k].today, 'اليوم')}
-                  ${ordersCell(ordersBySrc[k].week, '7 أيام')}
+                  ${ordersCell(ordersBySrc[k].yesterday, 'الأمس')}
                   ${ordersCell(ordersBySrc[k].total, 'المجموع')}
                 </div>
               </div>`).join('')}
