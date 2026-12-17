@@ -810,6 +810,18 @@
       }
     }
 
+    // أرخص سعر توصيل في الجدول (يبان قبل ما الزبونة تختار الولاية)
+    function getMinShipping(type) {
+      const vals = Object.values(shippingRatesByWilaya).map(r => r[type]).filter(v => v > 0);
+      return vals.length ? Math.min(...vals) : (type === 'home' ? 900 : 700);
+    }
+
+    // الصور المصغرة: نسخة خفيفة من /img/thumbs/ للصور اللي في الموقع
+    function thumbUrl(src) {
+      const m = String(src || '').match(/^(?:https?:\/\/lap-rla\.vercel\.app)?\/img\/(.+\.(?:jpe?g|png|webp))$/i);
+      return m && !m[1].startsWith('thumbs/') ? '/img/thumbs/' + m[1].replace(/\.(?:png|webp)$/i, '.jpg') : src;
+    }
+
     function getCurrentBundleItemsPrice() {
       if (!currentProduct) return 0;
       const unitPrice = parseInt(currentProduct.price) || 0;
@@ -1013,7 +1025,7 @@
 
       document.getElementById('modal-thumbnails').innerHTML = images.map((imgSrc, idx) => `
         <div onclick="switchModalGalleryImage(${idx})" class="w-16 shrink-0 aspect-square rounded-xl border-2 cursor-pointer overflow-hidden transition ${idx === activeIndex ? 'border-[#2B1A0E]' : 'border-[#ECECEC] opacity-65 hover:opacity-100'}" style="background:#F7F2EA">
-          <img src="${imgSrc}" alt="صورة مصغرة للقطعة" loading="lazy" class="w-full h-full object-contain">
+          <img src="${thumbUrl(imgSrc)}" alt="صورة مصغرة للقطعة" loading="lazy" decoding="async" onerror="if(this.src.indexOf('/img/thumbs/')>-1){this.onerror=null;this.src='${imgSrc}'}" class="w-full h-full object-contain">
         </div>
       `).join('');
       requestAnimationFrame(() => scrollSlidesTo(activeIndex, false));
@@ -1085,7 +1097,9 @@
 
       document.getElementById('price-item-summary').textContent = `${itemsPrice.toLocaleString('ar-DZ')} دج`;
       updateStickyPrice();
-      document.getElementById('price-shipping-summary').textContent = wilayaCode ? `${shipping.toLocaleString('ar-DZ')} دج` : 'حسب الولاية';
+      document.getElementById('price-shipping-summary').textContent = wilayaCode
+        ? `${shipping.toLocaleString('ar-DZ')} دج`
+        : `من ${getMinShipping(shippingType === 'home' ? 'home' : 'desk').toLocaleString('ar-DZ')} دج ${shippingType === 'home' ? 'للدار' : 'للمكتب'}`;
       document.getElementById('price-total-summary').textContent = `${total.toLocaleString('ar-DZ')} دج`;
     }
 
@@ -1141,6 +1155,17 @@
         trackCheckoutForCurrentSelection(selectedBundleQty || 1);
       }
     });
+
+    // مرحلة "formview": الزبونة وصلت للاستمارة وشافتها في الشاشة
+    (function watchOrderFormView() {
+      try {
+        const formEl = document.getElementById('order-form');
+        if (!formEl || !('IntersectionObserver' in window)) return;
+        new IntersectionObserver((entries) => {
+          entries.forEach(en => { if (en.isIntersecting && currentProduct) trackStep('formview'); });
+        }, { threshold: 0.15 }).observe(formEl);
+      } catch (e) {}
+    })();
 
     // اختيار مقاس/لون/عرض = مرحلة "size"؛ الضغط على زر الطلب (حتى قبل التحقق من الحقول) = "btn"
     document.addEventListener('click', (ev) => {

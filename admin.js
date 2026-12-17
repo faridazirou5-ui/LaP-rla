@@ -1676,7 +1676,8 @@
         const funnelSteps = [
           ['visit', 'دخلو للموقع', todayVisitors],
           ['open', 'فتحو القطعة', (stepSessions.open || new Set()).size],
-          ['size', 'اختارو مقاس / لون', (stepSessions.size || new Set()).size],
+          ['formview', 'وصلو للاستمارة', (stepSessions.formview || new Set()).size],
+          ['size', 'بدّلو المقاس / اللون', (stepSessions.size || new Set()).size],
           ['form', 'بداو يعمّرو الاستمارة', (stepSessions.form || new Set()).size],
           ['wilaya', 'اختارو الولاية', (stepSessions.wilaya || new Set()).size],
           ['btn', 'ضغطو على زر الطلب', (stepSessions.btn || new Set()).size],
