@@ -138,6 +138,8 @@ module.exports = async function handler(req, res) {
   const colorSummary = clean(b.colorSummary, 200);
   const sizeSummary = clean(b.sizeSummary, 200);
   const total = Math.round(Number(b.total) || 0);
+  const itemsPrice = Math.round(Number(b.itemsPrice) || 0);
+  const shippingCost = Math.round(Number(b.shippingCost) || 0);
   let orderId = clean(b.orderId, 20);
   if (!/^LP-\d{6}$/.test(orderId)) orderId = 'LP-' + Math.floor(100000 + Math.random() * 900000);
   const variants = Array.isArray(b.variants) ? b.variants.slice(0, 5).map(v => ({ color: clean(v && v.color, 40), size: clean(v && v.size, 20) })) : [];
@@ -174,6 +176,14 @@ module.exports = async function handler(req, res) {
     wilaya_code: wilayaCode,
     wilaya_name: wilayaName,
     commune,
+    // معلومات الطلبية في خاناتها (زيادة على META اللي تقراه لوحة الإدارة)
+    product_name: colorSummary ? `${productTitleWithBundle} – ${colorSummary}`.slice(0, 250) : productTitleWithBundle,
+    size: sizeSummary || null,
+    quantity: Math.max(1, parseInt(b.bundleQty, 10) || variants.length || 1),
+    product_price: itemsPrice > 0 ? itemsPrice : null,
+    shipping_fee: shippingCost >= 0 && itemsPrice > 0 ? shippingCost : null,
+    total_amount: total,
+    delivery_method: shippingType.includes('مكتب') ? 'bureau' : 'domicile',
     address: encodeOrderMetadataToAddress(`${shippingType} - ${commune}`, {
       product: productTitleWithBundle,
       color: colorSummary,
