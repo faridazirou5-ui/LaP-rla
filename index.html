@@ -479,12 +479,6 @@
         <div id="ad-match-sub" class="kb-promo-sub"></div>
       </div>
 
-      <!-- آراء الزبونات: قبل الاستمارة باش الزبونة تشوفها قبل ما تقرر -->
-      <div id="modal-reviews-section" class="hidden mt-3">
-        <label class="kb-label" style="margin-top:0">آراء زبوناتنا ★★★★★</label>
-        <div id="modal-review-screenshots-grid" class="grid grid-cols-3 gap-2"></div>
-      </div>
-
       <form id="order-form" onsubmit="handleCustomerOrder(event)">
         <input type="text" id="bot-trap-field" name="website_url_check" style="display:none !important;position:absolute;left:-9999px;" tabindex="-1" autocomplete="off">
 
@@ -556,6 +550,12 @@
           <i data-lucide="check-circle" class="w-5 h-5 shrink-0"></i>
         </button>
       </form>
+
+      <!-- آراء الزبونات: تحت زر الطلب -->
+      <div id="modal-reviews-section" class="hidden mt-4">
+        <label class="kb-label" style="margin-top:0">آراء زبوناتنا ★★★★★</label>
+        <div id="modal-review-screenshots-grid" class="grid grid-cols-3 gap-2"></div>
+      </div>
 
       <!-- الوصف: عنوان كبير، الوصف بالعربية ثم بالفرنسية، ثم رقم خدمة الزبائن (واتساب) -->
       <div class="mt-4 bg-white border border-[#ECECEC] rounded-2xl p-3.5">
