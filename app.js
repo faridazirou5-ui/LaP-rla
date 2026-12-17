@@ -229,7 +229,7 @@
       const reviewImages = rawImages
         .filter(img => typeof img === 'string' && img.startsWith(REVIEW_IMG_PREFIX))
         .map(img => img.slice(REVIEW_IMG_PREFIX.length))
-        .slice(0, 3);
+        .slice(0, 6);
 
       return {
         id: p.id,
@@ -553,7 +553,7 @@
       }
 
       section.classList.remove('hidden');
-      grid.innerHTML = reviewImgs.slice(0, 3).map((src, idx) => `
+      grid.innerHTML = reviewImgs.slice(0, 6).map((src, idx) => `
         <div onclick="openReviewLightbox('${src}')" class="relative aspect-[3/4] rounded-xl overflow-hidden border border-[#ECECEC] cursor-pointer bg-white shadow-sm group transition">
           <img src="${src}" alt="رأي زبونة رقم ${idx + 1}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
           <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/30 to-transparent p-1.5 flex items-center justify-between text-white text-[10px] font-bold">

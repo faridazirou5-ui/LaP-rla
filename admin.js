@@ -214,7 +214,7 @@
       const reviewImages = rawImages
         .filter(img => typeof img === 'string' && img.startsWith(REVIEW_IMG_PREFIX))
         .map(img => img.slice(REVIEW_IMG_PREFIX.length))
-        .slice(0, 3);
+        .slice(0, 6);
 
       return {
         id: p.id,
@@ -500,7 +500,7 @@
       }
 
       section.classList.remove('hidden');
-      grid.innerHTML = reviewImgs.slice(0, 3).map((src, idx) => `
+      grid.innerHTML = reviewImgs.slice(0, 6).map((src, idx) => `
         <div onclick="openReviewLightbox('${src}')" class="relative aspect-[3/4] rounded-xl overflow-hidden border border-[#E5D4B7] hover:border-[#E07B00] cursor-pointer bg-white shadow-sm group transition">
           <img src="${src}" alt="رأي زبونة رقم ${idx + 1}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
           <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/30 to-transparent p-1.5 flex items-center justify-between text-white text-[10px] font-bold">
@@ -1771,8 +1771,8 @@
     async function handleMultipleReviewImagesUpload(e) {
       const files = Array.from(e.target.files);
       if (!files || files.length === 0) return;
-      const remainingSlots = 3 - currentUploadedReviewImages.length;
-      if (remainingSlots <= 0) { alert("⚠️ الحد الأقصى لصور آراء الزبائن هو 3 صور شاشة لكل منتج."); e.target.value = ''; return; }
+      const remainingSlots = 6 - currentUploadedReviewImages.length;
+      if (remainingSlots <= 0) { alert("⚠️ الحد الأقصى لصور آراء الزبائن هو 6 صور شاشة لكل منتج."); e.target.value = ''; return; }
       if (files.length > remainingSlots) alert(`ℹ️ سيتم اختيار أول ${remainingSlots} صور فقط.`);
       for (const file of files.slice(0, remainingSlots)) {
         currentUploadedReviewImages.push(await uploadImageDataUrl(await compressImageFile(file, 1080, 0.85), 'reviews'));
@@ -1783,7 +1783,7 @@
 
     function renderUploadedReviewImagesGrid() {
       const grid = document.getElementById('multi-review-images-preview-grid');
-      document.getElementById('review-photo-upload-count').textContent = `${currentUploadedReviewImages.length} / 3 صور آراء`;
+      document.getElementById('review-photo-upload-count').textContent = `${currentUploadedReviewImages.length} / 6 صور آراء`;
       grid.innerHTML = currentUploadedReviewImages.map((src, idx) => `
         <div class="relative aspect-[3/4] rounded-xl overflow-hidden border border-amber-400 group shadow-xs bg-white">
           <img src="${src}" alt="صورة رأي زبون" loading="lazy" class="w-full h-full object-cover">
@@ -1949,7 +1949,7 @@
       const productImgsToSave = currentUploadedImages.length > 0 ? currentUploadedImages : [
         'https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&q=80&w=800'
       ];
-      const reviewImgsToSave = currentUploadedReviewImages.slice(0, 3).map(src => REVIEW_IMG_PREFIX + src);
+      const reviewImgsToSave = currentUploadedReviewImages.slice(0, 6).map(src => REVIEW_IMG_PREFIX + src);
 
       const productPayload = {
         name: title,
@@ -2025,7 +2025,7 @@
       currentUploadedImages = prod.images ? [...prod.images] : [];
       renderUploadedImagesGrid();
 
-      currentUploadedReviewImages = prod.reviewImages ? [...prod.reviewImages].slice(0, 3) : [];
+      currentUploadedReviewImages = prod.reviewImages ? [...prod.reviewImages].slice(0, 6) : [];
       renderUploadedReviewImagesGrid();
 
       document.getElementById('form-product-mode-title').scrollIntoView({ behavior: 'smooth' });
