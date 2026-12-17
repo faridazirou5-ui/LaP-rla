@@ -1608,7 +1608,14 @@
     async function loadAnalyticsData() {
       const container = document.getElementById('analytics-sources-list');
       try {
-        const { data: rawData, error } = await db.from('store_visits').select('*').order('created_at', { ascending: false });
+        // Supabase يرجّع 1000 سطر برك في كل طلب: نجيبو كامل السطور صفحة بصفحة
+        let rawData = [], error = null;
+        for (let from = 0; ; from += 1000) {
+          const res = await db.from('store_visits').select('*').order('created_at', { ascending: false }).range(from, from + 999);
+          if (res.error) { error = res.error; break; }
+          rawData = rawData.concat(res.data || []);
+          if (!res.data || res.data.length < 1000) break;
+        }
         if (error || !rawData) {
           container.innerHTML = `<p class="text-xs text-rose-500 text-center py-4">⚠️ تعذر جلب الإحصائيات، تأكد من إنشاء جدول store_visits في Supabase.</p>`;
           return;
@@ -1690,8 +1697,35 @@
             <div class="text-[10px] text-neutral-500">الزر الثابت أسفل الشاشة استعملوه: ${stickyCount} زائرة</div>
           </div>`;
 
+        // الطلبيات اللي تسجلت حسب المصدر (فيسبوك / إنستغرام): من مرحلة 'ok'
+        const okRows = stepRows.filter(v => v.page === 'step:ok');
+        const ordersBySrc = { Facebook: { today: 0, week: 0, total: 0 }, Instagram: { today: 0, week: 0, total: 0 } };
+        okRows.forEach(v => {
+          const k = normalizeSource(v.source);
+          if (!k) return;
+          const t = new Date(v.created_at).getTime();
+          ordersBySrc[k].total++;
+          if (t >= startOfWeek) ordersBySrc[k].week++;
+          if (t >= startOfToday) ordersBySrc[k].today++;
+        });
+        const ordersCell = (n, lbl) => `<div class="flex-1 bg-white border border-neutral-200 rounded-lg py-2 text-center"><div class="font-mono font-black text-base text-neutral-900">${n}</div><div class="text-[10px] text-neutral-500 font-bold">${lbl}</div></div>`;
+        const ordersHtml = `
+          <div class="bg-white border border-neutral-200 p-3.5 rounded-xl space-y-3 mb-3">
+            <div class="font-black text-neutral-900 text-xs">🛍️ الطلبيات اللي دخلت من كل منصة</div>
+            ${[['Facebook', '🌐 فيسبوك'], ['Instagram', '📷 إنستغرام']].map(([k, label]) => `
+              <div class="space-y-1.5">
+                <div class="font-bold text-neutral-700 text-[11px]">${label}</div>
+                <div class="flex gap-2">
+                  ${ordersCell(ordersBySrc[k].today, 'اليوم')}
+                  ${ordersCell(ordersBySrc[k].week, '7 أيام')}
+                  ${ordersCell(ordersBySrc[k].total, 'المجموع')}
+                </div>
+              </div>`).join('')}
+            <div class="text-[10px] text-neutral-500">الطلبيات التجريبية من تيليفونك ما تتحسبش هنا.</div>
+          </div>`;
+
         const socialTotal = sortedSources.reduce((sum, s) => sum + s.count, 0);
-        container.innerHTML = funnelHtml + sortedSources.map(s => {
+        container.innerHTML = ordersHtml + funnelHtml + sortedSources.map(s => {
           const percent = socialTotal > 0 ? Math.round((s.count / socialTotal) * 100) : 0;
           return `
             <div class="bg-neutral-50 border border-neutral-200 p-3.5 rounded-xl space-y-2">
