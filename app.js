@@ -810,12 +810,6 @@
       }
     }
 
-    // أرخص سعر توصيل في الجدول (يبان قبل ما الزبونة تختار الولاية)
-    function getMinShipping(type) {
-      const vals = Object.values(shippingRatesByWilaya).map(r => r[type]).filter(v => v > 0);
-      return vals.length ? Math.min(...vals) : (type === 'home' ? 900 : 700);
-    }
-
     // الصور المصغرة: نسخة خفيفة من /img/thumbs/ للصور اللي في الموقع
     function thumbUrl(src) {
       const m = String(src || '').match(/^(?:https?:\/\/lap-rla\.vercel\.app)?\/img\/(.+\.(?:jpe?g|png|webp))$/i);
@@ -1097,9 +1091,7 @@
 
       document.getElementById('price-item-summary').textContent = `${itemsPrice.toLocaleString('ar-DZ')} دج`;
       updateStickyPrice();
-      document.getElementById('price-shipping-summary').textContent = wilayaCode
-        ? `${shipping.toLocaleString('ar-DZ')} دج`
-        : `من ${getMinShipping(shippingType === 'home' ? 'home' : 'desk').toLocaleString('ar-DZ')} دج ${shippingType === 'home' ? 'للدار' : 'للمكتب'}`;
+      document.getElementById('price-shipping-summary').textContent = wilayaCode ? `${shipping.toLocaleString('ar-DZ')} دج` : 'حسب الولاية';
       document.getElementById('price-total-summary').textContent = `${total.toLocaleString('ar-DZ')} دج`;
     }
 
