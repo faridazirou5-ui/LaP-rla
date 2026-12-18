@@ -7,6 +7,7 @@
 //   META_CAPI_TOKEN       (اختياري) رمز Conversions API تاع البيكسل: يبعت حدث Purchase من السيرفر
 
 const crypto = require('crypto');
+const { sendTelegram } = require('../lib/telegram');
 const META_PIXEL_ID = '2486705951740370';
 const recentByIp = new Map(); // حماية بسيطة من التكرار (best effort)
 
@@ -236,17 +237,10 @@ module.exports = async function handler(req, res) {
       `----------------------------------------\n` +
       `🕒 التاريخ: ${escHtml(date)}` +
       (saved ? '' : `\n\n⚠️ <b>ما تسجلتش في Supabase</b> – سجلها باليد`);
-    try {
-      const t = await fetch(`https://api.telegram.org/bot${TG_TOKEN}/sendMessage`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ chat_id: TG_CHAT, text, parse_mode: 'HTML', disable_web_page_preview: true })
-      });
-      notified = t.ok;
-      if (!t.ok) console.error('telegram failed', t.status, await t.text());
-    } catch (e) {
-      console.error('telegram error', e);
-    }
+    const tg = await sendTelegram(TG_TOKEN, TG_CHAT, text);
+    notified = tg.ok;
+    if (!tg.ok) console.error('telegram failed after retries', orderId, tg.error);
+    else if (tg.attempts > 1) console.warn('telegram ok after retry', orderId, 'attempt', tg.attempts);
   }
 
   if (!saved && !notified) {
