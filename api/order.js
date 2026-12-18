@@ -5,6 +5,7 @@
 //   TELEGRAM_BOT_TOKEN    التوكن الجديد تاع البوت (من BotFather)
 //   TELEGRAM_CHAT_ID      رقم الشات اللي توصلو فيه الطلبيات
 //   META_CAPI_TOKEN       (اختياري) رمز Conversions API تاع البيكسل: يبعت حدث Purchase من السيرفر
+// إذا ضاع إشعار طلبية: /api/notify?key=NOTIFY_KEY&order=LP-xxxxxx يعاود يبعثو (شوف api/notify.js)
 
 const crypto = require('crypto');
 const { sendTelegram } = require('../lib/telegram');
