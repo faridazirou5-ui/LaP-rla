@@ -1233,6 +1233,7 @@
               commune: o.commune || localMatch?.commune || '',
               shippingType: shippingType,
               total: (meta?.total !== undefined && meta?.total !== null) ? parseInt(meta.total) : (o.total_price || localMatch?.total || 0),
+              quantity: parseInt(o.quantity, 10) || localMatch?.quantity || 1,
               status: o.status || localMatch?.status || 'قيد الانتظار',
               notes: meta?.notes !== undefined ? meta.notes : (localMatch?.notes || ''),
               fromSupabase: true
@@ -1415,6 +1416,125 @@
         const { error } = await query;
         if (error) console.error('Supabase status update error:', error);
       } catch (err) {}
+    }
+
+    // ===== تصدير الطلبيات المؤكدة لملف إكسل بنموذج استيراد ECOM Delivery =====
+    let ecomRefPromise = null;
+    function loadScriptOnce(src) {
+      return new Promise((resolve, reject) => {
+        if (document.querySelector(`script[src="${src}"]`) && window.XLSX) return resolve();
+        const s = document.createElement('script');
+        s.src = src; s.onload = resolve; s.onerror = () => reject(new Error('تعذّر تحميل مكتبة الإكسل'));
+        document.head.appendChild(s);
+      });
+    }
+    function loadEcomRefs() {
+      if (!ecomRefPromise) {
+        ecomRefPromise = Promise.all([
+          fetch('/ecom-data.json').then(r => r.json()),
+          fetch('/communes.json').then(r => r.json()),
+          window.XLSX ? null : loadScriptOnce('https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js')
+        ]).then(([ecom, communes]) => ({ ecom, communes: Array.isArray(communes) ? communes : [] }))
+          .catch(e => { ecomRefPromise = null; throw e; });
+      }
+      return ecomRefPromise;
+    }
+    function ecomNorm(s) {
+      return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]/g, '');
+    }
+    function ecomDice(a, b) {
+      const bg = s => { const set = new Set(); for (let i = 0; i < s.length - 1; i++) set.add(s.slice(i, i + 2)); return set.size ? set : new Set([s]); };
+      const A = bg(a), B = bg(b); let n = 0; A.forEach(x => { if (B.has(x)) n++; });
+      return (2 * n) / (A.size + B.size);
+    }
+    // البلدية في المتجر مكتوبة بالعربية: نترجموها بالفرنسية من communes.json ثم نلقاو اسمها في قائمة إيكوم
+    function matchEcomCommune(refs, wilayaNum, communeAr) {
+      const list = refs.ecom.communes[String(wilayaNum)] || [];
+      const raw = String(communeAr || '').replace(/\(.*\)/, '').trim();
+      const hits = refs.communes.filter(c => c.ar_name === raw || ecomNorm(c.name) === ecomNorm(raw));
+      const frNames = hits.length ? hits.map(h => h.name) : [raw];
+      for (const fr of frNames) {
+        const exact = list.find(e => ecomNorm(e) === ecomNorm(fr));
+        if (exact) return { name: exact, sure: true };
+      }
+      let best = null, score = 0;
+      frNames.forEach(fr => list.forEach(e => { const d = ecomDice(ecomNorm(fr), ecomNorm(e)); if (d > score) { score = d; best = e; } }));
+      if (best && score >= 0.6) return { name: best, sure: false };
+      return { name: frNames[0] || raw, sure: false, missing: true };
+    }
+    function pickEcomDesk(refs, wilayaNum, communeFr) {
+      const desks = refs.ecom.desks[String(wilayaNum)] || [];
+      if (!desks.length) return null;
+      const n = ecomNorm(communeFr);
+      return (n && desks.find(d => ecomNorm(d.n).includes(n)))
+        || desks.find(d => /\[E-COM\]/i.test(d.n))
+        || desks[0];
+    }
+
+    async function exportConfirmedToEcom() {
+      const btn = document.getElementById('btn-export-ecom');
+      const confirmed = allOrdersList.filter(o => o.status === 'مؤكدة');
+      if (!confirmed.length) {
+        alert('لا توجد أي طلبية «مؤكدة».\nأكّد الطلبيات بالهاتف وغيّر حالتها إلى 🟢 مؤكدة، ثم صدّرها.');
+        return;
+      }
+      if (btn) { btn.disabled = true; btn.dataset.label = btn.innerHTML; btn.innerHTML = '⏳ جاري التحضير...'; }
+      try {
+        const refs = await loadEcomRefs();
+        const header = refs.ecom.header;
+        const rows = [header];
+        const warnings = [];
+        confirmed.forEach(o => {
+          const wNum = parseInt(o.wilayaCode, 10);
+          const isDesk = String(o.shippingType || '').includes('مكتب');
+          const com = matchEcomCommune(refs, wNum, o.commune);
+          if (com.missing) warnings.push(`${o.id}: البلدية «${o.commune}» غير موجودة في قائمة إيكوم – صحّحها في صفحة الاستيراد`);
+          else if (!com.sure) warnings.push(`${o.id}: البلدية «${o.commune}» وُضعت «${com.name}» – تأكد منها`);
+          let deskCode = '';
+          if (isDesk) {
+            const desk = pickEcomDesk(refs, wNum, com.name);
+            if (desk) { deskCode = desk.c; warnings.push(`${o.id}: استلام من المكتب ← اختير مكتب «${desk.n}» (${desk.c}) – تأكد مع الزبونة`); }
+            else warnings.push(`${o.id}: لا يوجد مكتب إيكوم في هذه الولاية – ستُرسل كتوصيل للمنزل، صحّحها`);
+          }
+          const article = [o.product, o.color, o.size].map(x => String(x || '').trim()).filter(Boolean).join(' – ');
+          rows.push([
+            o.customerName || '',
+            String(o.phone || ''),
+            article.slice(0, 250),
+            o.quantity || 1,
+            [o.commune, o.wilaya].filter(Boolean).join('، '),
+            wNum || '',
+            com.name,
+            parseInt(o.total, 10) || 0,
+            o.id,
+            '',
+            deskCode,
+            '',
+            String(o.notes || '').slice(0, 250)
+          ]);
+        });
+        const ws = XLSX.utils.aoa_to_sheet(rows);
+        // الهاتف نص باش ما يضيعش الصفر الأول
+        for (let r = 1; r < rows.length; r++) { const ref = XLSX.utils.encode_cell({ r, c: 1 }); if (ws[ref]) { ws[ref].t = 's'; ws[ref].z = '@'; } }
+        ws['!cols'] = header.map((h, i) => ({ wch: [22, 13, 40, 8, 30, 10, 18, 12, 12, 8, 12, 10, 30][i] || 14 }));
+        const wb = XLSX.utils.book_new();
+        XLSX.utils.book_append_sheet(wb, ws, 'Commande');
+        const d = new Date();
+        const stamp = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}_${String(d.getHours()).padStart(2, '0')}${String(d.getMinutes()).padStart(2, '0')}`;
+        XLSX.writeFile(wb, `ecom-import_${stamp}.xlsx`);
+
+        let msg = `✅ تم تجهيز ملف فيه ${confirmed.length} طلبية مؤكدة.\nارفعه في حساب إيكوم: القائمة ← Importation Excel.`;
+        if (warnings.length) msg += `\n\n⚠️ راجع هذه النقاط قبل الرفع:\n• ` + warnings.join('\n• ');
+        alert(msg);
+
+        if (confirm(`هل تريد تغيير حالة هذه الطلبيات (${confirmed.length}) إلى «🔵 في مكتب التوصيل» حتى لا تُصدَّر مرتين؟\n(اضغط موافق فقط إذا رفعت الملف إلى إيكوم)`)) {
+          for (const o of confirmed) await updateOrderStatus(o.id, 'في مكتب التوصيل');
+        }
+      } catch (e) {
+        alert('⚠️ حدث خطأ أثناء التصدير: ' + (e.message || e));
+      } finally {
+        if (btn) { btn.disabled = false; btn.innerHTML = btn.dataset.label || btn.innerHTML; lucide.createIcons(); }
+      }
     }
 
     function openEditOrderModal(orderId) {
