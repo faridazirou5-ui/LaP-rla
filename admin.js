@@ -1323,6 +1323,7 @@
       }
 
       const sortedOrders = [...filteredOrders].sort((a, b) => ordersSortAsc ? ((a.createdAt || 0) - (b.createdAt || 0)) : ((b.createdAt || 0) - (a.createdAt || 0)));
+      visibleOrdersForExport = sortedOrders;
       const tbody = document.getElementById('orders-table-body');
       const totalRev = sortedOrders.reduce((sum, o) => sum + parseInt(o.total || 0), 0);
 
@@ -1420,6 +1421,7 @@
 
     // ===== تصدير الطلبيات المؤكدة لملف إكسل بنموذج استيراد ECOM Delivery =====
     let ecomRefPromise = null;
+    let visibleOrdersForExport = null; // الطلبيات الظاهرة حالياً (حسب اليوم/الأمس/الكل والبحث)
     function loadScriptOnce(src) {
       return new Promise((resolve, reject) => {
         if (document.querySelector(`script[src="${src}"]`) && window.XLSX) return resolve();
@@ -1473,11 +1475,12 @@
 
     async function exportConfirmedToEcom() {
       const btn = document.getElementById('btn-export-ecom');
-      const confirmed = allOrdersList.filter(o => o.status === 'مؤكدة');
+      const confirmed = (visibleOrdersForExport || allOrdersList).filter(o => o.status === 'مؤكدة');
       if (!confirmed.length) {
-        alert('لا توجد أي طلبية «مؤكدة».\nأكّد الطلبيات بالهاتف وغيّر حالتها إلى 🟢 مؤكدة، ثم صدّرها.');
+        alert('لا توجد أي طلبية «مؤكدة» في القائمة الظاهرة.\nأكّد الطلبيات بالهاتف وغيّر حالتها إلى 🟢 مؤكدة، ثم صدّرها.\n(الزر يصدّر فقط ما يظهر حسب اليوم/الأمس/الكل والبحث)');
         return;
       }
+      if (!confirm(`سيتم تصدير ${confirmed.length} طلبية مؤكدة ظاهرة في القائمة:\n${confirmed.slice(0, 8).map(o => o.id).join('، ')}${confirmed.length > 8 ? '…' : ''}\n\nلتصدير طلبية واحدة فقط: اكتب رقمها في خانة البحث ثم اضغط الزر.\nمتابعة؟`)) return;
       if (btn) { btn.disabled = true; btn.dataset.label = btn.innerHTML; btn.innerHTML = '⏳ جاري التحضير...'; }
       try {
         const refs = await loadEcomRefs();
