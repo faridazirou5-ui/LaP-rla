@@ -79,5 +79,27 @@
    "sparkle",
    "whoosh"
   ]
+ },
+ {
+  "date": "2026-12-19",
+  "video": "posts/2026-12-19-lil/reel.mp4",
+  "music": "music/library/mixkit/lo-fi-01.mp3",
+  "offset": 62.6,
+  "sfx": [
+   "fabric",
+   "pop",
+   "soft-impact",
+   "sparkle"
+  ]
+ },
+ {
+  "date": "2026-12-19",
+  "video": "posts/2026-12-19-lil/story.mp4",
+  "music": "music/library/mixkit/pop-08.mp3",
+  "offset": 115.0,
+  "sfx": [
+   "pop",
+   "sparkle"
+  ]
  }
 ]

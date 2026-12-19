@@ -1,0 +1,28 @@
+{
+  "analysis": {
+    "1_product": "بلا منتج (سؤال فكاهي)",
+    "2_age_group": "25–35 و18–25",
+    "3_mood": "ضحكة واعتراف",
+    "4_angle": "9 الفكاهة والمواقف النسائية الجزائرية",
+    "5_pace": "الخيارات تبان وحدة بوحدة (~1.4ث)، من بعد الخاتمة",
+    "6_message": "سؤال يتجاوب بالرقم في الرسائل",
+    "7_goal": "ردود في الرسائل (تفاعل وبناء مجتمع)",
+    "music_choice": "Pop 08 (Mixkit، 60 BPM، chill-pop خفيف)",
+    "sfx_choice": "pop على كل خيار، sparkle على الخاتمة"
+  },
+  "video": "posts/2026-12-19-lil/story_silent.mp4",
+  "out": "posts/2026-12-19-lil/story.mp4",
+  "music": "music/library/mixkit/pop-08.mp3",
+  "music_offset": 115.0,
+  "music_gain_db": -4,
+  "fade_in": 0.05,
+  "fade_out": 1.2,
+  "dips": [],
+  "swells": [],
+  "sfx": [
+    {"t": 0.05, "name": "pop", "db": -12},
+    {"t": 1.45, "name": "pop", "db": -13},
+    {"t": 2.85, "name": "pop", "db": -13},
+    {"t": 6.00, "name": "sparkle", "db": -14}
+  ]
+}
