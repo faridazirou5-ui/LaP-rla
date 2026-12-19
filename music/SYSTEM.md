@@ -14,10 +14,20 @@
   - ولا يهبّطهم هو ويحطهم في `music/library/` (ولا يبعثهم في المحادثة)، ويكتب لكل واحد الرابط تاعو باه يتسجل في الكاتالوغ.
 - التصنيفات: Luxury، Fashion، Emotional، Promotional، Cinematic، Elegant، Energetic (حقل `mood`).
 
-## 1-ب) طلب صاحب المتجر (19/12): موسيقى أكثر حماسية شوية
-- الاختيار الافتراضي يكون **حماسي**: `rai-energy-118`، `runway-drive-124`، `oriental-trap-140`، `fashion-beat-modern`، `oriental-darbuka-hijaz`.
-- البيانو الهادي (`luxury-piano-ambient`) والعاطفي (`emotional-piano-strings`) برك للريل العاطفي (عايلة، تراث، 45+) ولا لمشهد تفاصيل قصير، ماشي كخيار عادي.
-- حتى في الفيديو الهادي: ابدا الهوك بطاقة (soft-impact، ولا ابدا من بلاصة فيها إيقاع في المقطع بـ `music_offset`).
+## 1-ب) نوع الموسيقى حسب نوع المحتوى (قرار صاحب المتجر 19/12)
+الموسيقى الحماسية (روك، EDM، تراب، هاوس قوي، drops) **ما تتماشاش** مع المحتوى التسويقي والتفاعلي. المقاطع هاذو مكتوب عليهم `use: avoid` في الكاتالوغ، و`qc.py` يرفضهم.
+الاتجاه: **هادي، أنيق، دافي، بإيقاع خفيف** (60–115 BPM)، الموسيقى خلفية تخدم الكلام المكتوب والمنتج، ماشي هي البطلة.
+
+| نوع المحتوى | الإحساس | المقاطع |
+|---|---|---|
+| تسويقي (عرض قطعة، تفاصيل، ثقة، تغليف، آراء) | أنيق، ناعم، lounge / chill | `majestic`، `hazy-after-hours`، `curiosity`، `thinking-about-you`، `luxury-piano-ambient` (أصلي) |
+| تفاعلي (أسئلة، «ولا هذا ولا هذاك»، فكاهة، تحدّي) | خفيف، مبتسم، lo-fi / chill-pop | `lo-fi-01`، `pop-08`، `see-line-funk`، `island-beat` |
+| عاطفي (عايلة، تراث، جهاز العروس، 45+) | دافي، شرقي هادي، بيانو | `lazy-camel`، `a-peaceful-world`، `charlotte`، `emotional-piano-strings` (أصلي) |
+| القفطان والمناسبات | شرقي بإيقاع متوسط | `oriental-darbuka-hijaz` (أصلي، 96)، `a-peaceful-world` |
+
+- الملفات في `music/library/mixkit/<الاسم>.mp3` ولا `music/original/<الاسم>.m4a`. استعمل `best_offset` من الكاتالوغ.
+- مستوى الموسيقى: `music_gain_db` بين −6 و−3، والمؤثرات ناعمة (pop، sparkle، whoosh خفيف)، بلا impact قوي في المحتوى التفاعلي.
+- المقاطع الجداد اللي تتهبّط: من نفس الإحساس برك (elegant، smooth، lounge، chill، lighthearted، warm، sentimental). Mixkit يحبس كي تكثر الطلبات (429): صفحة وحدة ولا زوج في الدورة برك، وإذا حبس ما تعاودش.
 
 ## 1-ج) المصادر المجانية الآمنة (بحث 19/12) وقواعد التهبيط
 | المصدر | الترخيص | Content ID | القرار |
@@ -44,14 +54,14 @@
 ## 3) الموسيقى حسب الزاوية (اقتراحات، ماشي قوالب)
 | الزاوية | الأسلوب | من المكتبة الأصلية |
 |---|---|---|
-| فخامة وأناقة | Luxury Cinematic، Elegant Piano، Soft Luxury | `luxury-piano-ambient` |
-| تفاصيل القماش والخياطة | Soft Ambient، Minimal Piano | `luxury-piano-ambient` (أهدى، dips) |
-| عروض وتخفيضات | Upbeat Fashion، Energetic Beat | `rai-energy-118`، `fashion-beat-modern` |
-| إطلاق منتج جديد | Epic Cinematic، Runway، Build-up | `runway-drive-124` (drop في 7.7ث)، `cinematic-launch` |
-| المشاعر، العايلة، التراث | Emotional Piano، Soft Strings | `emotional-piano-strings` |
-| القفطان، ينّاير، الأعراس | Oriental، Darbuka، Raï | `rai-energy-118`، `oriental-darbuka-hijaz` |
-| الثقة والجودة | Warm Acoustic، Elegant | `luxury-piano-ambient` |
-| جذب الانتباه (18–25) | Fashion Beat، Strong Intro | `oriental-trap-140`، `runway-drive-124`، `fashion-beat-modern` |
+| فخامة وأناقة | Lounge، Elegant Piano، Soft Luxury | `majestic`، `luxury-piano-ambient` |
+| تفاصيل القماش والخياطة | Soft Ambient، Chill | `curiosity`، `thinking-about-you`، `luxury-piano-ambient` |
+| عروض وتخفيضات | خفيف ومبتسم (ماشي حماسي) | `pop-08`، `see-line-funk`، `majestic` |
+| إطلاق منتج جديد | أنيق مع تصاعد خفيف | `hazy-after-hours`، `cinematic-launch` (أصلي) |
+| المشاعر، العايلة، التراث | Emotional Piano، شرقي هادي | `emotional-piano-strings`، `lazy-camel`، `charlotte` |
+| القفطان، ينّاير، الأعراس | شرقي بإيقاع متوسط | `oriental-darbuka-hijaz`، `a-peaceful-world`، `lazy-camel` |
+| الثقة والجودة | دافي وأنيق | `thinking-about-you`، `majestic`، `luxury-piano-ambient` |
+| جذب الانتباه (18–25) | lo-fi / chill-pop، هوك بالكتابة ماشي بالصوت | `lo-fi-01`، `island-beat`، `pop-08` |
 
 ## 4) التوزيع داخل الفيديو (في `audio-plan.json`)
 1. مقدمة صوتية من أول إطار (`fade_in` قصير، `soft-impact` تحت الهوك).
@@ -67,7 +77,7 @@
 بلا إفراط: 3–8 مؤثرات في ريل تاع 15 ثانية، ومستوى بين −8 و−15 dB.
 
 ## 6) التخصيص حسب الجمهور
-18–25: سريع، beat · 25–35: أناقة، ثقة · 35–45: هادي، دافي · 45+: سينمائي، عاطفي، تراث. والمناسبة ومستوى الفخامة.
+18–25: lo-fi / chill-pop خفيف · 25–35: lounge أنيق · 35–45: هادي، دافي · 45+: عاطفي، شرقي هادي، تراث. (بلا موسيقى حماسية) والمناسبة ومستوى الفخامة.
 
 ## 7) قواعد المونتاج
 جودة الفيديو كيما هي (الصوت يتركّب بلا ما يتعاود ترميز الفيديو)، ما يتبدّلش لون ولا تفصيل في اللبسة، انتقالات بالمعنى ماشي عشوائية، القص على الإيقاع كي يخدم (beat = 60/BPM)، الموسيقى ما تغطيش المنتج، المنتج يبان في أول ثانيتين.

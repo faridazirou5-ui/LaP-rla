@@ -38,6 +38,7 @@ def main(video, music=None):
         cat = json.load(open(P('music/catalog.json')))['tracks']
         hit = [t for t in cat if t['file'] == music]
         c['music_in_catalog_with_licence'] = bool(hit) and bool(hit[0].get('license')) and hit[0].get('content_id_risk') in ('none', 'low')
+        c['music_not_marked_avoid'] = bool(hit) and not str(hit[0].get('use', '')).startswith('avoid')
     for k, v in c.items():
         if isinstance(v, bool) and not v: ok = False
     res['pass'] = ok

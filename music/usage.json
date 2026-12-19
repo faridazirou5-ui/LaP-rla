@@ -34,5 +34,16 @@
    "sparkle",
    "whoosh"
   ]
+ },
+ {
+  "date": "2026-12-19",
+  "video": "posts/2026-12-18-lil/reel-audio-demo-majestic.mp4",
+  "music": "music/library/mixkit/majestic.mp3",
+  "offset": 32.3,
+  "sfx": [
+   "pop",
+   "sparkle",
+   "whoosh"
+  ]
  }
 ]
