@@ -739,8 +739,42 @@
       lucide.createIcons();
     }
 
+    // كي تختار الزبونة لون: نوريو الصورة اللي فيها القطعة كاملة بهاذ اللون (حسب اسم الصورة: blanc / noir ...)
+    let colorPickedForImage = null;
+    function colorImageIndex(prod, color) {
+      const imgs = (prod && prod.images) || [];
+      const c = String(color || '').toLowerCase();
+      let tokens = [];
+      if (/أسود|اسود|أكحل|noir|black/.test(c)) tokens = ['noir', 'black'];
+      else if (/أبيض|ابيض|blanc|white/.test(c)) tokens = ['blanc', 'white'];
+      else tokens = (c.match(/[a-z]{3,}/g) || []);
+      if (!tokens.length) return -1;
+      return imgs.findIndex(src => {
+        const file = String(src || '').split('?')[0].split('/').pop().toLowerCase();
+        return tokens.some(t => file.includes(t));
+      });
+    }
+    function showColorImage(color) {
+      colorPickedForImage = color;
+      const idx = colorImageIndex(currentProduct, color);
+      if (idx < 0) return;
+      switchModalGalleryImage(idx);
+      // كي تتحل الصفحة توّا، المعرض يرجع للصورة الأولى في الفريم الجاي: نعاودو نحطو صورة اللون من بعدو
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        if (colorPickedForImage !== color || !currentProduct) return;
+        const imgs = currentProduct.images || [];
+        const i2 = colorImageIndex(currentProduct, color);
+        const track = document.getElementById('modal-slides');
+        if (i2 > -1 && track && Math.round(Math.abs(track.scrollLeft) / (track.clientWidth || 1)) !== i2) {
+          setActiveSlideUI(imgs, i2);
+          scrollSlidesTo(i2, false);
+        }
+      }));
+    }
+
     function onCustomerSelectSlotColor(slotIdx, color) {
       if (!currentProduct || !bundleSelections[slotIdx]) return;
+      showColorImage(color);
       const prodSizes = getProductSizesArray(currentProduct);
       const currentSize = bundleSelections[slotIdx].size;
 
@@ -852,6 +886,7 @@
       trackStep('open');
 
       selectedImageIndex = 0;
+      colorPickedForImage = null;
       selectedBundleQty = 1;
       const initialPair = getFirstValidPair(currentProduct);
       bundleSelections = [{ color: initialPair.color, size: initialPair.size }];
@@ -891,7 +926,9 @@
           currentProduct = full;
           const imgs = full.images.length ? full.images : imagesList;
           document.getElementById('modal-thumb').src = imgs[0];
-          renderModalImageGallery(imgs, selectedImageIndex);
+          const ci = colorPickedForImage ? colorImageIndex(full, colorPickedForImage) : -1;
+          renderModalImageGallery(imgs, ci > -1 ? ci : selectedImageIndex);
+          if (ci > -1) scrollSlidesTo(ci, false);
           renderModalProductReviews(full.reviewImages || []);
         });
       }
