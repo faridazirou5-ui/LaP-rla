@@ -341,16 +341,17 @@
     }
 
     function filterCategory(cat) {
-      document.querySelectorAll('.cat-pill').forEach(btn => {
-        btn.className = "cat-pill bg-white border-2 border-laperla-border text-neutral-800 px-4 sm:px-6 py-2 sm:py-2.5 rounded-2xl transition";
-      });
-
+      document.querySelectorAll('.cat-pill').forEach(btn => btn.classList.remove('is-on'));
       const activeBtn = document.getElementById(`cat-${cat}`);
-      if (activeBtn) activeBtn.className = "cat-pill gold-btn px-4 sm:px-6 py-2 sm:py-2.5 rounded-2xl shadow transition";
+      if (activeBtn) activeBtn.classList.add('is-on');
 
+      const nm = (p) => String(p.title || '') + ' ' + String(p.titleFr || '');
       if (cat === 'all') renderProducts(liveProducts);
       else if (cat === 'women') renderProducts(liveProducts.filter(p => p.category === 'women'));
       else if (cat === 'kids') renderProducts(liveProducts.filter(p => p.category === 'kids'));
+      else if (cat === 'caftan') renderProducts(liveProducts.filter(p => /قفطان|caftan/i.test(nm(p))));
+      else if (cat === 'jean') renderProducts(liveProducts.filter(p => /جين|jean/i.test(nm(p)) && !/طقم|ensemble/i.test(nm(p))));
+      else if (cat === 'sets') renderProducts(liveProducts.filter(p => /طقم|ensemble/i.test(nm(p))));
       else if (cat === 'sales') renderProducts(liveProducts.filter(p => p.isSale || p.category === 'sales' || (p.discountPct && p.discountPct > 0)));
       else if (cat === 'bestsellers') renderProducts(liveProducts.filter(p => p.isBest || p.category === 'bestsellers'));
     }
@@ -361,50 +362,30 @@
     function renderProducts(list) {
       const container = document.getElementById('products-grid');
       if (list.length === 0) {
-        container.innerHTML = `<p class="col-span-full text-center text-neutral-400 py-12">لا توجد قطع معروضة في هذا القسم حالياً.</p>`;
+        container.innerHTML = `<p class="iv-muted" style="grid-column:1/-1;text-align:center;padding:40px 0">ما كاين حتى قطعة في هاذ القسم ضرك.</p>`;
         return;
       }
       container.innerHTML = list.map((prod, idx) => {
-        const coverImg = (prod.images && prod.images.length > 0) ? prod.images[0] : 'https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&q=80&w=800';
-        const imgCount = (prod.images && prod.images.length > 0) ? prod.images.length : 1;
+        const coverImg = (prod.images && prod.images.length > 0) ? prod.images[0] : '/img/home/caftan-blanc.jpg';
         const discountPct = parseInt(prod.discountPct) || 0;
         const hasBundle = prod.bundleConfig && prod.bundleConfig.enabled;
-        const colorsArr = getProductColorsArray(prod);
-
+        const oldNum = parseInt(String(prod.oldPrice || '').replace(/[^0-9]/g, ''), 10);
         return `
-        <div class="bg-white border border-laperla-border rounded-2xl group hover:shadow-xl transition-all duration-300 flex flex-col overflow-hidden">
-          <div class="relative aspect-[3/4] overflow-hidden cursor-pointer" style="background:#F7F2EA" onclick="openProductModal('${prod.id}')">
-            <img src="${coverImg}" alt="${escAttr(prod.title)}${prod.titleFr ? ' - ' + escAttr(prod.titleFr) : ''} | la Pérla" loading="${idx < 4 ? 'eager' : 'lazy'}" decoding="async" class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-700">
-            ${discountPct > 0
-              ? `<span class="absolute top-2 left-2 bg-white/95 border border-rose-500 text-rose-700 text-[11px] sm:text-xs font-black px-2 py-0.5 rounded-md shadow-xs" dir="ltr">-${discountPct}%</span>`
-              : (prod.isSale ? `<span class="absolute top-2 left-2 bg-rose-600 text-white text-[10px] font-black px-2 py-0.5 rounded-md shadow">Promo</span>` : '')
-            }
-            ${hasBundle ? `<span class="absolute bottom-2 right-2 bg-emerald-700/95 text-white text-[9px] sm:text-[10px] font-black px-2 py-0.5 rounded-md shadow">🎁 عرض باقة</span>` : ''}
-            <span class="absolute top-2 right-2 bg-black/55 text-white text-[9px] font-bold px-1.5 py-0.5 rounded flex items-center gap-1">
-              <i data-lucide="images" class="w-2.5 h-2.5 text-laperla-gold"></i> ${imgCount}
-            </span>
+        <div class="iv-card" onclick="openProductModal('${prod.id}')">
+          <div class="iv-card-img">
+            <img src="${coverImg}" alt="${escAttr(prod.title)}${prod.titleFr ? ' - ' + escAttr(prod.titleFr) : ''} | la Pérla" loading="${idx < 4 ? 'eager' : 'lazy'}" decoding="async">
+            ${discountPct > 0 ? `<span class="iv-badge" dir="ltr">-${discountPct}%</span>` : (prod.isSale ? `<span class="iv-badge">Promo</span>` : '')}
+            ${hasBundle ? `<span class="iv-badge-bundle">عرض الزوج</span>` : ''}
           </div>
-
-          <div class="p-2.5 sm:p-4 flex flex-col flex-1 justify-between">
-            <div>
-              <span class="text-[9px] sm:text-[11px] text-neutral-400 uppercase tracking-wide font-bold block truncate">${prod.titleFr || (prod.category === 'kids' ? 'ENFANTS' : 'FEMME')}</span>
-              <h3 onclick="openProductModal('${prod.id}')" class="cursor-pointer text-xs sm:text-base text-neutral-900 font-black leading-snug line-clamp-1 mt-0.5 hover:text-laperla-brown">${prod.title}</h3>
-              <div class="flex items-center gap-1.5 mt-1.5 flex-wrap">
-                <span class="text-laperla-brown font-black text-sm sm:text-lg">${parseInt(prod.price).toLocaleString('ar-DZ')} دج</span>
-                ${prod.oldPrice ? `<span class="text-[10px] sm:text-xs text-neutral-400 line-through font-bold">${prod.oldPrice}</span>` : ''}
-              </div>
-              <div class="flex items-center justify-between mt-1.5 text-[10px] text-neutral-500">
-                <span class="truncate">المقاسات: ${prod.sizes || '38-44'}</span>
-                <span class="shrink-0 bg-laperla-silk px-1.5 py-0.5 rounded text-laperla-brown font-bold">${colorsArr.length} ألوان</span>
-              </div>
-            </div>
-            <button onclick="openProductModal('${prod.id}')" class="gold-btn w-full mt-2.5 py-2 sm:py-2.5 text-[11px] sm:text-xs font-black rounded-xl transition flex items-center justify-center gap-1">
-              <span>اطلبي الآن</span>
-            </button>
+          <h3 class="iv-card-name">${escHtml(prod.title)}</h3>
+          <div class="iv-card-price">
+            <b>${parseInt(prod.price).toLocaleString('ar-DZ')} دج</b>
+            ${oldNum ? `<s>${oldNum.toLocaleString('ar-DZ')} دج</s>` : (prod.oldPrice ? `<s>${escHtml(prod.oldPrice)}</s>` : '')}
           </div>
+          <button type="button" class="iv-card-btn">اطلبي الآن</button>
         </div>
       `}).join('');
-      lucide.createIcons();
+      if (window.lucide) lucide.createIcons();
     }
 
     function populateWilayas() {
