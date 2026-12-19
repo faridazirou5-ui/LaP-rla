@@ -1,0 +1,81 @@
+{
+  "analysis": {
+    "1_product": "فستان الجين لابيرلا",
+    "2_age_group": "35–45",
+    "3_mood": "اطمئنان وثقة: «هاذي خيار ذكي»",
+    "4_angle": "أخطاء المرأة عند شراء الملابس + إثبات الجودة",
+    "5_pace": "متوسط، مشاهد 1.6–3ث، 8 قطعات",
+    "6_message": "تعليمي، هادي، بلا ضغط",
+    "7_goal": "بناء الثقة ثم الشراء",
+    "music_choice": "Feast From The East (Mixkit, oriental house): حماسي وشرقي",
+    "sfx_choice": "impact خفيف تحت الهوك، pop على كل «الغلطة»، sparkle على تفاصيل الكول، whoosh على مشاهد «الصح»، impact على كشف التغليف"
+  },
+  "video": "posts/2026-12-18-lil/reel.mp4",
+  "out": "posts/2026-12-18-lil/reel-audio-demo-mixkit.mp4",
+  "music": "music/library/mixkit/feast-from-the-east.mp3",
+  "music_offset": 69.9,
+  "music_gain_db": -4,
+  "fade_in": 0.3,
+  "fade_out": 1.4,
+  "dips": [
+    {
+      "from": 3.8,
+      "to": 5.8,
+      "db": -3
+    }
+  ],
+  "swells": [
+    {
+      "from": 11.0,
+      "to": 13.3,
+      "db": 2
+    }
+  ],
+  "sfx": [
+    {
+      "t": 0.05,
+      "name": "soft-impact",
+      "db": -9
+    },
+    {
+      "t": 2.2,
+      "name": "pop",
+      "db": -12
+    },
+    {
+      "t": 3.85,
+      "name": "sparkle",
+      "db": -15
+    },
+    {
+      "t": 5.8,
+      "name": "pop",
+      "db": -12
+    },
+    {
+      "t": 7.35,
+      "name": "whoosh",
+      "db": -13
+    },
+    {
+      "t": 9.4,
+      "name": "pop",
+      "db": -12
+    },
+    {
+      "t": 10.85,
+      "name": "whoosh",
+      "db": -13
+    },
+    {
+      "t": 11.05,
+      "name": "soft-impact",
+      "db": -8
+    },
+    {
+      "t": 13.3,
+      "name": "sparkle",
+      "db": -14
+    }
+  ]
+}

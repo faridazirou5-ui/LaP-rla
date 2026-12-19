@@ -22,5 +22,17 @@
    "sparkle",
    "whoosh"
   ]
+ },
+ {
+  "date": "2026-12-19",
+  "video": "posts/2026-12-18-lil/reel-audio-demo-mixkit.mp4",
+  "music": "music/library/mixkit/feast-from-the-east.mp3",
+  "offset": 69.9,
+  "sfx": [
+   "pop",
+   "soft-impact",
+   "sparkle",
+   "whoosh"
+  ]
  }
 ]

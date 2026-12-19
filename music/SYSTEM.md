@@ -30,6 +30,10 @@
 | أغاني ترند، TikTok، YouTube العادي، أي موقع بلا ترخيص واضح | — | — | ❌ ممنوع |
 
 **قبل ما تستعمل مقطع من برّا:** حل صفحتو واقرا الترخيص، تأكد بلي ما فيهش علامة Content ID، سجّلو في `music/catalog.json` (title، source، url، license، content_id_risk)، وحطّو في `music/library/`.
+**حالة الشبكة (19/12، بعد ما سمح بيهم صاحب المتجر):** Mixkit يخدم (mixkit.co + assets.mixkit.co). Pixabay يرد 403 (الموقع نفسو يحبس البوتات، ماشي الإعداد): ما تعاودش تجرب أكثر من مرة. FreePD ما يجاوبش ضرك.
+**Mixkit عملياً:** صفحات `https://mixkit.co/free-stock-music/tag/<tag>/` ولا `/mood/<mood>/` فيهم JSON-LD (name، genre، byArtist، duration، url تاع mp3، copyrightNotice). خوذ غير اللي `copyrightNotice` = «Mixkit Stock Music Free License». هبّط `https://assets.mixkit.co/music/<id>/<id>.mp3` لـ `music/library/mixkit/<slug>.mp3`، وسجّل في الكاتالوغ مع `bpm` و`best_offset` (أقوى 20 ثانية). تجنّب المقاطع اللي عنوانها ديني ولا حساس.
+**المكتبة (19/12):** 12 مقطع Mixkit حماسي في `music/library/mixkit/` (Feast From The East شرقي هاوس، Cat Walk، One More Dance، What About Action?، Oh Lord، Talent in the Air، Golden Storm، Gimme that Groove!، Waka Floka Type، Can't Get You Off My Mind، Seduction، Tech House vibes). استعمل `best_offset` من الكاتالوغ كـ `music_offset`.
+
 **الشبكة:** المواقع هاذو محبوسين في هاذ البيئة حتى يسمح بيهم صاحب المتجر في claude.ai ← Settings ← Capabilities: `pixabay.com`، `cdn.pixabay.com`، `mixkit.co`، `assets.mixkit.co`، `freepd.com`. ما تعاودش تجرب أكثر من مرة في الدورة. ملي يتسمحو: هبّط 2–3 مقاطع حماسية جداد في الأسبوع (fashion، oriental، upbeat، dance) باه المكتبة تكبر.
 
 ## 2) تحليل الفيديو قبل الموسيقى (إجباري)
