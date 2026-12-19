@@ -1,0 +1,27 @@
+{
+  "analysis": {
+    "1_product": "La Pérla كعلامة (صورة حقيقية من مكتب التوصيل + التغليف)",
+    "2_age_group": "25–35 و35–45",
+    "3_mood": "امتنان وثقة",
+    "4_angle": "10 إثبات المصداقية (طلبيات حقيقية خارجة)",
+    "5_pace": "هادي، 3 مشاهد 2.4–3ث",
+    "6_message": "شكر وثقة، بلا أرقام",
+    "7_goal": "ثقة",
+    "music_choice": "Majestic (Mixkit، lounge أنيق، تسويقي) في بلاصة جديدة (offset 45)",
+    "sfx_choice": "soft-impact تحت الهوك، sparkle على التغليف، whoosh خفيف قبل الشكر"
+  },
+  "video": "posts/2026-12-19-qaila/delivery/story_silent.mp4",
+  "out": "posts/2026-12-19-qaila/delivery/story.mp4",
+  "music": "music/library/mixkit/majestic.mp3",
+  "music_offset": 45.0,
+  "music_gain_db": -5,
+  "fade_in": 0.05,
+  "fade_out": 1.0,
+  "dips": [],
+  "swells": [{"from": 5.0, "to": 6.5, "db": 1.5}],
+  "sfx": [
+    {"t": 0.05, "name": "soft-impact", "db": -11},
+    {"t": 2.60, "name": "sparkle", "db": -14},
+    {"t": 4.95, "name": "whoosh", "db": -14}
+  ]
+}

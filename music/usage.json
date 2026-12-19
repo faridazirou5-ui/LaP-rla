@@ -68,5 +68,16 @@
    "soft-impact",
    "sparkle"
   ]
+ },
+ {
+  "date": "2026-12-19",
+  "video": "posts/2026-12-19-qaila/delivery/story.mp4",
+  "music": "music/library/mixkit/majestic.mp3",
+  "offset": 45.0,
+  "sfx": [
+   "soft-impact",
+   "sparkle",
+   "whoosh"
+  ]
  }
 ]
