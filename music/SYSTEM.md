@@ -14,6 +14,24 @@
   - ولا يهبّطهم هو ويحطهم في `music/library/` (ولا يبعثهم في المحادثة)، ويكتب لكل واحد الرابط تاعو باه يتسجل في الكاتالوغ.
 - التصنيفات: Luxury، Fashion، Emotional، Promotional، Cinematic، Elegant، Energetic (حقل `mood`).
 
+## 1-ب) طلب صاحب المتجر (19/12): موسيقى أكثر حماسية شوية
+- الاختيار الافتراضي يكون **حماسي**: `rai-energy-118`، `runway-drive-124`، `oriental-trap-140`، `fashion-beat-modern`، `oriental-darbuka-hijaz`.
+- البيانو الهادي (`luxury-piano-ambient`) والعاطفي (`emotional-piano-strings`) برك للريل العاطفي (عايلة، تراث، 45+) ولا لمشهد تفاصيل قصير، ماشي كخيار عادي.
+- حتى في الفيديو الهادي: ابدا الهوك بطاقة (soft-impact، ولا ابدا من بلاصة فيها إيقاع في المقطع بـ `music_offset`).
+
+## 1-ج) المصادر المجانية الآمنة (بحث 19/12) وقواعد التهبيط
+| المصدر | الترخيص | Content ID | القرار |
+|---|---|---|---|
+| Mixkit (mixkit.co/free-stock-music) | Free License: تجاري، سوشيال، إعلانات، بلا ذكر المؤلف | ما مذكورش؛ نادر | ✅ مسموح |
+| Pixabay Music (pixabay.com/music) | تجاري وإعلانات، بلا ذكر المؤلف | بعض المقاطع مسجّلة (علامة الدرع 🛡️) | ✅ غير المقاطع اللي **ما فيهاش** الدرع |
+| FreePD (freepd.com) | Public Domain / CC0 | والو | ✅ مسموح |
+| YouTube Audio Library | المقاطع «بلا attribution» برك | آمن في YouTube، ماشي مضمون في Meta | ⚠️ احتياط |
+| Incompetech، Bensound (المجاني)، Free Music Archive | CC-BY ولا يتبدّل حسب المقطع، يلزم ذكر المؤلف | متبدّل | ❌ لا |
+| أغاني ترند، TikTok، YouTube العادي، أي موقع بلا ترخيص واضح | — | — | ❌ ممنوع |
+
+**قبل ما تستعمل مقطع من برّا:** حل صفحتو واقرا الترخيص، تأكد بلي ما فيهش علامة Content ID، سجّلو في `music/catalog.json` (title، source، url، license، content_id_risk)، وحطّو في `music/library/`.
+**الشبكة:** المواقع هاذو محبوسين في هاذ البيئة حتى يسمح بيهم صاحب المتجر في claude.ai ← Settings ← Capabilities: `pixabay.com`، `cdn.pixabay.com`، `mixkit.co`، `assets.mixkit.co`، `freepd.com`. ما تعاودش تجرب أكثر من مرة في الدورة. ملي يتسمحو: هبّط 2–3 مقاطع حماسية جداد في الأسبوع (fashion، oriental، upbeat، dance) باه المكتبة تكبر.
+
 ## 2) تحليل الفيديو قبل الموسيقى (إجباري)
 اكتب في `posts/<…>/audio-plan.json` تحت `analysis`:
 1. المنتج 2. الفئة العمرية 3. الحالة النفسية المطلوبة 4. الزاوية التسويقية 5. سرعة المشاهد والانتقالات 6. طبيعة الرسالة 7. الهدف (انتباه، رغبة، ثقة، شراء).
@@ -24,12 +42,12 @@
 |---|---|---|
 | فخامة وأناقة | Luxury Cinematic، Elegant Piano، Soft Luxury | `luxury-piano-ambient` |
 | تفاصيل القماش والخياطة | Soft Ambient، Minimal Piano | `luxury-piano-ambient` (أهدى، dips) |
-| عروض وتخفيضات | Upbeat Fashion، Energetic Beat | `fashion-beat-modern` |
-| إطلاق منتج جديد | Epic Cinematic، Runway، Build-up | `cinematic-launch` |
+| عروض وتخفيضات | Upbeat Fashion، Energetic Beat | `rai-energy-118`، `fashion-beat-modern` |
+| إطلاق منتج جديد | Epic Cinematic، Runway، Build-up | `runway-drive-124` (drop في 7.7ث)، `cinematic-launch` |
 | المشاعر، العايلة، التراث | Emotional Piano، Soft Strings | `emotional-piano-strings` |
-| القفطان، ينّاير، الأعراس | Oriental، Darbuka | `oriental-darbuka-hijaz` |
+| القفطان، ينّاير، الأعراس | Oriental، Darbuka، Raï | `rai-energy-118`، `oriental-darbuka-hijaz` |
 | الثقة والجودة | Warm Acoustic، Elegant | `luxury-piano-ambient` |
-| جذب الانتباه (18–25) | Fashion Beat، Strong Intro | `fashion-beat-modern` |
+| جذب الانتباه (18–25) | Fashion Beat، Strong Intro | `oriental-trap-140`، `runway-drive-124`، `fashion-beat-modern` |
 
 ## 4) التوزيع داخل الفيديو (في `audio-plan.json`)
 1. مقدمة صوتية من أول إطار (`fade_in` قصير، `soft-impact` تحت الهوك).

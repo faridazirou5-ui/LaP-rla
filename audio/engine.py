@@ -191,6 +191,116 @@ def track_cinematic(D=30):
     return finish(reverb(st, 0.35), 'cinematic-launch', 'Cinematic Launch Build-up', 'cinematic,launch,new-product,luxury', 70,
                   'سينمائي يطلع شوية بشوية وينفجر في 24.8ث. لإطلاق منتج جديد وكشف القطعة.')
 
+# ---------------- energetic tracks (added 19/12: «موسيقى أكثر حماسية») ----------------
+def clap(vel=0.5):
+    t = t_(0.18); n = bp(rng.standard_normal(len(t)), 900, 6000)
+    e = np.zeros_like(t)
+    for d in (0, 0.012, 0.024): i = int(d * SR); e[i:] += np.exp(-np.arange(len(t) - i) / SR * 40)
+    return n / np.abs(n).max() * e / 3 * vel
+
+def open_hat(vel=0.16):
+    t = t_(0.22); n = hp(rng.standard_normal(len(t)), 6000) * np.exp(-t * 14); return n / np.abs(n).max() * vel
+
+def saw_lead(note, dur, vel=0.25, cutoff=3500):
+    t = t_(dur); f = midi(note) * (1 + 0.004 * np.sin(2 * np.pi * 5.5 * t))
+    ph = np.cumsum(f) / SR; s = sum(np.sin(2 * np.pi * k * ph) / k for k in range(1, 14))
+    return lp(s, cutoff) / 2 * vel * env(len(t), 0.01, 0.08)
+
+def sub808(note, dur, vel=0.6):
+    t = t_(dur); f = midi(note) * (1 + 0.6 * np.exp(-t * 30))
+    s = np.tanh(2.2 * np.sin(2 * np.pi * np.cumsum(f) / SR)) * np.exp(-t * 1.2)
+    return s * vel * env(len(t), 0.003, 0.05)
+
+def pump(st, starts, depth=0.55, rel=0.22):
+    """sidechain-style ducking on every kick (the 'pumping' energy of dance music)."""
+    g = np.ones(st.shape[1]); r = int(rel * SR)
+    for t in starts:
+        i = int(t * SR); k = min(r, len(g) - i)
+        if k > 0: g[i:i + k] = np.minimum(g[i:i + k], 1 - depth * (1 - np.arange(k) / r) ** 2)
+    return st * g
+
+def track_rai_energy(D=34):
+    """Algerian raï / chaabi-flavoured dance groove, 118 BPM, hijaz lead, darbuka + claps on the off-beat."""
+    bpm = 118; beat = 60 / bpm; bar = 4 * beat
+    drums = np.zeros((2, int(D * SR))); music = np.zeros_like(drums); kicks = []
+    roots = [50, 50, 48, 46]  # D D C Bb  (hijaz on D)
+    hook = [74, 75, 78, 79, 78, 75, 74, None, 79, 81, 82, 81, 79, 78, 75, 74]
+    t = 0.0; i = 0
+    while t < D - 1:
+        for b in range(4):
+            tb = t + b * beat
+            place(drums, kick(0.95), tb); kicks.append(tb)
+            place(drums, clap(0.5) if b % 2 else tek(0.3), tb + beat / 2, 0.15)
+            place(drums, dum(0.5), tb + 0.75 * beat, -0.2)
+            for h in range(4): place(drums, hat(0.09 + 0.05 * (h == 2)), tb + h * beat / 4, 0.4)
+            place(music, bass(roots[i % 4] - 12, beat * 0.45, 0.45), tb)
+            place(music, bass(roots[i % 4], beat * 0.4, 0.3), tb + beat / 2)
+        if i >= 1:
+            for j in range(8):
+                n = hook[(j + 8 * (i % 2)) % 16]
+                if n is not None: place(music, pluck(n, 0.35, 0.34, 0.75), t + j * beat / 2, 0.25)
+        if i >= 4 and i % 4 in (2, 3):
+            place(music, saw_lead(hook[(4 * i) % 16] or 74, bar * 0.95, 0.12, 2600), t, -0.25)
+        place(music, pad([62, 66, 69], bar, 0.06, 1000), t)
+        t += bar; i += 1
+    st = reverb(pump(music, kicks, 0.45), 0.12) + drums
+    return finish(st, 'rai-energy-118', 'Raï Energy (Hijaz Dance)', 'energetic,fashion,caftan,celebration,promo', bpm,
+                  'إيقاع راي/شعبي حماسي 118 BPM: دربوكة، تصفيق، باس، وتر حجاز. للقفطان، الأعراس، العروض، 18–35.')
+
+def track_runway_drive(D=34):
+    """Fashion runway house, 124 BPM, four-on-the-floor, pumping chords, riser into the drop at 8 bars."""
+    bpm = 124; beat = 60 / bpm; bar = 4 * beat
+    drums = np.zeros((2, int(D * SR))); music = np.zeros_like(drums); kicks = []
+    prog = [(45, [57, 60, 64]), (41, [57, 60, 65]), (48, [55, 60, 64]), (43, [55, 59, 62])]  # Am F C G
+    t = 0.0; i = 0
+    while t < D - 1:
+        root, ch = prog[i % 4]; drop = i >= 4
+        for b in range(4):
+            tb = t + b * beat
+            if drop or b == 0: place(drums, kick(1.0), tb); kicks.append(tb)
+            if b % 2: place(drums, clap(0.55), tb, 0.05)
+            place(drums, open_hat(0.13 if drop else 0.07), tb + beat / 2, 0.35)
+            for h in range(2): place(drums, hat(0.08), tb + h * beat / 2 + beat / 4, -0.35)
+            if drop:
+                for h in range(2): place(music, bass(root - 12 + 12 * h, beat / 2 * 0.85, 0.42), tb + h * beat / 2)
+        for k in range(8 if drop else 4):
+            place(music, pad([n + 12 for n in ch], beat / 2 * 0.8, 0.12, 3500), t + k * beat / (2 if drop else 1))
+        if drop and i % 2 == 0:
+            for j, n in enumerate([ch[2] + 24, ch[1] + 24, ch[0] + 24, ch[1] + 24]):
+                place(music, pluck(n, 0.3, 0.25, 0.9), t + (2 * j + 1) * beat / 2, 0.3 - 0.2 * j)
+        t += bar; i += 1
+    r = sfx_rise(bar * 0.95); place(music, r, 4 * bar - len(r) / SR, 0, 0.5)
+    place(drums, sfx_soft_impact(0.9), 4 * bar)
+    st = reverb(pump(music, kicks, 0.6), 0.15) + drums
+    return finish(st, 'runway-drive-124', 'Runway Drive (Fashion House)', 'fashion,energetic,attention,launch,promo', bpm,
+                  'هاوس عرض أزياء 124 BPM، يبدا خفيف وينفجر في الثانية 7.7 (drop). لجذب الانتباه، الإطلاق، العروض.')
+
+def track_oriental_trap(D=32):
+    """Oriental trap-pop, 140 BPM half-time: 808, hi-hat rolls, darbuka fills, hijaz lead."""
+    bpm = 140; beat = 60 / bpm; bar = 4 * beat
+    drums = np.zeros((2, int(D * SR))); music = np.zeros_like(drums); kicks = []
+    roots = [50, 50, 46, 48]
+    mel = [74, None, 75, 78, 79, None, 78, 75, 74, None, 72, 70, 72, None, 74, None]
+    t = 0.0; i = 0
+    while t < D - 1:
+        r = roots[i % 4]
+        for kt in (0, 1.5 * beat, 2.75 * beat): place(drums, kick(0.9), t + kt); kicks.append(t + kt)
+        place(music, sub808(r - 12, 1.4 * beat, 0.55), t); place(music, sub808(r - 12, beat, 0.5), t + 2.75 * beat)
+        place(drums, clap(0.6), t + 2 * beat, 0.05)
+        for h in range(16 if i % 2 else 8):
+            step = beat / (4 if i % 2 else 2)
+            place(drums, hat(0.07 + 0.04 * (h % 4 == 0)), t + h * step, 0.4)
+        if i % 4 == 3:
+            for k in range(4): place(drums, tek(0.3), t + 3 * beat + k * beat / 4, -0.2)
+        for j in range(8):
+            n = mel[(j + 8 * (i % 2)) % 16]
+            if n is not None: place(music, pluck(n, 0.45, 0.32, 0.7), t + j * beat / 2, 0.2)
+        place(music, pad([62, 65, 69], bar, 0.07, 1200), t)
+        t += bar; i += 1
+    st = reverb(pump(music, kicks, 0.35), 0.15) + drums
+    return finish(st, 'oriental-trap-140', 'Oriental Trap Pop', 'energetic,attention,youth,fashion', bpm,
+                  'تراب شرقي 140 BPM (نصف السرعة): 808، هاي هات، دربوكة، وتر حجاز. للشباب 18–25 والفيديوهات السريعة.')
+
 # ---------------- sound effects ----------------
 def sfx_whoosh(d=0.55):
     t = t_(d); n = rng.standard_normal(len(t)); out = np.zeros_like(t)
@@ -245,7 +355,8 @@ def build_sfx():
 
 if __name__ == '__main__':
     build_sfx()
-    cat = [track_luxury_piano(), track_emotional(), track_oriental(), track_fashion_beat(), track_cinematic()]
+    cat = [track_luxury_piano(), track_emotional(), track_oriental(), track_fashion_beat(), track_cinematic(),
+           track_rai_energy(), track_runway_drive(), track_oriental_trap()]
     p = os.path.join(ROOT, 'music', 'catalog.json')
     old = json.load(open(p)) if os.path.exists(p) else {"tracks": []}
     keep = [x for x in old.get('tracks', []) if not x['file'].startswith('music/original/')]
