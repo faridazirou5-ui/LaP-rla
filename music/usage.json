@@ -101,5 +101,17 @@
    "pop",
    "sparkle"
   ]
+ },
+ {
+  "date": "2026-12-19",
+  "video": "posts/2026-12-19-lil/reel_v2.mp4",
+  "music": "music/library/mixkit/lo-fi-01.mp3",
+  "offset": 20.0,
+  "sfx": [
+   "fabric",
+   "pop",
+   "soft-impact",
+   "sparkle"
+  ]
  }
 ]
