@@ -45,5 +45,28 @@
    "sparkle",
    "whoosh"
   ]
+ },
+ {
+  "date": "2026-12-19",
+  "video": "posts/2026-12-19-qaila/reel.mp4",
+  "music": "music/library/mixkit/see-line-funk.mp3",
+  "offset": 91.2,
+  "sfx": [
+   "fabric",
+   "pop",
+   "sparkle",
+   "whoosh"
+  ]
+ },
+ {
+  "date": "2026-12-19",
+  "video": "posts/2026-12-19-qaila/story.mp4",
+  "music": "music/library/mixkit/thinking-about-you.mp3",
+  "offset": 66.7,
+  "sfx": [
+   "fabric",
+   "soft-impact",
+   "sparkle"
+  ]
  }
 ]

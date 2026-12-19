@@ -1,0 +1,27 @@
+{
+  "analysis": {
+    "1_product": "فستان الجين لابيرلا + التغليف الحقيقي",
+    "2_age_group": "25–35 و35–45",
+    "3_mood": "اطمئنان ودفا",
+    "4_angle": "10 إثبات الجودة والمصداقية (التغليف الحقيقي)",
+    "5_pace": "هادي، 3 مشاهد 2.5–3ث",
+    "6_message": "ثقة: كيفاش توصل الطلبية، والخلاص كي تستلمي",
+    "7_goal": "ثقة ثم شراء",
+    "music_choice": "Thinking About You (Mixkit، 70 BPM، soft/trust)",
+    "sfx_choice": "sparkle على التغليف، fabric على القطعة، soft-impact خفيف على «يوصلك لباب الدار»"
+  },
+  "video": "posts/2026-12-19-qaila/story_silent.mp4",
+  "out": "posts/2026-12-19-qaila/story.mp4",
+  "music": "music/library/mixkit/thinking-about-you.mp3",
+  "music_offset": 66.7,
+  "music_gain_db": -4,
+  "fade_in": 0.1,
+  "fade_out": 1.0,
+  "dips": [],
+  "swells": [{"from": 5.0, "to": 6.5, "db": 1.5}],
+  "sfx": [
+    {"t": 0.05, "name": "sparkle", "db": -13},
+    {"t": 2.50, "name": "fabric", "db": -13},
+    {"t": 5.00, "name": "soft-impact", "db": -12}
+  ]
+}
