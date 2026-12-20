@@ -1,0 +1,27 @@
+{
+  "analysis": {
+    "1_product": "التغليف الحقيقي تاع La Pérla (كيس، بطاقة شكر)",
+    "2_age_group": "35–45 و45+ (اللي تخاف تشري أونلاين)",
+    "3_mood": "طمأنينة، دفء",
+    "4_angle": "10 إثبات الجودة والمصداقية",
+    "5_pace": "هادي: 3 مشاهد × 3–3.5ث، زوم بطيء",
+    "6_message": "ثقة: التغليف، يوصلك لباب الدار، الخلاص كي تستلمي. بلا سعر",
+    "7_goal": "ثقة ← زيارة الرابط في البيو",
+    "music_choice": "Luxury Piano Ambient (أصلي La Pérla، 80 BPM): دافي وأنيق، بلاصة جديدة (offset 20)",
+    "sfx_choice": "soft-impact في البداية، sparkle على «مغلّفة بالمحبة»، pop خفيف على الخاتمة"
+  },
+  "video": "posts/2026-12-20-sbah/story_silent.mp4",
+  "out": "posts/2026-12-20-sbah/story.mp4",
+  "music": "music/original/luxury-piano-ambient.m4a",
+  "music_offset": 20.0,
+  "music_gain_db": -4,
+  "fade_in": 0.1,
+  "fade_out": 1.2,
+  "dips": [],
+  "swells": [{"from": 6.0, "to": 8.0, "db": 1.5}],
+  "sfx": [
+    {"t": 0.05, "name": "soft-impact", "db": -13},
+    {"t": 3.00, "name": "sparkle", "db": -14},
+    {"t": 6.00, "name": "pop", "db": -13}
+  ]
+}

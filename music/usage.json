@@ -113,5 +113,29 @@
    "soft-impact",
    "sparkle"
   ]
+ },
+ {
+  "date": "2026-12-20",
+  "video": "posts/2026-12-20-sbah/reel.mp4",
+  "music": "music/library/mixkit/curiosity.mp3",
+  "offset": 67.1,
+  "sfx": [
+   "cinematic-rise",
+   "fabric",
+   "soft-impact",
+   "sparkle",
+   "whoosh"
+  ]
+ },
+ {
+  "date": "2026-12-20",
+  "video": "posts/2026-12-20-sbah/story.mp4",
+  "music": "music/original/luxury-piano-ambient.m4a",
+  "offset": 20.0,
+  "sfx": [
+   "pop",
+   "soft-impact",
+   "sparkle"
+  ]
  }
 ]
