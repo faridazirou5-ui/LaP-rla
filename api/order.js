@@ -158,7 +158,9 @@ module.exports = async function handler(req, res) {
   const now = Date.now();
   const last = recentByIp.get(key);
   if (last && now - last < 30000) {
-    return res.json({ ok: true, orderId, duplicate: true });
+    // ما نقولوش «ok» هنا: الطلبية ما تسجلتش وما راحش التيليغرام،
+    // ولو رجعنا ok الزبونة تشوف «شكراً» والبيكسل يحسب Purchase وهمي
+    return res.json({ ok: false, error: 'duplicate' });
   }
   recentByIp.set(key, now);
   if (recentByIp.size > 5000) recentByIp.clear();
