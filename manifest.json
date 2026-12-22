@@ -1,7 +1,8 @@
 {
   "name": "la Pérla | Maison de Couture",
   "short_name": "la Pérla",
-  "start_url": "/brand.html",
+  "start_url": "/",
+  "scope": "/",
   "display": "standalone",
   "background_color": "#FAF6F0",
   "theme_color": "#FAF6F0",
