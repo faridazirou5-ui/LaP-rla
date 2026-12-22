@@ -908,6 +908,21 @@
         discBadge.classList.add('hidden');
       }
 
+      // سطر «تربحي» بمناسبة يناير وآخر العام – للقفطان القبائلي فقط
+      const saveLine = document.getElementById('modal-save-line');
+      if (saveLine) {
+        const oldP = parseInt(String(currentProduct.oldPrice || '').replace(/[^0-9]/g, ''), 10) || 0;
+        const newP = parseInt(String(currentProduct.price || '').replace(/[^0-9]/g, ''), 10) || 0;
+        const saved = oldP - newP;
+        if (String(currentProduct.id) === 'ae19bf5b-015d-4bc8-b5a8-cbb3116debcd' && saved > 0) {
+          saveLine.textContent = `🎁 تربحي ${saved.toLocaleString('ar-DZ')} دج بمناسبة يناير وآخر العام`;
+          saveLine.classList.remove('hidden');
+        } else {
+          saveLine.textContent = '';
+          saveLine.classList.add('hidden');
+        }
+      }
+
       showVariantNotice('');
       renderModalProductReviews(currentProduct.reviewImages || []);
       renderModalBundleSelector();
