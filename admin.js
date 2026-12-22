@@ -1751,60 +1751,80 @@
       return 'Other';
     }
 
-    // جدول بسيط: المنصة | اليوم | 7 أيام | 30 يوم + النسبة (من آخر 30 يوم)
-    function renderPlatformTable(rows, unitWord) {
+    // المدة المختارة: '1' اليوم، '7' آخر 7 أيام، '30' آخر 30 يوم
+    let analyticsPeriod = '7';
+    let analyticsOrders = null; // [{t, k}]
+    let analyticsVisits = null; // [{t, k}]
+
+    function periodStart(period) {
       const now = new Date();
       const startToday = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
-      const start7 = startToday - 6 * 86400000;
-      const start30 = startToday - 29 * 86400000;
+      return startToday - (parseInt(period, 10) - 1) * 86400000;
+    }
+
+    function countByPlatform(rows, period) {
+      const from = periodStart(period);
       const counts = {};
-      rows.forEach(r => {
-        const t = r.t;
-        if (!(t >= start30)) return;
-        const k = r.k;
-        const c = counts[k] = counts[k] || { today: 0, d7: 0, d30: 0 };
-        c.d30++;
-        if (t >= start7) c.d7++;
-        if (t >= startToday) c.today++;
-      });
-      const keys = PLATFORM_ORDER.filter(k => counts[k] || k === 'Facebook' || k === 'Instagram');
-      const total = { today: 0, d7: 0, d30: 0 };
-      keys.forEach(k => { const c = counts[k] || {}; total.today += c.today || 0; total.d7 += c.d7 || 0; total.d30 += c.d30 || 0; });
-      const cell = (n, strong) => `<div class="text-center font-mono ${strong ? 'font-black text-neutral-900' : 'font-bold text-neutral-700'}">${n}</div>`;
-      const head = `<div style="display:grid;grid-template-columns:1fr 2.8rem 2.8rem 2.8rem;gap:4px" class="text-[10px] text-neutral-500 font-black pb-1 border-b border-neutral-100">
-          <div>المنصة</div><div class="text-center">اليوم</div><div class="text-center">7 أيام</div><div class="text-center">30 يوم</div></div>`;
-      const body = keys.map(k => {
-        const p = PLATFORMS[k]; const c = counts[k] || { today: 0, d7: 0, d30: 0 };
-        const pct = total.d30 > 0 ? Math.round((c.d30 / total.d30) * 100) : 0;
-        return `<div class="py-2 border-b border-neutral-100 space-y-1">
-            <div style="display:grid;grid-template-columns:1fr 2.8rem 2.8rem 2.8rem;gap:4px" class="items-center text-xs">
-              <div class="font-black text-neutral-900 leading-snug">${p.icon} ${p.label}</div>
-              ${cell(c.today, true)}${cell(c.d7)}${cell(c.d30)}
-            </div>
-            <div class="flex items-center gap-2">
-              <div class="flex-1 bg-neutral-100 h-1.5 rounded-full overflow-hidden"><div class="h-full rounded-full" style="width:${pct}%;background:${p.color}"></div></div>
-              <div class="text-[10px] font-bold text-neutral-600 text-left" style="width:6.5rem">${pct}% من ${unitWord}</div>
-            </div>
+      let total = 0;
+      rows.forEach(r => { if (r.t >= from) { counts[r.k] = (counts[r.k] || 0) + 1; total++; } });
+      return { counts, total };
+    }
+
+    // بطاقة كبيرة لكل منصة: أيقونة، الاسم، ورقم واحد
+    function renderPlatformCards(rows, period, unitWord) {
+      const { counts } = countByPlatform(rows, period);
+      const keys = PLATFORM_ORDER.filter(k => k !== 'Unknown' && (counts[k] || k === 'Facebook' || k === 'Instagram'));
+      const shownTotal = keys.reduce((n, k) => n + (counts[k] || 0), 0);
+      const cards = keys.map(k => {
+        const p = PLATFORMS[k];
+        const n = counts[k] || 0;
+        const short = k === 'Direct' ? 'رابط مباشر / واتساب' : p.label;
+        return `<div class="rounded-2xl p-3 text-center border-2" style="border-color:${p.color}33;background:${p.color}0d">
+            <div class="text-2xl">${p.icon}</div>
+            <div class="text-xs font-black text-neutral-700 mt-1">${short}</div>
+            <div class="font-black font-mono mt-1" style="font-size:2rem;line-height:1.1;color:${p.color === '#a1a1a1' ? '#525252' : p.color}">${n}</div>
+            <div class="text-[11px] font-bold text-neutral-500">${unitWord}</div>
           </div>`;
       }).join('');
-      const foot = `<div style="display:grid;grid-template-columns:1fr 2.8rem 2.8rem 2.8rem;gap:4px" class="items-center text-xs pt-2">
-          <div class="font-black text-laperla-brown">المجموع</div>${cell(total.today, true)}${cell(total.d7, true)}${cell(total.d30, true)}</div>`;
-      return head + body + foot;
+      const unknown = counts.Unknown || 0;
+      return `<div class="grid grid-cols-2 gap-2">${cards}</div>
+        <div class="text-center text-sm font-black text-laperla-brown pt-3">المجموع: ${shownTotal} ${unitWord}</div>
+        ${unknown ? `<div class="text-center text-[11px] text-neutral-500 pt-1">و ${unknown} ${unitWord} قدام (قبل 16 ديسمبر) ما نعرفوش منين جاو</div>` : ''}`;
+    }
+
+    function renderAnalyticsView() {
+      document.querySelectorAll('#analytics-period-btns button').forEach(b => {
+        const on = b.dataset.period === analyticsPeriod;
+        b.className = 'py-2.5 rounded-xl text-sm font-black ' + (on ? 'gold-btn shadow-sm' : 'bg-white border border-neutral-300 text-neutral-700');
+      });
+      const ordersBox = document.getElementById('analytics-orders-list');
+      if (analyticsOrders) {
+        ordersBox.innerHTML = renderPlatformCards(analyticsOrders, analyticsPeriod, 'طلبية') +
+          `<p class="text-[11px] text-neutral-500 text-center pt-2">طلبياتك التجريبية من تيليفونك ما تتحسبش.</p>`;
+      }
+      const visitsBox = document.getElementById('analytics-visits-cards');
+      if (visitsBox && analyticsVisits) visitsBox.innerHTML = renderPlatformCards(analyticsVisits, analyticsPeriod, 'زائرة');
+    }
+
+    function setAnalyticsPeriod(p) {
+      analyticsPeriod = p;
+      renderAnalyticsView();
     }
 
     async function loadAnalyticsData() {
       const container = document.getElementById('analytics-sources-list');
       const ordersBox = document.getElementById('analytics-orders-list');
+      renderAnalyticsView();
       const since30 = new Date(Date.now() - 31 * 86400000).toISOString();
 
       // 1) الطلبيات: المنصة محفوظة مع كل طلبية (الطلبيات اللي تمسحت ما تتحسبش)
       try {
         const { data: ords, error: oErr } = await db.from('orders').select('created_at,source').gte('created_at', since30).limit(5000);
         if (oErr) throw oErr;
-        const rows = (ords || []).map(o => ({ t: new Date(o.created_at).getTime(), k: normalizePlatform(o.source) }));
-        const tests = rows.filter(r => r.k === 'Test').length;
-        ordersBox.innerHTML = renderPlatformTable(rows.filter(r => r.k !== 'Test'), 'الطلبيات') +
-          `<p class="text-[10px] text-neutral-500 pt-2 leading-relaxed">النسبة: من كل 100 طلبية في آخر 30 يوم، شحال جات من هاد المنصة.<br>الطلبيات التجريبية من تيليفونك ما تتحسبش هنا${tests ? ` (${tests} طلبية تجريبية)` : ''}.</p>`;
+        analyticsOrders = (ords || [])
+          .map(o => ({ t: new Date(o.created_at).getTime(), k: normalizePlatform(o.source) }))
+          .filter(r => r.k !== 'Test');
+        renderAnalyticsView();
       } catch (e) {
         ordersBox.innerHTML = `<p class="text-xs text-rose-500 text-center py-4">⚠️ ما قدرناش نجيبو الطلبيات، عاود اضغط «تحديث».</p>`;
       }
@@ -1850,10 +1870,9 @@
           return;
         }
 
-        const visitsTable = renderPlatformTable(
-          data.map(v => ({ t: new Date(v.created_at).getTime(), k: normalizePlatform(v.source || 'Direct') })),
-          'الزوار'
-        );
+        analyticsVisits = data
+          .map(v => ({ t: new Date(v.created_at).getTime(), k: normalizePlatform(v.source || 'Direct') }))
+          .filter(r => r.k !== 'Test');
 
         // مراحل الطلب اليوم: عدد الزائرات (بدون تكرار) اللي وصلو لكل مرحلة
         const todayVisitors = new Set(data.filter(v => new Date(v.created_at).getTime() >= startOfToday).map(v => v.session_id)).size;
@@ -1877,12 +1896,12 @@
         const funnelTop = Math.max(1, todayVisitors);
         const funnelHtml = `
           <details class="bg-neutral-50 border border-neutral-200 rounded-xl p-3">
-            <summary class="font-black text-neutral-900 text-xs cursor-pointer">🧭 اليوم: وين الزبونات يوقفو قبل ما يطلبو؟ (اضغط باش تشوف)</summary>
+            <summary class="font-black text-neutral-900 text-xs cursor-pointer">🧭 اليوم: وين الزبونات يوقفو قبل ما يطلبو؟</summary>
             <div class="space-y-2 pt-3">
             ${funnelSteps.map(([k, label, n]) => {
               const pct = Math.round((n / funnelTop) * 100);
               return `<div class="space-y-1">
-                <div class="flex justify-between text-[11px]"><span class="font-bold text-neutral-700">${label}</span><span class="font-mono font-extrabold">${n} (${pct}%)</span></div>
+                <div class="flex justify-between text-[11px]"><span class="font-bold text-neutral-700">${label}</span><span class="font-mono font-extrabold">${n}</span></div>
                 <div class="w-full bg-neutral-200 h-1.5 rounded-full overflow-hidden"><div class="bg-emerald-600 h-full rounded-full" style="width:${pct}%"></div></div>
               </div>`;
             }).join('')}
@@ -1890,9 +1909,9 @@
             </div>
           </details>`;
 
-        container.innerHTML = visitsTable +
-          `<p class="text-[10px] text-neutral-500 leading-relaxed">كل زائرة تتحسب مرة وحدة كي تدخل. تيليفونك ما يتحسبش.</p>` +
-          funnelHtml;
+        container.innerHTML = `<div class="text-xs font-black text-neutral-700">منين جاو الزوار (نفس المدة اللي اخترت فوق):</div>
+          <div id="analytics-visits-cards"></div>` + funnelHtml;
+        renderAnalyticsView();
       } catch (err) {
         container.innerHTML = `<p class="text-xs text-rose-500 text-center py-4">صرا مشكل في الحساب، عاود اضغط «تحديث».</p>`;
       }
