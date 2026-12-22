@@ -6,6 +6,35 @@
     };
     const db = supabase.createClient(CONFIG.SUPABASE_URL, CONFIG.SUPABASE_KEY);
 
+    /* ================= معرفة المنصة اللي جات منها الزائرة =================
+       الترتيب: utm_source (الإعلانات) ← تيك توك ← انستغرام ← فيسبوك ← قوقل.
+       انستغرام قبل فيسبوك: روابط انستغرام (البيو، الستوري) فيها حتى هي fbclid.
+       إذا المتصفح الداخلي تاع التطبيق ما بعثش منين جات، نعرفوها من اسم التطبيق (user agent). */
+    function detectVisitSource() {
+      const urlParams = new URLSearchParams(window.location.search);
+      const ref = (document.referrer || '').toLowerCase();
+      const ua = (navigator.userAgent || '').toLowerCase();
+      if (urlParams.get('utm_source')) return String(urlParams.get('utm_source')).slice(0, 40);
+      if (urlParams.get('ttclid') || ref.includes('tiktok.com') || ua.includes('musical_ly') || ua.includes('bytedancewebview')) return 'TikTok';
+      if (urlParams.get('igshid') || ref.includes('instagram.com') || ua.includes('instagram')) return 'Instagram';
+      if (urlParams.get('fbclid') || ref.includes('facebook.com') || ref.includes('fb.com') || ua.includes('fban') || ua.includes('fbav')) return 'Facebook';
+      if (urlParams.get('gclid') || ref.includes('google.')) return 'Google';
+      return 'Direct';
+    }
+
+    // المنصة اللي تتسجل مع الطلبية نفسها (تبان في الإحصائيات حتى لو سطر التتبع ما تبعثش)
+    function getOrderSource() {
+      try {
+        if (localStorage.getItem('laperla_is_admin') === '1') return 'Test'; // طلبيات تجريبية من جهاز المسير
+        let src = sessionStorage.getItem('laperla_src') || detectVisitSource();
+        if (src === 'Direct') {
+          const last = JSON.parse(localStorage.getItem('laperla_src_last') || 'null');
+          if (last && last.s && Date.now() - last.t < 7 * 24 * 60 * 60 * 1000) src = last.s;
+        }
+        return src;
+      } catch (e) { return 'Direct'; }
+    }
+
     /* ================= كود التتبع التلقائي وحماية التكرار ================= */
     (function trackStoreVisit() {
       try {
@@ -14,20 +43,10 @@
         const hasTrackedSession = sessionStorage.getItem('laperla_session_logged');
         if (hasTrackedSession) return;
 
-        const urlParams = new URLSearchParams(window.location.search);
-        const ref = document.referrer.toLowerCase();
-        let source = 'Direct';
-
-        if (urlParams.get('utm_source')) {
-          source = urlParams.get('utm_source');
-        } else if (urlParams.get('ttclid') || ref.includes('tiktok.com')) {
-          source = 'TikTok';
-        } else if (urlParams.get('fbclid') || ref.includes('facebook.com') || ref.includes('fb.com')) {
-          source = 'Facebook';
-        } else if (urlParams.get('igshid') || ref.includes('instagram.com')) {
-          source = 'Instagram';
-        } else if (urlParams.get('gclid') || ref.includes('google.')) {
-          source = 'Google';
+        const source = detectVisitSource();
+        // نحفظو آخر منصة معروفة (7 أيام) باش إذا رجعت الزبونة من بعد بلا رابط، الطلبية تتحسب للمنصة اللي جابتها
+        if (source !== 'Direct') {
+          try { localStorage.setItem('laperla_src_last', JSON.stringify({ s: source, t: Date.now() })); } catch (e) {}
         }
 
         let sessionId = localStorage.getItem('laperla_vid');
@@ -1341,6 +1360,7 @@
             itemsPrice,
             shippingCost,
             total: totalAmount,
+            source: getOrderSource(),
             website: document.getElementById('bot-trap-field')?.value || ''
           })
         });

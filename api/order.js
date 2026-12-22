@@ -33,6 +33,19 @@ function encodeOrderMetadataToAddress(baseAddress, meta) {
   return `${cleanBase}||META:${JSON.stringify(safeMeta)}`;
 }
 
+// المنصة اللي جات منها الزبونة: نحفظوها بأسماء ثابتة باش الإحصائيات تحسب صح
+function normalizeSource(v) {
+  const s = String(v == null ? '' : v).toLowerCase().trim();
+  if (!s) return null;
+  if (s === 'test') return 'Test';
+  if (s === 'direct') return 'Direct';
+  if (s === 'ig' || s.includes('instagram')) return 'Instagram';
+  if (s === 'fb' || s === 'an' || s === 'msg' || s.includes('facebook') || s.includes('messenger')) return 'Facebook';
+  if (s.includes('tiktok')) return 'TikTok';
+  if (s.includes('google')) return 'Google';
+  return 'Other';
+}
+
 function readBody(req) {
   if (req.body && typeof req.body === 'object') return Promise.resolve(req.body);
   if (typeof req.body === 'string') {
@@ -196,7 +209,8 @@ module.exports = async function handler(req, res) {
       shippingType,
       notes: ''
     }),
-    status: 'قيد الانتظار'
+    status: 'قيد الانتظار',
+    source: normalizeSource(b.source)
   };
 
   let saved = false;

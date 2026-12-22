@@ -1728,8 +1728,88 @@
       lucide.createIcons();
     }
 
+    // أسماء المنصات بالدارجة (fb و ig جايين من روابط الإعلانات utm_source)
+    const PLATFORMS = {
+      Facebook: { label: 'فيسبوك', icon: '🌐', color: '#155dfc' },
+      Instagram: { label: 'انستغرام', icon: '📷', color: '#e60076' },
+      TikTok: { label: 'تيك توك', icon: '🎵', color: '#171717' },
+      Google: { label: 'قوقل', icon: '🔎', color: '#fe9a00' },
+      Other: { label: 'منصات أخرى', icon: '➕', color: '#737373' },
+      Direct: { label: 'بلا منصة (رابط مباشر، واتساب…)', icon: '🔗', color: '#a1a1a1' },
+      Unknown: { label: 'ما نعرفوش (طلبيات قبل 16 ديسمبر)', icon: '❔', color: '#d4d4d4' }
+    };
+    const PLATFORM_ORDER = ['Facebook', 'Instagram', 'TikTok', 'Google', 'Other', 'Direct', 'Unknown'];
+    function normalizePlatform(src) {
+      const s = String(src == null ? '' : src).toLowerCase().trim();
+      if (!s) return 'Unknown';
+      if (s === 'test') return 'Test';
+      if (s === 'direct') return 'Direct';
+      if (s === 'ig' || s.includes('instagram')) return 'Instagram';
+      if (s === 'fb' || s === 'an' || s === 'msg' || s.includes('facebook') || s.includes('messenger')) return 'Facebook';
+      if (s.includes('tiktok')) return 'TikTok';
+      if (s.includes('google')) return 'Google';
+      return 'Other';
+    }
+
+    // جدول بسيط: المنصة | اليوم | 7 أيام | 30 يوم + النسبة (من آخر 30 يوم)
+    function renderPlatformTable(rows, unitWord) {
+      const now = new Date();
+      const startToday = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+      const start7 = startToday - 6 * 86400000;
+      const start30 = startToday - 29 * 86400000;
+      const counts = {};
+      rows.forEach(r => {
+        const t = r.t;
+        if (!(t >= start30)) return;
+        const k = r.k;
+        const c = counts[k] = counts[k] || { today: 0, d7: 0, d30: 0 };
+        c.d30++;
+        if (t >= start7) c.d7++;
+        if (t >= startToday) c.today++;
+      });
+      const keys = PLATFORM_ORDER.filter(k => counts[k] || k === 'Facebook' || k === 'Instagram');
+      const total = { today: 0, d7: 0, d30: 0 };
+      keys.forEach(k => { const c = counts[k] || {}; total.today += c.today || 0; total.d7 += c.d7 || 0; total.d30 += c.d30 || 0; });
+      const cell = (n, strong) => `<div class="text-center font-mono ${strong ? 'font-black text-neutral-900' : 'font-bold text-neutral-700'}">${n}</div>`;
+      const head = `<div style="display:grid;grid-template-columns:1fr 2.8rem 2.8rem 2.8rem;gap:4px" class="text-[10px] text-neutral-500 font-black pb-1 border-b border-neutral-100">
+          <div>المنصة</div><div class="text-center">اليوم</div><div class="text-center">7 أيام</div><div class="text-center">30 يوم</div></div>`;
+      const body = keys.map(k => {
+        const p = PLATFORMS[k]; const c = counts[k] || { today: 0, d7: 0, d30: 0 };
+        const pct = total.d30 > 0 ? Math.round((c.d30 / total.d30) * 100) : 0;
+        return `<div class="py-2 border-b border-neutral-100 space-y-1">
+            <div style="display:grid;grid-template-columns:1fr 2.8rem 2.8rem 2.8rem;gap:4px" class="items-center text-xs">
+              <div class="font-black text-neutral-900 leading-snug">${p.icon} ${p.label}</div>
+              ${cell(c.today, true)}${cell(c.d7)}${cell(c.d30)}
+            </div>
+            <div class="flex items-center gap-2">
+              <div class="flex-1 bg-neutral-100 h-1.5 rounded-full overflow-hidden"><div class="h-full rounded-full" style="width:${pct}%;background:${p.color}"></div></div>
+              <div class="text-[10px] font-bold text-neutral-600 text-left" style="width:6.5rem">${pct}% من ${unitWord}</div>
+            </div>
+          </div>`;
+      }).join('');
+      const foot = `<div style="display:grid;grid-template-columns:1fr 2.8rem 2.8rem 2.8rem;gap:4px" class="items-center text-xs pt-2">
+          <div class="font-black text-laperla-brown">المجموع</div>${cell(total.today, true)}${cell(total.d7, true)}${cell(total.d30, true)}</div>`;
+      return head + body + foot;
+    }
+
     async function loadAnalyticsData() {
       const container = document.getElementById('analytics-sources-list');
+      const ordersBox = document.getElementById('analytics-orders-list');
+      const since30 = new Date(Date.now() - 31 * 86400000).toISOString();
+
+      // 1) الطلبيات: المنصة محفوظة مع كل طلبية (الطلبيات اللي تمسحت ما تتحسبش)
+      try {
+        const { data: ords, error: oErr } = await db.from('orders').select('created_at,source').gte('created_at', since30).limit(5000);
+        if (oErr) throw oErr;
+        const rows = (ords || []).map(o => ({ t: new Date(o.created_at).getTime(), k: normalizePlatform(o.source) }));
+        const tests = rows.filter(r => r.k === 'Test').length;
+        ordersBox.innerHTML = renderPlatformTable(rows.filter(r => r.k !== 'Test'), 'الطلبيات') +
+          `<p class="text-[10px] text-neutral-500 pt-2 leading-relaxed">النسبة: من كل 100 طلبية في آخر 30 يوم، شحال جات من هاد المنصة.<br>الطلبيات التجريبية من تيليفونك ما تتحسبش هنا${tests ? ` (${tests} طلبية تجريبية)` : ''}.</p>`;
+      } catch (e) {
+        ordersBox.innerHTML = `<p class="text-xs text-rose-500 text-center py-4">⚠️ ما قدرناش نجيبو الطلبيات، عاود اضغط «تحديث».</p>`;
+      }
+
+      // 2) الزوار + مراحل الطلب
       try {
         // Supabase يرجّع 1000 سطر برك في كل طلب: نجيبو كامل السطور صفحة بصفحة
         let rawData = [], error = null;
@@ -1740,7 +1820,7 @@
           if (!res.data || res.data.length < 1000) break;
         }
         if (error || !rawData) {
-          container.innerHTML = `<p class="text-xs text-rose-500 text-center py-4">⚠️ تعذر جلب الإحصائيات، تأكد من إنشاء جدول store_visits في Supabase.</p>`;
+          container.innerHTML = `<p class="text-xs text-rose-500 text-center py-4">⚠️ ما قدرناش نجيبو الزوار، عاود اضغط «تحديث».</p>`;
           return;
         }
         // سطور 'step:...' هي مراحل الطلب، ماشي زيارات: نفصلوهم
@@ -1754,39 +1834,26 @@
         const startOfWeek = startOfToday - (6 * 24 * 60 * 60 * 1000);
 
         let countToday = 0, countYesterday = 0, countWeek = 0;
-        const countTotal = data.length;
-
-        // نعرضو غير فيسبوك وإنستغرام (fb تتجمع مع Facebook و ig مع Instagram)
-        const sourcesMap = {
-          'Facebook': { count: 0, label: 'فيسبوك', color: 'bg-blue-600', icon: '🌐' },
-          'Instagram': { count: 0, label: 'إنستغرام', color: 'bg-pink-600', icon: '📷' }
-        };
-        const normalizeSource = (src) => {
-          const s = String(src || '').toLowerCase().trim();
-          if (s === 'fb' || s === 'facebook' || s === 'facebook.com' || s === 'm.facebook.com') return 'Facebook';
-          if (s === 'ig' || s === 'instagram' || s === 'instagram.com') return 'Instagram';
-          return null;
-        };
-
         data.forEach(v => {
           const vTime = new Date(v.created_at).getTime();
           if (vTime >= startOfToday) countToday++;
           if (vTime >= startOfYesterday && vTime <= endOfYesterday) countYesterday++;
           if (vTime >= startOfWeek) countWeek++;
-          const srcKey = normalizeSource(v.source);
-          if (srcKey) sourcesMap[srcKey].count++;
         });
-
         document.getElementById('stat-visits-today').textContent = countToday;
         document.getElementById('stat-visits-yesterday').textContent = countYesterday;
         document.getElementById('stat-visits-week').textContent = countWeek;
-        document.getElementById('stat-visits-total').textContent = countTotal;
+        document.getElementById('stat-visits-total').textContent = data.length;
 
-        const sortedSources = Object.keys(sourcesMap).map(k => ({ key: k, ...sourcesMap[k] })).sort((a, b) => b.count - a.count);
-        if (countTotal === 0) {
-          container.innerHTML = `<p class="text-xs text-neutral-400 text-center py-6">لم يتم تسجيل أي زيارة حتى الآن.</p>`;
+        if (data.length === 0) {
+          container.innerHTML = `<p class="text-xs text-neutral-400 text-center py-6">مازال حتى زيارة.</p>`;
           return;
         }
+
+        const visitsTable = renderPlatformTable(
+          data.map(v => ({ t: new Date(v.created_at).getTime(), k: normalizePlatform(v.source || 'Direct') })),
+          'الزوار'
+        );
 
         // مراحل الطلب اليوم: عدد الزائرات (بدون تكرار) اللي وصلو لكل مرحلة
         const todayVisitors = new Set(data.filter(v => new Date(v.created_at).getTime() >= startOfToday).map(v => v.session_id)).size;
@@ -1800,7 +1867,7 @@
           ['visit', 'دخلو للموقع', todayVisitors],
           ['open', 'فتحو القطعة', (stepSessions.open || new Set()).size],
           ['formview', 'وصلو للاستمارة', (stepSessions.formview || new Set()).size],
-          ['size', 'بدّلو المقاس / اللون', (stepSessions.size || new Set()).size],
+          ['size', 'بدّلو المقاس ولا اللون', (stepSessions.size || new Set()).size],
           ['form', 'بداو يعمّرو الاستمارة', (stepSessions.form || new Set()).size],
           ['wilaya', 'اختارو الولاية', (stepSessions.wilaya || new Set()).size],
           ['btn', 'ضغطو على زر الطلب', (stepSessions.btn || new Set()).size],
@@ -1809,62 +1876,25 @@
         const stickyCount = (stepSessions.sticky || new Set()).size;
         const funnelTop = Math.max(1, todayVisitors);
         const funnelHtml = `
-          <div class="bg-white border border-neutral-200 p-3.5 rounded-xl space-y-2 mb-3">
-            <div class="font-black text-neutral-900 text-xs">🧭 مراحل الطلب اليوم (وين الزبونات يوقفو)</div>
+          <details class="bg-neutral-50 border border-neutral-200 rounded-xl p-3">
+            <summary class="font-black text-neutral-900 text-xs cursor-pointer">🧭 اليوم: وين الزبونات يوقفو قبل ما يطلبو؟ (اضغط باش تشوف)</summary>
+            <div class="space-y-2 pt-3">
             ${funnelSteps.map(([k, label, n]) => {
               const pct = Math.round((n / funnelTop) * 100);
               return `<div class="space-y-1">
                 <div class="flex justify-between text-[11px]"><span class="font-bold text-neutral-700">${label}</span><span class="font-mono font-extrabold">${n} (${pct}%)</span></div>
-                <div class="w-full bg-neutral-100 h-1.5 rounded-full overflow-hidden"><div class="bg-emerald-600 h-full rounded-full" style="width:${pct}%"></div></div>
+                <div class="w-full bg-neutral-200 h-1.5 rounded-full overflow-hidden"><div class="bg-emerald-600 h-full rounded-full" style="width:${pct}%"></div></div>
               </div>`;
             }).join('')}
-            <div class="text-[10px] text-neutral-500">الزر الثابت أسفل الشاشة استعملوه: ${stickyCount} زائرة</div>
-          </div>`;
-
-        // الطلبيات اللي تسجلت حسب المصدر (فيسبوك / إنستغرام): من مرحلة 'ok'
-        const okRows = stepRows.filter(v => v.page === 'step:ok');
-        const ordersBySrc = { Facebook: { today: 0, yesterday: 0, total: 0 }, Instagram: { today: 0, yesterday: 0, total: 0 } };
-        okRows.forEach(v => {
-          const k = normalizeSource(v.source);
-          if (!k) return;
-          const t = new Date(v.created_at).getTime();
-          ordersBySrc[k].total++;
-          if (t >= startOfYesterday && t <= endOfYesterday) ordersBySrc[k].yesterday++;
-          if (t >= startOfToday) ordersBySrc[k].today++;
-        });
-        const ordersCell = (n, lbl) => `<div class="flex-1 bg-white border border-neutral-200 rounded-lg py-2 text-center"><div class="font-mono font-black text-base text-neutral-900">${n}</div><div class="text-[10px] text-neutral-500 font-bold">${lbl}</div></div>`;
-        const ordersHtml = `
-          <div class="bg-white border border-neutral-200 p-3.5 rounded-xl space-y-3 mb-3">
-            <div class="font-black text-neutral-900 text-xs">🛍️ الطلبيات اللي دخلت من كل منصة</div>
-            ${[['Facebook', '🌐 فيسبوك'], ['Instagram', '📷 إنستغرام']].map(([k, label]) => `
-              <div class="space-y-1.5">
-                <div class="font-bold text-neutral-700 text-[11px]">${label}</div>
-                <div class="flex gap-2">
-                  ${ordersCell(ordersBySrc[k].today, 'اليوم')}
-                  ${ordersCell(ordersBySrc[k].yesterday, 'الأمس')}
-                  ${ordersCell(ordersBySrc[k].total, 'المجموع')}
-                </div>
-              </div>`).join('')}
-            <div class="text-[10px] text-neutral-500">الطلبيات التجريبية من تيليفونك ما تتحسبش هنا.</div>
-          </div>`;
-
-        const socialTotal = sortedSources.reduce((sum, s) => sum + s.count, 0);
-        container.innerHTML = ordersHtml + funnelHtml + sortedSources.map(s => {
-          const percent = socialTotal > 0 ? Math.round((s.count / socialTotal) * 100) : 0;
-          return `
-            <div class="bg-neutral-50 border border-neutral-200 p-3.5 rounded-xl space-y-2">
-              <div class="flex justify-between items-center text-xs">
-                <span class="font-black text-neutral-900 flex items-center gap-2"><span>${s.icon}</span><span>${s.label}</span></span>
-                <span class="font-extrabold text-neutral-700 font-mono">${s.count} زائر (${percent}%)</span>
-              </div>
-              <div class="w-full bg-neutral-200 h-2 rounded-full overflow-hidden">
-                <div class="${s.color} h-full rounded-full transition-all duration-500" style="width: ${percent}%;"></div>
-              </div>
+            <div class="text-[10px] text-neutral-500">الزر الثابت لتحت في الشاشة: ضغطو عليه ${stickyCount} زائرة</div>
             </div>
-          `;
-        }).join('');
+          </details>`;
+
+        container.innerHTML = visitsTable +
+          `<p class="text-[10px] text-neutral-500 leading-relaxed">كل زائرة تتحسب مرة وحدة كي تدخل. تيليفونك ما يتحسبش.</p>` +
+          funnelHtml;
       } catch (err) {
-        container.innerHTML = `<p class="text-xs text-rose-500 text-center py-4">حدث خطأ في تحميل البيانات.</p>`;
+        container.innerHTML = `<p class="text-xs text-rose-500 text-center py-4">صرا مشكل في الحساب، عاود اضغط «تحديث».</p>`;
       }
     }
 
