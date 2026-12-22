@@ -222,6 +222,10 @@ module.exports = async function handler(req, res) {
     if (!r.ok) {
       const errText = await r.text();
       // نفس الرقم عندو طلبية «قيد الانتظار» في آخر 24 ساعة: قاعدة البيانات ترفض (trigger orders_block_duplicate_phone)
+      // الرقم في قائمة «الأرقام الممنوعة»: ما تتسجلش، ما يروحش تيليغرام ولا البيكسل
+      if (errText.includes('blocked_phone')) {
+        return res.json({ ok: false, error: 'blocked' });
+      }
       if (errText.includes('duplicate_order')) {
         return res.json({ ok: false, error: 'duplicate' });
       }

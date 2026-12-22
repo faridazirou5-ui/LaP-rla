@@ -1366,6 +1366,13 @@
         });
         const out = await res.json().catch(() => ({}));
         apiOk = res.ok && out && out.ok === true;
+        if (out && out.error === 'blocked') {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = `<span>أطلبي الآن – الدفع عند الاستلام</span><i data-lucide="check-circle" class="w-5 h-5 shrink-0"></i>`;
+          lucide.createIcons();
+          alert('عذراً، ما قدرناش نسجلو الطلبية بهاذ الرقم. تواصلي معانا على الواتساب باش نعاونوك.');
+          return;
+        }
         if (out && out.error === 'duplicate') {
           // نفس الرقم عندو طلبية مسجلة ومازالت قيد الانتظار: ما نسجلوش طلبية ثانية
           trackStep('dup');

@@ -1188,6 +1188,47 @@
       renderOrdersInDashboard();
     }
 
+    // ===== الأرقام الممنوعة من الطلب =====
+    // نكتبو الرقم كيما يتسجل في الطلبيات: 0 + 9 أرقام (0796… / +213796… / 213 796… كلهم نفس الرقم)
+    function normalizeDzPhone(raw) {
+      let d = String(raw || '').replace(/[^0-9]/g, '');
+      if (d.startsWith('00213')) d = d.slice(5);
+      else if (d.startsWith('213')) d = d.slice(3);
+      if (d.length === 9 && /^[567]/.test(d)) d = '0' + d;
+      return /^0[567]\d{8}$/.test(d) ? d : null;
+    }
+    async function loadBlockedPhones() {
+      const list = document.getElementById('blocked-phones-list');
+      if (!list) return;
+      list.innerHTML = '<p class="text-[11px] text-neutral-400">جاري التحميل...</p>';
+      const { data, error } = await db.from('blocked_phones').select('phone,created_at').order('created_at', { ascending: false });
+      if (error) { list.innerHTML = '<p class="text-[11px]" style="color:#be123c">⚠️ ما قدرناش نجيبو القائمة، عاود افتحها.</p>'; return; }
+      if (!data || !data.length) { list.innerHTML = '<p class="text-[11px] text-neutral-500">حتى رقم ممنوع.</p>'; return; }
+      list.innerHTML = data.map(r => `
+        <div class="flex items-center justify-between bg-white border border-rose-200 rounded-lg px-3 py-2">
+          <span class="font-mono font-black text-sm" dir="ltr">${escHtml(r.phone)}</span>
+          <button type="button" onclick="removeBlockedPhone('${escAttr(r.phone)}')" class="text-xs font-black text-neutral-600 underline">نحيه من القائمة</button>
+        </div>`).join('');
+    }
+    async function addBlockedPhone() {
+      const input = document.getElementById('blocked-phone-input');
+      const phone = normalizeDzPhone(input && input.value);
+      if (!phone) { showAdminToast('⚠️ الرقم ماشي صحيح. اكتبو هكذا: 0796247206', false); return; }
+      const { error } = await db.from('blocked_phones').upsert([{ phone }], { onConflict: 'phone' });
+      if (error) { showAdminToast('⚠️ ما تحفظش. عاود جرب.', false); return; }
+      const check = await db.from('blocked_phones').select('phone').eq('phone', phone);
+      if (check.error || !check.data || !check.data.length) { showAdminToast('⚠️ ما تحفظش. عاود جرب.', false); return; }
+      if (input) input.value = '';
+      showAdminToast(`✅ الرقم ${phone} ولا ممنوع`);
+      loadBlockedPhones();
+    }
+    async function removeBlockedPhone(phone) {
+      const { error } = await db.from('blocked_phones').delete().eq('phone', phone);
+      if (error) { showAdminToast('⚠️ ما تنحاش. عاود جرب.', false); return; }
+      showAdminToast(`✅ الرقم ${phone} يقدر يطلب من جديد`);
+      loadBlockedPhones();
+    }
+
     // ===== التعديلات اللي مازال ما تحفظوش في قاعدة البيانات =====
     // كل تبديل (الحالة ولا تعديل الطلبية) يتبعث دغيا. إذا ما تحفظش يبقى هنا حتى يتحفظ،
     // وزر «💾 حفظ كل التعديلات» يعاود يبعثهم ويتأكد من قاعدة البيانات.
