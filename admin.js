@@ -1188,7 +1188,24 @@
       renderOrdersInDashboard();
     }
 
+    // الطلبيات اللي تحذفت من هاذ الجهاز: ما يرجعوش للقائمة حتى لو تحديث قديم وصل من بعد الحذف
+    let ordersLoadSeq = 0;
+    const DELETED_ORDERS_KEY = 'laperla_deleted_orders';
+    function getDeletedOrderKeys() {
+      try { return new Set(JSON.parse(localStorage.getItem(DELETED_ORDERS_KEY) || '[]')); } catch (e) { return new Set(); }
+    }
+    function rememberDeletedOrder(order, orderId) {
+      const keys = Array.from(getDeletedOrderKeys());
+      if (order && order.supabaseId) keys.push('sid:' + order.supabaseId);
+      keys.push('num:' + orderId);
+      try { localStorage.setItem(DELETED_ORDERS_KEY, JSON.stringify(keys.slice(-500))); } catch (e) {}
+    }
+    function isDeletedOrder(o, keys) {
+      return (o.supabaseId && keys.has('sid:' + o.supabaseId)) || (o.id && keys.has('num:' + o.id));
+    }
+
     async function loadOrders() {
+      const mySeq = ++ordersLoadSeq;
       const localOrders = JSON.parse(localStorage.getItem('laperla_orders') || '[]').map(o => ({
         ...o,
         createdAt: o.createdAt || parseOrderTimestamp(o.date)
@@ -1240,16 +1257,21 @@
             };
           });
 
+          // تحديث قديم (بدا قبل حذف ولا تحديث آخر): ما نطبقوهش باش ما ترجعش طلبية محذوفة
+          if (mySeq !== ordersLoadSeq) return;
+          const deletedKeys = getDeletedOrderKeys();
           const supaIds = new Set(mappedSupabase.map(s => s.id));
-          const onlyLocal = localOrders.filter(lo => lo.id && !supaIds.has(lo.id) && !lo.fromSupabase);
-          allOrdersList = [...mappedSupabase, ...onlyLocal].sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+          const onlyLocal = localOrders.filter(lo => lo.id && !supaIds.has(lo.id) && !lo.fromSupabase && !isDeletedOrder(lo, deletedKeys));
+          allOrdersList = [...mappedSupabase.filter(o => !isDeletedOrder(o, deletedKeys)), ...onlyLocal].sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
           localStorage.setItem('laperla_orders', JSON.stringify(allOrdersList));
           renderOrdersInDashboard();
           return;
         }
       } catch (e) {}
 
-      allOrdersList = localOrders.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+      if (mySeq !== ordersLoadSeq) return;
+      const deletedKeysLocal = getDeletedOrderKeys();
+      allOrdersList = localOrders.filter(o => !isDeletedOrder(o, deletedKeysLocal)).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
       renderOrdersInDashboard();
     }
 
@@ -1675,17 +1697,70 @@
       renderOrdersInDashboard();
     }
 
+    // نافذة تأكيد واضحة بالدارجة (بلاصة نافذة المتصفح الصغيرة)
+    function askConfirmDelete(order) {
+      return new Promise(resolve => {
+        const wrap = document.createElement('div');
+        wrap.setAttribute('style', 'position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:16px');
+        const who = order ? `${escHtml(order.customerName || '')} – ${escHtml(order.id || '')}` : '';
+        wrap.innerHTML = `
+          <div dir="rtl" style="background:#fff;border-radius:18px;max-width:360px;width:100%;padding:20px;text-align:center;box-shadow:0 20px 40px rgba(0,0,0,.25)">
+            <div style="font-size:34px">🗑️</div>
+            <div style="font-weight:900;font-size:17px;margin-top:6px;color:#171717">نحذفو هاذ الطلبية نهائياً؟</div>
+            <div style="font-size:13px;color:#525252;margin-top:6px">${who}</div>
+            <div style="font-size:12px;color:#737373;margin-top:6px">ما تقدرش ترجعها من بعد.</div>
+            <button type="button" data-a="yes" style="display:block;width:100%;margin-top:16px;padding:12px;border-radius:12px;background:#e11d48;color:#fff;font-weight:900;font-size:15px">إيه، احذفها نهائياً</button>
+            <button type="button" data-a="no" style="display:block;width:100%;margin-top:8px;padding:12px;border-radius:12px;background:#f5f5f5;color:#262626;font-weight:900;font-size:15px;border:1px solid #d4d4d4">لا، رجّع</button>
+          </div>`;
+        const done = (v) => { wrap.remove(); resolve(v); };
+        wrap.addEventListener('click', (ev) => {
+          const a = ev.target.closest && ev.target.closest('[data-a]');
+          if (a) done(a.dataset.a === 'yes');
+          else if (ev.target === wrap) done(false);
+        });
+        document.body.appendChild(wrap);
+      });
+    }
+
+    function showAdminToast(text, ok = true) {
+      const t = document.createElement('div');
+      t.setAttribute('dir', 'rtl');
+      t.setAttribute('style', `position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:95;padding:12px 18px;border-radius:12px;font-weight:900;font-size:14px;color:#fff;background:${ok ? '#047857' : '#e11d48'};box-shadow:0 10px 25px rgba(0,0,0,.2);max-width:90vw;text-align:center`);
+      t.textContent = text;
+      document.body.appendChild(t);
+      setTimeout(() => t.remove(), ok ? 2500 : 5000);
+    }
+
     async function deleteSingleOrder(orderId) {
-      if (confirm('هل ترغبين في حذف هذه الطلبية نهائياً من قاعدة البيانات والسيرفر؟')) {
-        const target = allOrdersList.find(o => o.id === orderId);
-        try {
-          if (target && target.supabaseId) await db.from('orders').delete().eq('id', target.supabaseId);
-          else await db.from('orders').delete().eq('order_number', orderId);
-        } catch (err) {}
-        allOrdersList = allOrdersList.filter(o => o.id !== orderId);
-        localStorage.setItem('laperla_orders', JSON.stringify(allOrdersList));
-        renderOrdersInDashboard();
+      const target = allOrdersList.find(o => o.id === orderId);
+      if (!(await askConfirmDelete(target))) return;
+
+      // نحذفو من Supabase ونتأكدو بلي راحت فعلاً
+      let deleted = false;
+      try {
+        const q = target && target.supabaseId
+          ? db.from('orders').delete().eq('id', target.supabaseId)
+          : db.from('orders').delete().eq('order_number', orderId);
+        const { error } = await q;
+        if (!error) {
+          const check = target && target.supabaseId
+            ? await db.from('orders').select('id').eq('id', target.supabaseId)
+            : await db.from('orders').select('id').eq('order_number', orderId);
+          deleted = !check.error && Array.isArray(check.data) && check.data.length === 0;
+        }
+      } catch (err) {}
+
+      if (!deleted) {
+        showAdminToast('⚠️ ما تحذفتش. عاود ادخل للوحة وجرب مرة أخرى.', false);
+        return;
       }
+
+      rememberDeletedOrder(target, orderId);
+      ordersLoadSeq++; // أي تحديث بدا قبل الحذف ما يتطبقش
+      allOrdersList = allOrdersList.filter(o => o.id !== orderId);
+      localStorage.setItem('laperla_orders', JSON.stringify(allOrdersList));
+      renderOrdersInDashboard();
+      showAdminToast('✅ تحذفت نهائياً');
     }
 
     async function clearAllOrders() {
