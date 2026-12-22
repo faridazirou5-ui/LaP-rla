@@ -1,6 +1,7 @@
 {
-  "name": "la Pérla | Maison de Couture",
-  "short_name": "la Pérla",
+  "id": "/",
+  "name": "la Pérla – المتجر",
+  "short_name": "La Pérla",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
@@ -9,12 +10,12 @@
   "orientation": "portrait",
   "icons": [
     {
-      "src": "file_0000000076d88210a183a9bcb172509b.png",
+      "src": "/img/icon-boutique-192.png",
       "sizes": "192x192",
       "type": "image/png"
     },
     {
-      "src": "file_0000000076d88210a183a9bcb172509b.png",
+      "src": "/img/icon-boutique-512.png",
       "sizes": "512x512",
       "type": "image/png"
     }
