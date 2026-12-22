@@ -1188,6 +1188,82 @@
       renderOrdersInDashboard();
     }
 
+    // ===== التعديلات اللي مازال ما تحفظوش في قاعدة البيانات =====
+    // كل تبديل (الحالة ولا تعديل الطلبية) يتبعث دغيا. إذا ما تحفظش يبقى هنا حتى يتحفظ،
+    // وزر «💾 حفظ كل التعديلات» يعاود يبعثهم ويتأكد من قاعدة البيانات.
+    const PENDING_WRITES_KEY = 'laperla_pending_order_writes';
+    function getPendingWrites() {
+      try { return JSON.parse(localStorage.getItem(PENDING_WRITES_KEY) || '{}') || {}; } catch (e) { return {}; }
+    }
+    function setPendingWrites(obj) {
+      try { localStorage.setItem(PENDING_WRITES_KEY, JSON.stringify(obj)); } catch (e) {}
+      updateSaveIndicator();
+    }
+    function queueOrderWrite(order, orderId, payload, localFields) {
+      const all = getPendingWrites();
+      const prev = all[orderId] || {};
+      all[orderId] = {
+        sid: (order && order.supabaseId) || prev.sid || null,
+        payload: { ...(prev.payload || {}), ...payload },
+        local: { ...(prev.local || {}), ...(localFields || {}) }
+      };
+      setPendingWrites(all);
+    }
+    async function pushOrderWrite(orderId) {
+      const all = getPendingWrites();
+      const entry = all[orderId];
+      if (!entry) return true;
+      try {
+        const q = entry.sid
+          ? db.from('orders').update(entry.payload).eq('id', entry.sid).select('id')
+          : db.from('orders').update(entry.payload).eq('order_number', orderId).select('id');
+        const { data, error } = await q;
+        if (error || !Array.isArray(data) || data.length === 0) return false;
+      } catch (e) { return false; }
+      const now = getPendingWrites();
+      if (now[orderId] && JSON.stringify(now[orderId].payload) === JSON.stringify(entry.payload)) {
+        delete now[orderId];
+        setPendingWrites(now);
+      }
+      return true;
+    }
+    function updateSaveIndicator() {
+      const el = document.getElementById('orders-save-indicator');
+      if (!el) return;
+      const n = Object.keys(getPendingWrites()).length;
+      el.textContent = n ? `⏳ ${n} تعديلات ما تحفظوش` : '✅ كلشي محفوظ';
+      el.style.color = n ? '#b45309' : '#047857';
+    }
+    async function saveAllOrderChanges() {
+      const btn = document.getElementById('btn-save-all-orders');
+      if (btn) { btn.disabled = true; btn.dataset.label = btn.dataset.label || btn.innerHTML; btn.textContent = 'جاري الحفظ...'; }
+      const ids = Object.keys(getPendingWrites());
+      let failed = 0;
+      for (const id of ids) { if (!(await pushOrderWrite(id))) failed++; }
+      await loadOrders();
+      // نتأكدو من قاعدة البيانات بلي الحالة تاع كل طلبية هي اللي تشوفها
+      let mismatch = 0;
+      try {
+        const { data, error } = await db.from('orders').select('id,status');
+        if (error) throw error;
+        const byId = new Map((data || []).map(r => [r.id, r.status]));
+        const stillPending = getPendingWrites();
+        allOrdersList.forEach(o => {
+          if (!stillPending[o.id] && o.supabaseId && byId.has(o.supabaseId) && byId.get(o.supabaseId) !== o.status) mismatch++;
+        });
+      } catch (e) { failed = failed || 1; }
+      if (btn) { btn.disabled = false; btn.innerHTML = btn.dataset.label; if (window.lucide) lucide.createIcons(); }
+      updateSaveIndicator();
+      if (failed || mismatch) {
+        showAdminToast(`⚠️ ${failed + mismatch} تعديلات ما تحفظوش. تأكد من الإنترنت وعاود اضغط «حفظ كل التعديلات».`, false);
+      } else {
+        showAdminToast('✅ كل التعديلات محفوظة في قاعدة البيانات');
+      }
+    }
+    window.addEventListener('beforeunload', (e) => {
+      if (Object.keys(getPendingWrites()).length) { e.preventDefault(); e.returnValue = ''; }
+    });
+
     // الطلبيات اللي تحذفت من هاذ الجهاز: ما يرجعوش للقائمة حتى لو تحديث قديم وصل من بعد الحذف
     let ordersLoadSeq = 0;
     const DELETED_ORDERS_KEY = 'laperla_deleted_orders';
@@ -1259,6 +1335,15 @@
 
           // تحديث قديم (بدا قبل حذف ولا تحديث آخر): ما نطبقوهش باش ما ترجعش طلبية محذوفة
           if (mySeq !== ordersLoadSeq) return;
+          // التعديلات اللي مازال ما تحفظوش: نوريوها كيما بدلتها (ما ترجعش للقديم)
+          const pendingAll = getPendingWrites();
+          let pendingChanged = false;
+          Object.keys(pendingAll).forEach(pid => {
+            const m = mappedSupabase.find(o => o.id === pid || (pendingAll[pid].sid && o.supabaseId === pendingAll[pid].sid));
+            if (m) Object.assign(m, pendingAll[pid].local || {});
+            else { delete pendingAll[pid]; pendingChanged = true; } // الطلبية ما بقاتش في قاعدة البيانات
+          });
+          if (pendingChanged) setPendingWrites(pendingAll);
           const deletedKeys = getDeletedOrderKeys();
           const supaIds = new Set(mappedSupabase.map(s => s.id));
           const onlyLocal = localOrders.filter(lo => lo.id && !supaIds.has(lo.id) && !lo.fromSupabase && !isDeletedOrder(lo, deletedKeys));
@@ -1321,6 +1406,7 @@
     }
 
     function renderOrdersInDashboard() {
+      updateSaveIndicator();
       const sourceOrders = (allOrdersList && allOrdersList.length > 0)
         ? allOrdersList
         : JSON.parse(localStorage.getItem('laperla_orders') || '[]').map(o => ({ ...o, createdAt: o.createdAt || parseOrderTimestamp(o.date) }));
@@ -1430,15 +1516,11 @@
       if (idx === -1) return;
       allOrdersList[idx].status = newStatus;
       localStorage.setItem('laperla_orders', JSON.stringify(allOrdersList));
+      queueOrderWrite(allOrdersList[idx], orderId, { status: newStatus }, { status: newStatus });
       renderOrdersInDashboard();
-      try {
-        const target = allOrdersList[idx];
-        const query = target.supabaseId
-          ? db.from('orders').update({ status: newStatus }).eq('id', target.supabaseId)
-          : db.from('orders').update({ status: newStatus }).eq('order_number', orderId);
-        const { error } = await query;
-        if (error) console.error('Supabase status update error:', error);
-      } catch (err) {}
+      if (!(await pushOrderWrite(orderId))) {
+        showAdminToast('⚠️ الحالة ما تحفظتش. اضغط «💾 حفظ كل التعديلات».', false);
+      }
     }
 
     // ===== تصدير الطلبيات المؤكدة لملف إكسل بنموذج استيراد ECOM Delivery =====
@@ -1671,12 +1753,14 @@
 
       try {
         let supaError = null;
-        if (existing.supabaseId) {
-          const { error } = await db.from('orders').update(supabasePayload).eq('id', existing.supabaseId);
-          supaError = error;
-        } else if (existing.fromSupabase) {
-          const { error } = await db.from('orders').update(supabasePayload).eq('order_number', orderId);
-          supaError = error;
+        if (existing.supabaseId || existing.fromSupabase) {
+          const localFields = {
+            customerName: newName, phone: newPhone, wilaya: newWilaya, wilayaCode: updatedOrder.wilayaCode,
+            commune: newCommune, product: newProduct, color: newColor, size: newSize, total: newTotal,
+            shippingType: newShipping, status: newStatus, notes: newNotes
+          };
+          queueOrderWrite(existing, orderId, supabasePayload, localFields);
+          if (!(await pushOrderWrite(orderId))) supaError = 'not_saved';
         } else {
           const { error } = await db.from('orders').insert([{ order_number: orderId, ...supabasePayload }]);
           supaError = error;
@@ -1684,7 +1768,7 @@
         }
         if (supaError) {
           console.error('Supabase order update error:', supaError);
-          alert('⚠️ تم الحفظ محلياً، لكن تعذر التحديث على سيرفر Supabase.');
+          showAdminToast('⚠️ التعديل ما تحفظش في قاعدة البيانات. اضغط «💾 حفظ كل التعديلات».', false);
         }
       } catch (err) { console.error(err); }
 

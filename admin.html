@@ -651,6 +651,10 @@
                   <i data-lucide="clock" class="w-3.5 h-3.5"></i>
                   <span id="orders-sort-label">الترتيب: الأحدث ساعة ودقيقة</span>
                 </button>
+                <button onclick="saveAllOrderChanges()" id="btn-save-all-orders" style="background:#047857;color:#fff" class="px-4 py-2 rounded-xl text-sm font-black flex items-center gap-1.5 shadow">
+                  💾 حفظ كل التعديلات
+                </button>
+                <span id="orders-save-indicator" class="text-xs font-black" style="color:#047857">✅ كلشي محفوظ</span>
                 <button onclick="loadOrders()" class="bg-neutral-100 hover:bg-neutral-200 text-neutral-800 px-3 py-1.5 rounded-lg text-xs font-extrabold flex items-center gap-1">
                   <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i> تحديث السجل
                 </button>
@@ -1002,6 +1006,6 @@
   </footer>
 
   <!-- سكريبت العمليات والإحصائيات المكتمل -->
-  <script defer src="/admin.js?v=20261222c"></script>
+  <script defer src="/admin.js?v=20261222d"></script>
 </body>
 </html>
