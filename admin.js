@@ -185,8 +185,7 @@
       // الدخول للإدارة يتأكد منو Supabase Auth (ماشي رمز مكتوب في الصفحة)
       try {
         const { data } = await db.auth.getSession();
-        const email = data?.session?.user?.email || '';
-        if (email.toLowerCase() === CONFIG.ADMIN_EMAIL.toLowerCase()) {
+        if (data?.session && await resolveStoreRole()) {
           isAdminLoggedIn = true;
           try { localStorage.setItem('laperla_is_admin', '1'); } catch (e) {} // جهاز المسير: ما يتحسبش في الإحصائيات
           document.getElementById('admin-floating-switch').classList.remove('hidden');
@@ -1370,6 +1369,7 @@
               quantity: parseInt(o.quantity, 10) || localMatch?.quantity || 1,
               status: o.status || localMatch?.status || 'قيد الانتظار',
               notes: meta?.notes !== undefined ? meta.notes : (localMatch?.notes || ''),
+              confirmedBy: o.confirmed_by || '',
               fromSupabase: true
             };
           });
@@ -1515,6 +1515,7 @@
           </td>
           <td class="p-4">
             <span class="block font-black text-neutral-900">${escHtml(o.customerName)}</span>
+            ${o.confirmedBy ? `<span class="block mt-1 text-[10px] text-emerald-700 font-bold">✔️ أكّدها: ${escHtml(o.confirmedBy)}</span>` : ''}
             ${o.notes ? `<span class="inline-block mt-1 bg-amber-50 border border-amber-200 text-amber-800 text-[10px] px-2 py-0.5 rounded-md">📝 ${escHtml(o.notes)}</span>` : ''}
           </td>
           <td class="p-4">
@@ -1544,7 +1545,7 @@
           <td class="p-4">
             <div class="flex items-center gap-1.5">
               <button onclick="openEditOrderModal('${escAttr(o.id)}')" class="bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 px-2.5 py-1.5 rounded-lg text-[11px] font-black flex items-center gap-1 transition" title="تعديل الطلبية"><i data-lucide="edit-3" class="w-3.5 h-3.5"></i> تعديل</button>
-              <button onclick="deleteSingleOrder('${escAttr(o.id)}')" class="text-rose-600 hover:text-rose-800 p-1.5 rounded-lg hover:bg-rose-50 transition" title="حذف نهائي من السيرفر"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+              <button onclick="deleteSingleOrder('${escAttr(o.id)}')" class="admin-only text-rose-600 hover:text-rose-800 p-1.5 rounded-lg hover:bg-rose-50 transition" title="حذف نهائي من السيرفر"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
             </div>
           </td>
         </tr>
@@ -1857,6 +1858,7 @@
     }
 
     async function deleteSingleOrder(orderId) {
+      if (storeRole !== 'admin') return;
       const target = allOrdersList.find(o => o.id === orderId);
       if (!(await askConfirmDelete(target))) return;
 
@@ -1889,6 +1891,7 @@
     }
 
     async function clearAllOrders() {
+      if (storeRole !== 'admin') return;
       if (confirm('هل أنت متأكد من مسح جميع الطلبيات المسجلة نهائياً من السيرفر السحابي؟')) {
         try { await db.from('orders').delete().gt('created_at', '1970-01-01'); } catch (err) {}
         allOrdersList = [];
@@ -2029,7 +2032,8 @@
         ordersBox.innerHTML = `<p class="text-xs text-rose-500 text-center py-4">⚠️ ما قدرناش نجيبو الطلبيات، عاود اضغط «تحديث».</p>`;
       }
 
-      // 2) الزوار + مراحل الطلب
+      // 2) الزوار + مراحل الطلب (للمدير برك)
+      if (storeRole !== 'admin') return;
       try {
         // Supabase يرجّع 1000 سطر برك في كل طلب: نجيبو كامل السطور صفحة بصفحة
         let rawData = [], error = null;
@@ -2503,7 +2507,7 @@
             <button onclick="copyProductAdLink('${p.id}')" class="w-full bg-laperla-silk border border-laperla-gold hover:bg-laperla-cream text-laperla-brown py-1.5 px-2 rounded-lg text-[11px] font-black flex items-center justify-center gap-1.5 transition">
               <i data-lucide="link" class="w-3.5 h-3.5 text-laperla-goldDark"></i> نسخ رابط الإعلان لـ Meta Ads
             </button>
-            <div class="flex gap-2">
+            <div class="admin-only flex gap-2">
               <button onclick="editProduct('${p.id}')" class="flex-1 text-emerald-700 hover:text-emerald-900 font-extrabold flex items-center justify-center gap-1 bg-emerald-50 py-1.5 rounded-lg text-xs"><i data-lucide="edit-3" class="w-3.5 h-3.5"></i> تعديل</button>
               <button onclick="deleteProduct('${p.id}')" class="flex-1 text-rose-600 hover:text-rose-800 font-extrabold flex items-center justify-center gap-1 bg-rose-50 py-1.5 rounded-lg text-xs"><i data-lucide="trash" class="w-3.5 h-3.5"></i> حذف</button>
             </div>
@@ -2514,6 +2518,7 @@
     }
 
     async function deleteProduct(id) {
+      if (storeRole !== 'admin') return;
       if (confirm('هل ترغب في إزالة هذه القطعة نهائياً من المتجر السحابي؟')) {
         try { await db.from('products').delete().eq('id', id); } catch (e) {}
         await loadLiveProducts();
@@ -2522,7 +2527,7 @@
 
     function openAdminModal() {
       const emailEl = document.getElementById('admin-email');
-      if (emailEl && !emailEl.value) emailEl.value = CONFIG.ADMIN_EMAIL;
+      if (emailEl && !emailEl.value) { try { emailEl.value = localStorage.getItem('laperla_login_email') || ''; } catch (e) {} }
       document.getElementById('admin-login-modal').classList.remove('hidden');
       document.getElementById('secret-pin').focus();
     }
@@ -2539,12 +2544,13 @@
       const errEl = document.getElementById('pin-error');
       errEl.classList.add('hidden');
       const { data, error } = await db.auth.signInWithPassword({ email, password });
-      if (error || !data?.session || email.toLowerCase() !== CONFIG.ADMIN_EMAIL.toLowerCase()) {
+      if (error || !data?.session || !(await resolveStoreRole())) {
         if (data?.session) await db.auth.signOut();
         errEl.classList.remove('hidden');
         return;
       }
       document.getElementById('secret-pin').value = '';
+      try { localStorage.setItem('laperla_login_email', email); } catch (e) {}
       isAdminLoggedIn = true;
           try { localStorage.setItem('laperla_is_admin', '1'); } catch (e) {} // جهاز المسير: ما يتحسبش في الإحصائيات
       closeAdminModal();
@@ -2565,6 +2571,97 @@
       lucide.createIcons();
     }
 
+    /* ================= الأدوار: المدير (فريد) والمسيّرين ================= */
+    let storeRole = null;
+    async function resolveStoreRole() {
+      storeRole = null;
+      try {
+        const { data, error } = await db.rpc('my_store_role');
+        let role = !error && data ? data.role : null;
+        if (error) {
+          // احتياط: إلا ما خدمتش الدالة، المدير يدخل بالإيميل تاعو كيما قبل
+          const { data: u } = await db.auth.getUser();
+          if ((u?.user?.email || '').toLowerCase() === CONFIG.ADMIN_EMAIL.toLowerCase()) role = 'admin';
+        }
+        if (role !== 'admin' && role !== 'manager') return false;
+        storeRole = role;
+        document.body.classList.toggle('role-manager', role === 'manager');
+        const nameEl = document.getElementById('admin-welcome-name');
+        if (nameEl) nameEl.textContent = role === 'manager' ? ((data && data.name) || 'المسيّر') : 'فريد';
+        return true;
+      } catch (e) { return false; }
+    }
+
+    function renderShippingRatesView() {
+      const box = document.getElementById('shipping-rates-view');
+      if (!box) return;
+      box.innerHTML = wilayasList.map(w => {
+        const r = shippingRatesByWilaya[w.code];
+        if (!r) return '';
+        return `<div class="bg-white border border-sky-100 rounded-lg px-2 py-1.5"><span class="font-black text-neutral-800">${escHtml(w.code)} ${escHtml(w.name)}</span><br><span class="text-neutral-600">🏠 ${Number(r.home).toLocaleString('ar-DZ')} دج • 🏢 ${Number(r.desk).toLocaleString('ar-DZ')} دج</span></div>`;
+      }).join('');
+    }
+
+    const STAFF_ERRORS = {
+      not_allowed: 'هذي للمدير برك.', name_required: 'اكتب اسم المسيّر.', bad_email: 'الإيميل ماشي صحيح.',
+      password_short: 'كلمة السر لازم 8 حروف ولا أكثر.', email_exists: 'هذا الإيميل عندو حساب من قبل.', not_found: 'ما لقيناش هذا المسيّر.'
+    };
+    function staffErr(error) {
+      const msg = String(error?.message || '');
+      const key = Object.keys(STAFF_ERRORS).find(k => msg.includes(k));
+      return key ? STAFF_ERRORS[key] : 'صرا مشكل، عاود.';
+    }
+
+    async function loadStaffList() {
+      const list = document.getElementById('staff-list');
+      if (!list || storeRole !== 'admin') return;
+      list.innerHTML = '<p class="text-[11px] text-neutral-400">جاري التحميل...</p>';
+      const { data, error } = await db.from('store_staff').select('id,name,email,active,created_at').order('created_at', { ascending: true });
+      if (error) { list.innerHTML = '<p class="text-[11px] text-rose-600">ما قدرناش نجيبو المسيّرين، عاود.</p>'; return; }
+      if (!data.length) { list.innerHTML = '<p class="text-[11px] text-neutral-500">مازال ما زدت حتى مسيّر.</p>'; return; }
+      list.innerHTML = data.map(m => `
+        <div class="bg-white border border-indigo-100 rounded-xl p-2.5 flex flex-wrap items-center gap-2 text-xs">
+          <span class="font-black text-neutral-900">${escHtml(m.name)}</span>
+          <span class="text-neutral-500 font-mono" dir="ltr">${escHtml(m.email)}</span>
+          <span class="px-2 py-0.5 rounded-md font-black ${m.active ? 'bg-emerald-100 text-emerald-800' : 'bg-neutral-200 text-neutral-600'}">${m.active ? '🟢 يخدم' : '⏸️ موقّف'}</span>
+          <span class="flex-1"></span>
+          <button type="button" onclick="setStaffActive('${escAttr(m.id)}', ${m.active ? 'false' : 'true'})" class="px-2.5 py-1 rounded-lg font-black ${m.active ? 'bg-rose-50 text-rose-700 border border-rose-200' : 'bg-emerald-50 text-emerald-700 border border-emerald-200'}">${m.active ? 'وقّفو' : 'رجّعو يخدم'}</button>
+          <button type="button" onclick="resetStaffPassword('${escAttr(m.id)}')" class="px-2.5 py-1 rounded-lg font-black bg-indigo-50 text-indigo-700 border border-indigo-200">🔑 كلمة سر جديدة</button>
+        </div>`).join('');
+    }
+
+    async function addStaffMember() {
+      if (storeRole !== 'admin') return;
+      const name = document.getElementById('staff-name-input').value.trim();
+      const email = document.getElementById('staff-email-input').value.trim();
+      const pass = document.getElementById('staff-pass-input').value;
+      const { error } = await db.rpc('staff_create', { p_name: name, p_email: email, p_password: pass });
+      if (error) { showAdminToast('⚠️ ' + staffErr(error), false); return; }
+      document.getElementById('staff-name-input').value = '';
+      document.getElementById('staff-email-input').value = '';
+      document.getElementById('staff-pass-input').value = '';
+      showAdminToast('✅ تزاد ' + name + '. يدخل من نفس الصفحة بالإيميل وكلمة السر تاعو.');
+      loadStaffList();
+    }
+
+    async function setStaffActive(id, active) {
+      if (storeRole !== 'admin') return;
+      if (!active && !confirm('توقّف هذا المسيّر؟ ما يقدرش يدخل حتى ترجعو.')) return;
+      const { error } = await db.rpc('staff_set_active', { p_staff_id: id, p_active: active });
+      if (error) { showAdminToast('⚠️ ' + staffErr(error), false); return; }
+      showAdminToast(active ? '✅ رجع يخدم' : '✅ توقّف، ما يقدرش يدخل');
+      loadStaffList();
+    }
+
+    async function resetStaffPassword(id) {
+      if (storeRole !== 'admin') return;
+      const pass = prompt('كلمة السر الجديدة تاع المسيّر (8 حروف ولا أكثر):');
+      if (!pass) return;
+      const { error } = await db.rpc('staff_set_password', { p_staff_id: id, p_password: pass });
+      if (error) { showAdminToast('⚠️ ' + staffErr(error), false); return; }
+      showAdminToast('✅ كلمة السر تبدّلت');
+    }
+
     function switchToAdminDashboard() {
       document.getElementById('storefront-view').classList.add('hidden');
       document.getElementById('admin-dashboard-view').classList.remove('hidden');
@@ -2580,6 +2677,7 @@
 
     async function logoutAdmin() {
       isAdminLoggedIn = false;
+      if (storeRole === 'manager') { try { localStorage.removeItem('laperla_orders'); localStorage.removeItem('laperla_pending_order_writes'); } catch (e) {} }
       try { await db.auth.signOut(); } catch (e) {}
       window.location.href = '/';
     }

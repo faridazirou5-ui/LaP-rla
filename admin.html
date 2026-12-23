@@ -173,6 +173,9 @@
     /* صورة القطعة صارت فوق الفورم: الصورة الصغيرة في البطاقة ما بقاتش لازمة */
     #modal-thumb{display:none}
     #kb-gallery{margin-top:12px;margin-bottom:6px}
+  .role-manager .admin-only{display:none!important}
+  .manager-only{display:none}
+  .role-manager .manager-only{display:revert}
   </style>
   <link rel="stylesheet" href="/styles.css?v=20261215">
 </head>
@@ -547,7 +550,7 @@
       <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center pb-6 border-b border-neutral-300 gap-4">
         <div>
           <span class="text-xs uppercase tracking-widest text-laperla-goldDark font-black">Administration Privée</span>
-          <h2 class="text-2xl font-black text-laperla-darkText">إدارة متجر دار la Pérla • مرحبا بك فريد</h2>
+          <h2 class="text-2xl font-black text-laperla-darkText">إدارة متجر دار la Pérla • مرحبا بك <span id="admin-welcome-name">فريد</span></h2>
         </div>
         <div class="flex items-center gap-3">
           <button onclick="toggleAdminVisitorView()" class="bg-white border-2 border-laperla-gold text-neutral-800 px-4 py-2 rounded-xl text-xs font-extrabold hover:bg-laperla-silk transition flex items-center gap-2 shadow-sm">
@@ -562,7 +565,7 @@
       <!-- تبويبات لوحة التحكم الثلاثة -->
       <div class="flex flex-wrap gap-3 border-b border-neutral-200 pb-3">
         <button onclick="switchAdminTab('analytics')" id="btn-tab-analytics" class="px-5 py-2.5 rounded-xl gold-btn text-xs font-black shadow-sm flex items-center gap-1.5">
-          <i data-lucide="bar-chart-2" class="w-4 h-4"></i> 📊 إحصائيات وزوار المتجر
+          <i data-lucide="bar-chart-2" class="w-4 h-4"></i> 📊 إحصائيات <span class="admin-only">وزوار </span>المتجر
         </button>
         <button onclick="switchAdminTab('orders')" id="btn-tab-orders" class="px-5 py-2.5 rounded-xl bg-white border border-neutral-300 text-neutral-700 text-xs font-black flex items-center gap-1.5">
           <i data-lucide="package" class="w-4 h-4"></i> 📦 إدارة الطلبيات الواردة
@@ -591,7 +594,7 @@
           </div>
         </div>
 
-        <details class="bg-white border border-neutral-200 rounded-2xl p-4 shadow-sm">
+        <details data-role="visitors" class="admin-only bg-white border border-neutral-200 rounded-2xl p-4 shadow-sm">
           <summary class="font-black text-neutral-900 text-sm cursor-pointer">👀 الزوار (اضغط باش تشوف)</summary>
           <div class="space-y-3 pt-3">
             <div class="grid grid-cols-4 gap-2">
@@ -661,11 +664,11 @@
                 <button onclick="exportConfirmedToEcom()" id="btn-export-ecom" title="ملف إكسل بنموذج استيراد إيكوم ديليفري للطلبيات المؤكدة" style="background:#dc2626;color:#fff" class="bg-rose-600 text-white px-3 py-1.5 rounded-lg text-xs font-extrabold flex items-center gap-1 shadow">
                   <i data-lucide="truck" class="w-3.5 h-3.5"></i> تصدير المؤكدة لإيكوم
                 </button>
-                <button onclick="clearAllOrders()" class="text-xs text-rose-600 hover:underline font-extrabold px-2">مسح السجل بالكامل</button>
+                <button onclick="clearAllOrders()" class="admin-only text-xs text-rose-600 hover:underline font-extrabold px-2">مسح السجل بالكامل</button>
               </div>
             </div>
 
-            <details id="blocked-phones-box" ontoggle="if(this.open) loadBlockedPhones()" class="bg-rose-50 border border-rose-200 rounded-xl p-3">
+            <details id="blocked-phones-box" ontoggle="if(this.open) loadBlockedPhones()" class="admin-only bg-rose-50 border border-rose-200 rounded-xl p-3">
               <summary class="font-black text-sm cursor-pointer" style="color:#be123c">🚫 أرقام ممنوعة من الطلب (اضغط باش تشوف)</summary>
               <div class="space-y-2 pt-3">
                 <p class="text-[11px] text-neutral-600">أي رقم هنا ما يقدرش يطلب: الطلبية ما تتسجلش، ما يجيكش تيليغرام والبيكسل ما يحسبهاش.</p>
@@ -675,6 +678,23 @@
                 </div>
                 <div id="blocked-phones-list" class="space-y-1.5"></div>
               </div>
+            </details>
+            <details id="staff-box" ontoggle="if(this.open) loadStaffList()" class="admin-only mt-3 bg-indigo-50 border border-indigo-200 rounded-2xl p-3">
+              <summary class="cursor-pointer text-xs font-black" style="color:#3730a3">👥 المسيّرين (اضغط باش تشوف)</summary>
+              <div class="mt-3 space-y-3">
+                <p class="text-[11px] text-neutral-600 font-bold">المسيّر يدخل بإيميل وكلمة سر خاصين بيه. يشوف ويبدّل الطلبيات، يشوف المنتجات وأسعار التوصيل، وما يقدر يمسح حتى حاجة.</p>
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-2">
+                  <input id="staff-name-input" type="text" placeholder="اسم المسيّر" class="p-2 rounded-xl border border-neutral-300 text-xs">
+                  <input id="staff-email-input" type="email" placeholder="الإيميل تاعو" dir="ltr" class="p-2 rounded-xl border border-neutral-300 text-xs">
+                  <input id="staff-pass-input" type="text" placeholder="كلمة سر (8 حروف ولا أكثر)" dir="ltr" autocomplete="off" class="p-2 rounded-xl border border-neutral-300 text-xs">
+                  <button type="button" onclick="addStaffMember()" class="px-3 py-2 rounded-xl text-xs font-black" style="background:#3730a3;color:#fff">➕ زيد مسيّر</button>
+                </div>
+                <div id="staff-list" class="space-y-2"></div>
+              </div>
+            </details>
+            <details id="shipping-rates-box" ontoggle="if(this.open) renderShippingRatesView()" class="mt-3 bg-sky-50 border border-sky-200 rounded-2xl p-3">
+              <summary class="cursor-pointer text-xs font-black" style="color:#075985">🚚 أسعار التوصيل (اضغط باش تشوف)</summary>
+              <div id="shipping-rates-view" class="mt-3 grid grid-cols-2 md:grid-cols-4 gap-1.5 text-[11px]"></div>
             </details>
 
             <div class="flex flex-col md:flex-row justify-between items-stretch md:items-center gap-3 pt-1">
@@ -721,14 +741,14 @@
 
       <!-- ================= 3. قسم إدارة المنتجات ================= -->
       <div id="admin-products-tab" class="hidden space-y-6">
-        <div class="bg-amber-50 border border-amber-300 rounded-2xl p-4 mb-4 text-xs font-bold text-amber-900">
+        <div class="admin-only bg-amber-50 border border-amber-300 rounded-2xl p-4 mb-4 text-xs font-bold text-amber-900">
           <div class="flex flex-wrap items-center gap-3">
             <button type="button" id="migrate-images-btn" onclick="migrateImagesToStorage()" class="gold-btn px-4 py-2 rounded-xl text-xs">نقل الصور القديمة إلى التخزين ⚡</button>
             <span>مرة وحدة برك: ينقل صور المنتجات من قاعدة البيانات إلى Supabase Storage باش الموقع يولي أخف.</span>
           </div>
           <div id="migrate-images-status" class="mt-2"></div>
         </div>
-        <div class="bg-white p-6 rounded-2xl border border-neutral-200 shadow-sm">
+        <div class="admin-only bg-white p-6 rounded-2xl border border-neutral-200 shadow-sm">
           <div class="flex justify-between items-center mb-4">
             <h4 id="form-product-mode-title" class="text-base text-neutral-800 font-black">إضافة قطعة جديدة للتشكيلة الفاخرة</h4>
             <button type="button" id="cancel-edit-btn" onclick="resetProductForm()" class="hidden text-xs text-rose-600 hover:underline font-bold">إلغاء التعديل والعودة للإضافة</button>
@@ -1018,6 +1038,6 @@
   </footer>
 
   <!-- سكريبت العمليات والإحصائيات المكتمل -->
-  <script defer src="/admin.js?v=20261222e"></script>
+  <script defer src="/admin.js?v=20261223a"></script>
 </body>
 </html>
