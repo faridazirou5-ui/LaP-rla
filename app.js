@@ -1376,6 +1376,15 @@
           alert('عذراً، ما قدرناش نسجلو الطلبية بهاذ الرقم. تواصلي معانا على الواتساب باش نعاونوك.');
           return;
         }
+        if (out && out.error === 'duplicate_product') {
+          // نفس الرقم سجّل طلبية لهاذ المنتج من قبل: نوريو رسالة التنبيه وما نسجلوش طلبية ثانية
+          trackStep('dup');
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = `<span>أطلبي الآن – الدفع عند الاستلام</span><i data-lucide="check-circle" class="w-5 h-5 shrink-0"></i>`;
+          lucide.createIcons();
+          showDuplicateProductAlert(out.previous || {});
+          return;
+        }
         if (out && out.error === 'duplicate') {
           // نفس الرقم عندو طلبية مسجلة ومازالت قيد الانتظار: ما نسجلوش طلبية ثانية
           trackStep('dup');
@@ -1412,6 +1421,44 @@
       thankModal.classList.remove('hidden');
       thankModal.classList.add('flex');
       lucide.createIcons();
+    }
+
+    // رسالة «لديك طلبية مسجلة مسبقاً» (نفس الرقم ونفس المنتج)
+    function showDuplicateProductAlert(prev) {
+      const statusLabels = {
+        'قيد الانتظار': 'قيد المعالجة',
+        'مؤكدة': 'مؤكدة، قيد التحضير',
+        'في مكتب التوصيل': 'عند شركة التوصيل'
+      };
+      const esc = (v) => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+      const num = esc(String(prev.orderNumber || '').replace(/^#/, ''));
+      const date = esc(prev.date || '');
+      const status = esc(statusLabels[prev.status] || prev.status || 'قيد المعالجة');
+      const phoneLocal = '0' + String(CONFIG.MANAGER_PHONE).slice(3);
+      const waText = encodeURIComponent(`مرحباً la Pérla، عندي طلبية رقم #${String(prev.orderNumber || '').replace(/^#/, '')} وحاب نعدّلها.`);
+      let box = document.getElementById('dup-order-modal');
+      if (box) box.remove();
+      box = document.createElement('div');
+      box.id = 'dup-order-modal';
+      box.setAttribute('role', 'dialog');
+      box.setAttribute('aria-modal', 'true');
+      box.style.cssText = 'position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.6)';
+      box.innerHTML = `
+        <div dir="rtl" style="background:#fff;color:#1a1a1a;max-width:420px;width:100%;border-radius:18px;padding:22px 20px;box-shadow:0 20px 50px rgba(0,0,0,.35);font-family:inherit;text-align:right;line-height:1.8">
+          <div style="font-size:19px;font-weight:800;color:#b45309;margin-bottom:8px">⚠️ تنبيه: لديك طلبية مسجلة مسبقاً!</div>
+          <p style="margin:0 0 8px;font-size:15px">لاحظنا أنك قمت بالفعل بتسجيل طلبية بنفس رقم الهاتف وهذا المنتج (رقم الطلب: <b dir="ltr">#${num}</b>) بتاريخ <b dir="ltr">${date}</b>.</p>
+          <p style="margin:0 0 8px;font-size:15px">حالتها الحالية: <b>${status}</b>.</p>
+          <p style="margin:0 0 16px;font-size:15px">إذا كنت ترغب في تعديل طلبيتك الأولى (المقاس، اللون، أو العنوان)، يرجى التواصل معنا لتجنب إرسال طلبيتين.</p>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <a href="https://wa.me/${CONFIG.MANAGER_PHONE}?text=${waText}" target="_blank" rel="noopener" style="display:block;text-align:center;background:#25D366;color:#fff;font-weight:700;padding:12px;border-radius:12px;text-decoration:none">💬 تواصلي معنا على واتساب</a>
+            <a href="tel:${phoneLocal}" style="display:block;text-align:center;background:#111;color:#f5d27a;font-weight:700;padding:12px;border-radius:12px;text-decoration:none" dir="ltr">📞 ${phoneLocal}</a>
+            <button type="button" id="dup-order-close" style="background:#f3f4f6;color:#111;font-weight:700;padding:11px;border-radius:12px;border:0;cursor:pointer">حسناً</button>
+          </div>
+        </div>`;
+      document.body.appendChild(box);
+      const close = () => box.remove();
+      box.addEventListener('click', (e) => { if (e.target === box) close(); });
+      document.getElementById('dup-order-close').addEventListener('click', close);
     }
 
     function closeThankYouModal() {

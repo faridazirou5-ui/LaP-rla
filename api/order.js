@@ -210,7 +210,8 @@ module.exports = async function handler(req, res) {
       notes: ''
     }),
     status: 'قيد الانتظار',
-    source: normalizeSource(b.source)
+    source: normalizeSource(b.source),
+    product_id: /^[0-9a-f-]{36}$/i.test(clean(b.productId, 60)) ? clean(b.productId, 60) : null
   };
 
   let saved = false;
@@ -221,8 +222,23 @@ module.exports = async function handler(req, res) {
     saved = r.ok;
     if (!r.ok) {
       const errText = await r.text();
-      // نفس الرقم عندو طلبية «قيد الانتظار» في آخر 24 ساعة: قاعدة البيانات ترفض (trigger orders_block_duplicate_phone)
-      // الرقم في قائمة «الأرقام الممنوعة»: ما تتسجلش، ما يروحش تيليغرام ولا البيكسل
+            // الرقم في قائمة «الأرقام الممنوعة»: ما تتسجلش، ما يروحش تيليغرام ولا البيكسل
+      // نفس الرقم عندو طلبية لنفس المنتج (trigger orders_b_block_same_product):
+      // نرجعو رقم الطلبية الأولى وتاريخها وحالتها برك، لهاذ الرقم ولهاذ المنتج
+      if (errText.includes('duplicate_product_order')) {
+        let prev = {};
+        try { prev = JSON.parse(JSON.parse(errText).details || '{}'); } catch (e) {}
+        recentByIp.delete(key);
+        return res.json({
+          ok: false,
+          error: 'duplicate_product',
+          previous: {
+            orderNumber: clean(prev.order_number, 20),
+            date: clean(prev.date, 10),
+            status: clean(prev.status, 40)
+          }
+        });
+      }
       if (errText.includes('blocked_phone')) {
         return res.json({ ok: false, error: 'blocked' });
       }
