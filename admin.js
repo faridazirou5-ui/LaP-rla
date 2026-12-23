@@ -1446,6 +1446,43 @@
       renderOrdersInDashboard();
     }
 
+
+    /* ================= حجم جدول الطلبيات (أصبعين ولا ➖ ➕) ================= */
+    let ordersZoom = null;
+    function applyOrdersZoom(z) {
+      ordersZoom = Math.min(1.6, Math.max(0.3, Math.round(z * 100) / 100));
+      const t = document.getElementById('orders-table');
+      if (t) t.style.setProperty('--orders-zoom', ordersZoom);
+      const l = document.getElementById('orders-zoom-label');
+      if (l) l.textContent = Math.round(ordersZoom * 100) + '%';
+      try { localStorage.setItem('laperla_orders_zoom', String(ordersZoom)); } catch (e) {}
+    }
+    function changeOrdersZoom(d) { applyOrdersZoom((ordersZoom || 1) + d); }
+    function fitOrdersZoom() {
+      const w = document.getElementById('orders-zoom-wrap');
+      const t = document.getElementById('orders-table');
+      if (!w || !t) return;
+      t.style.setProperty('--orders-zoom', 1);
+      const full = t.scrollWidth || 1;
+      applyOrdersZoom(Math.min(1, (w.clientWidth - 4) / full));
+    }
+    function initOrdersZoom() {
+      if (ordersZoom !== null) return;
+      let saved = null;
+      try { saved = parseFloat(localStorage.getItem('laperla_orders_zoom')); } catch (e) {}
+      if (saved && saved > 0) applyOrdersZoom(saved);
+      else if (window.innerWidth < 768) fitOrdersZoom();
+      else applyOrdersZoom(1);
+      const w = document.getElementById('orders-zoom-wrap');
+      if (!w) return;
+      let startDist = 0, startZoom = 1;
+      const dist = (e) => Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+      w.addEventListener('touchstart', (e) => { if (e.touches.length === 2) { startDist = dist(e); startZoom = ordersZoom || 1; } }, { passive: true });
+      w.addEventListener('touchmove', (e) => {
+        if (e.touches.length === 2 && startDist > 0) { e.preventDefault(); applyOrdersZoom(startZoom * dist(e) / startDist); }
+      }, { passive: false });
+      w.addEventListener('touchend', (e) => { if (e.touches.length < 2) startDist = 0; }, { passive: true });
+    }
     function renderOrdersInDashboard() {
       updateSaveIndicator();
       const sourceOrders = (allOrdersList && allOrdersList.length > 0)
@@ -1526,7 +1563,7 @@
           </td>
           <td class="p-4">
             <span class="block font-extrabold text-neutral-900">${escHtml(o.product)}</span>
-            <span class="text-[11px] text-neutral-500 font-bold">اللون: ${escHtml(o.color || '-')} | المقاس: ${escHtml(o.size || '-')}</span>
+            <span class="text-[11px] text-neutral-500 font-bold">اللون: ${escHtml(o.color || '-')} | المقاس: ${escHtml(o.size || '-')}${(parseInt(o.quantity) || 1) > 1 ? ` | الكمية: ${parseInt(o.quantity)}` : ''}</span>
           </td>
           <td class="p-4">
             <span class="block font-extrabold">${escHtml(o.wilaya)}</span>
@@ -1551,6 +1588,7 @@
         </tr>
       `}).join('');
       lucide.createIcons();
+      initOrdersZoom();
     }
 
     async function updateOrderStatus(orderId, newStatus) {
