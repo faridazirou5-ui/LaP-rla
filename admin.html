@@ -532,11 +532,11 @@
         <i data-lucide="shield-check" class="w-6 h-6 text-laperla-goldDark"></i>
       </div>
       <h3 class="text-lg font-black text-laperla-brown mb-1">لوحة الإدارة الفاخرة</h3>
-      <p class="text-xs text-neutral-500 font-bold mb-4">خاص بالمدير</p>
+      <p class="text-xs text-neutral-500 font-bold mb-4">للمدير والمسيّرين: كل واحد بالإيميل وكلمة السر تاعو</p>
 
       <form onsubmit="verifyAdminSecret(event)" class="space-y-3 font-bold text-xs">
-        <input type="email" id="admin-email" required placeholder="البريد الإلكتروني" autocomplete="username" dir="ltr" class="w-full bg-laperla-cream border-2 border-laperla-border focus:border-laperla-gold text-center text-neutral-900 p-3 rounded-xl text-sm outline-none">
-        <input type="password" id="secret-pin" required autocomplete="current-password" placeholder="كلمة السر..." class="w-full bg-laperla-cream border-2 border-laperla-border focus:border-laperla-gold text-center text-neutral-900 p-3 rounded-xl text-base tracking-widest outline-none">
+        <input type="email" id="admin-email" autocapitalize="off" autocorrect="off" spellcheck="false" required placeholder="البريد الإلكتروني" autocomplete="username" dir="ltr" class="w-full bg-laperla-cream border-2 border-laperla-border focus:border-laperla-gold text-center text-neutral-900 p-3 rounded-xl text-sm outline-none">
+        <input type="password" id="secret-pin" autocapitalize="off" autocorrect="off" spellcheck="false" required autocomplete="current-password" placeholder="كلمة السر..." class="w-full bg-laperla-cream border-2 border-laperla-border focus:border-laperla-gold text-center text-neutral-900 p-3 rounded-xl text-base tracking-widest outline-none">
         <button type="submit" class="w-full gold-btn py-3 rounded-xl text-xs font-black">فتح لوحة الإدارة 🔒</button>
         <button type="button" onclick="window.location.href='/'" class="w-full bg-neutral-100 text-neutral-600 py-2 rounded-xl">رجوع للمتجر</button>
       </form>
@@ -685,10 +685,11 @@
                 <p class="text-[11px] text-neutral-600 font-bold">المسيّر يدخل بإيميل وكلمة سر خاصين بيه. يشوف ويبدّل الطلبيات، يشوف المنتجات وأسعار التوصيل، وما يقدر يمسح حتى حاجة.</p>
                 <div class="grid grid-cols-1 md:grid-cols-4 gap-2">
                   <input id="staff-name-input" type="text" placeholder="اسم المسيّر" class="p-2 rounded-xl border border-neutral-300 text-xs">
-                  <input id="staff-email-input" type="email" placeholder="الإيميل تاعو" dir="ltr" class="p-2 rounded-xl border border-neutral-300 text-xs">
-                  <input id="staff-pass-input" type="text" placeholder="كلمة سر (8 حروف ولا أكثر)" dir="ltr" autocomplete="off" class="p-2 rounded-xl border border-neutral-300 text-xs">
+                  <input id="staff-email-input" type="email" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="الإيميل تاعو" dir="ltr" class="p-2 rounded-xl border border-neutral-300 text-xs">
+                  <input id="staff-pass-input" type="text" placeholder="كلمة سر (8 حروف ولا أكثر)" dir="ltr" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" class="p-2 rounded-xl border border-neutral-300 text-xs">
                   <button type="button" onclick="addStaffMember()" class="px-3 py-2 rounded-xl text-xs font-black" style="background:#3730a3;color:#fff">➕ زيد مسيّر</button>
                 </div>
+                <p class="text-[11px] text-indigo-800 font-bold">🔑 باش تبدّل كلمة السر تاع مسيّر: اكتب الجديدة في خانة «كلمة سر» الفوق، ومن بعد اضغط «🔑 كلمة سر جديدة» قدام الاسم تاعو.</p>
                 <div id="staff-list" class="space-y-2"></div>
               </div>
             </details>
@@ -1038,6 +1039,6 @@
   </footer>
 
   <!-- سكريبت العمليات والإحصائيات المكتمل -->
-  <script defer src="/admin.js?v=20261223a"></script>
+  <script defer src="/admin.js?v=20261223b"></script>
 </body>
 </html>

@@ -2545,7 +2545,9 @@
       errEl.classList.add('hidden');
       const { data, error } = await db.auth.signInWithPassword({ email, password });
       if (error || !data?.session || !(await resolveStoreRole())) {
+        const noRole = !error && data?.session;
         if (data?.session) await db.auth.signOut();
+        errEl.textContent = noRole ? '⚠️ هذا الحساب ما عندوش الدخول للوحة (ولا راهو موقّف).' : '⚠️ البريد ولا كلمة السر غالطين! (انتبه للحروف الكبيرة والصغيرة)';
         errEl.classList.remove('hidden');
         return;
       }
@@ -2634,13 +2636,13 @@
       if (storeRole !== 'admin') return;
       const name = document.getElementById('staff-name-input').value.trim();
       const email = document.getElementById('staff-email-input').value.trim();
-      const pass = document.getElementById('staff-pass-input').value;
+      const pass = document.getElementById('staff-pass-input').value.trim();
       const { error } = await db.rpc('staff_create', { p_name: name, p_email: email, p_password: pass });
       if (error) { showAdminToast('⚠️ ' + staffErr(error), false); return; }
       document.getElementById('staff-name-input').value = '';
       document.getElementById('staff-email-input').value = '';
       document.getElementById('staff-pass-input').value = '';
-      showAdminToast('✅ تزاد ' + name + '. يدخل من نفس الصفحة بالإيميل وكلمة السر تاعو.');
+      showAdminToast('✅ تزاد ' + name + '. الإيميل: ' + email.toLowerCase() + ' • كلمة السر: ' + pass);
       loadStaffList();
     }
 
@@ -2655,11 +2657,13 @@
 
     async function resetStaffPassword(id) {
       if (storeRole !== 'admin') return;
-      const pass = prompt('كلمة السر الجديدة تاع المسيّر (8 حروف ولا أكثر):');
-      if (!pass) return;
+      const passEl = document.getElementById('staff-pass-input');
+      const pass = (passEl.value || '').trim();
+      if (!pass) { showAdminToast('⚠️ اكتب كلمة السر الجديدة في خانة «كلمة سر» الفوق، ومن بعد اضغط 🔑', false); passEl.focus(); return; }
       const { error } = await db.rpc('staff_set_password', { p_staff_id: id, p_password: pass });
       if (error) { showAdminToast('⚠️ ' + staffErr(error), false); return; }
-      showAdminToast('✅ كلمة السر تبدّلت');
+      passEl.value = '';
+      showAdminToast('✅ كلمة السر الجديدة: ' + pass);
     }
 
     function switchToAdminDashboard() {
