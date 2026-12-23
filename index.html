@@ -264,7 +264,7 @@
     .kb-sg summary::-webkit-details-marker{display:none}
     .kb-sg summary .kb-sg-arrow{font-size:11px;transition:transform .2s}
     .kb-sg[open] summary .kb-sg-arrow{transform:rotate(180deg)}
-    .kb-sg-title{text-align:center;font-size:14px;font-weight:900;color:#1A1410;padding:2px 8px 8px}
+    .kb-sg-title{text-align:center;font-size:14px;font-weight:900;color:#1A1410;padding:10px 8px 8px}
     .kb-sg table{width:100%;border-collapse:collapse;font-size:13px;text-align:center}
     .kb-sg th{background:#FAF7F3;color:#4A2E18;font-weight:800;font-size:12px;padding:7px 4px;border-top:1px solid #EFE4D2;line-height:1.3}
     .kb-sg td{padding:7px 4px;border-top:1px solid #F0EAE0;font-weight:700;color:#2B1A0E;white-space:nowrap}
@@ -634,8 +634,7 @@
       </form>
 
       <!-- جدول القياسات تحت زر الطلب (يبان غير للقطع اللي مقاساتها بالأرقام) -->
-      <details id="kb-size-guide" class="kb-sg">
-        <summary><span>📏 جدول القياسات</span><span class="kb-sg-arrow">▼</span></summary>
+      <div id="kb-size-guide" class="kb-sg">
         <div class="kb-sg-title">📏 جدول قياسات La PÉRLA</div>
         <table>
           <thead><tr><th>المقاس</th><th>محيط الصدر</th><th>محيط الخصر</th><th>محيط الأرداف</th></tr></thead>
@@ -649,7 +648,7 @@
               <tr><td>50</td><td>116 سم</td><td>96 سم</td><td>122 سم</td></tr>
           </tbody>
         </table>
-      </details>
+      </div>
 
       <!-- آراء الزبونات: تحت زر الطلب -->
       <div id="modal-reviews-section" class="hidden mt-4">
