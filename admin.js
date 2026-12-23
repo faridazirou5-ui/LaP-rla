@@ -1530,6 +1530,7 @@
         return;
       }
 
+      const dupIds = findDuplicateOrderIds(sourceOrders);
       tbody.innerHTML = sortedOrders.map((o) => {
         const cleanPhone = String(o.phone || '').replace(/[^0-9]/g, '');
         const waPhone = cleanPhone.startsWith('0') ? '213' + cleanPhone.substring(1) : cleanPhone;
@@ -1582,6 +1583,7 @@
           <td class="p-4">
             <div class="flex items-center gap-1.5">
               <button onclick="openEditOrderModal('${escAttr(o.id)}')" class="bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 px-2.5 py-1.5 rounded-lg text-[11px] font-black flex items-center gap-1 transition" title="تعديل الطلبية"><i data-lucide="edit-3" class="w-3.5 h-3.5"></i> تعديل</button>
+              ${dupIds.has(o.id) ? `<button onclick="deleteDuplicateOrder('${escAttr(o.id)}')" class="manager-only bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 px-2 py-1.5 rounded-lg text-[11px] font-black" title="امسح هذي الطلبية خاطر مكرّرة">🗑️ مكرّرة</button>` : ''}
               <button onclick="deleteSingleOrder('${escAttr(o.id)}')" class="admin-only text-rose-600 hover:text-rose-800 p-1.5 rounded-lg hover:bg-rose-50 transition" title="حذف نهائي من السيرفر"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
             </div>
           </td>
@@ -1895,6 +1897,43 @@
       setTimeout(() => t.remove(), ok ? 2500 : 5000);
     }
 
+
+    /* ================= الطلبيات المكرّرة: نفس رقم الهاتف في 7 أيام ================= */
+    const phoneKey = (p) => String(p || '').replace(/[^0-9]/g, '').slice(-9);
+    function findDuplicateOrderIds(list) {
+      const ids = new Set();
+      const groups = {};
+      (list || []).forEach(o => { const k = phoneKey(o.phone); if (k.length === 9) (groups[k] = groups[k] || []).push(o); });
+      Object.values(groups).forEach(g => {
+        if (g.length < 2) return;
+        g.forEach(o => {
+          if (o.status === 'في مكتب التوصيل' || o.status === 'تم التوصيل') return;
+          if (g.some(x => x !== o && Math.abs((x.createdAt || 0) - (o.createdAt || 0)) <= 7 * 86400000)) ids.add(o.id);
+        });
+      });
+      return ids;
+    }
+
+    async function deleteDuplicateOrder(orderId) {
+      const target = allOrdersList.find(o => o.id === orderId);
+      if (!target || !target.supabaseId) return;
+      if (!confirm('تمسح الطلبية ' + orderId + ' (' + (target.customerName || '') + ') خاطر مكرّرة؟\nالطلبية الأخرى تاع نفس الرقم تبقى.')) return;
+      const { error } = await db.rpc('delete_duplicate_order', { p_order_id: target.supabaseId });
+      if (error) {
+        const m = String(error.message || '');
+        const msg = m.includes('not_duplicate') ? 'هذي ماشي مكرّرة، ما تتمسحش.'
+          : m.includes('already_shipped') ? 'هذي راهي في التوصيل، ما تتمسحش.'
+          : 'ما تمسحتش، عاود.';
+        showAdminToast('⚠️ ' + msg, false);
+        return;
+      }
+      rememberDeletedOrder(target, orderId);
+      ordersLoadSeq++;
+      allOrdersList = allOrdersList.filter(o => o.id !== orderId);
+      localStorage.setItem('laperla_orders', JSON.stringify(allOrdersList));
+      renderOrdersInDashboard();
+      showAdminToast('✅ الطلبية المكرّرة تمسحت');
+    }
     async function deleteSingleOrder(orderId) {
       if (storeRole !== 'admin') return;
       const target = allOrdersList.find(o => o.id === orderId);
