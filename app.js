@@ -398,7 +398,7 @@
         return `
         <div class="iv-card" onclick="openProductModal('${prod.id}')">
           <div class="iv-card-img">
-            <img src="${coverImg}" alt="${escAttr(prod.title)}${prod.titleFr ? ' - ' + escAttr(prod.titleFr) : ''} | la Pérla" loading="${idx < 4 && !window.__lpAdId ? 'eager' : 'lazy'}" decoding="async">
+            <img src="${coverImg}"${lpSlideSet(coverImg) ? ` srcset="${lpSlideSet(coverImg)}" sizes="(max-width: 480px) 50vw, 300px" onerror="if(this.srcset){this.removeAttribute('srcset')}"` : ''} alt="${escAttr(prod.title)}${prod.titleFr ? ' - ' + escAttr(prod.titleFr) : ''} | la Pérla" loading="${idx < 4 && !window.__lpAdId ? 'eager' : 'lazy'}" decoding="async">
             ${discountPct > 0 ? `<span class="iv-badge" dir="ltr">-${discountPct}%</span>` : (prod.isSale ? `<span class="iv-badge">Promo</span>` : '')}
             ${hasBundle ? `<span class="iv-badge-bundle">عرض الزوج</span>` : ''}
           </div>
