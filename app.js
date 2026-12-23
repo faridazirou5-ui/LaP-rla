@@ -744,6 +744,9 @@
         `;
       }).join('');
 
+      const sizeGuide = document.getElementById('kb-size-guide');
+      if (sizeGuide) sizeGuide.style.display = prodSizes.some(sz => /^\d{2}$/.test(sz)) ? '' : 'none';
+
       const allValid = bundleSelections.every(sel => isVariantAvailable(currentProduct, sel.color, sel.size));
       const submitBtn = document.getElementById('submit-order-btn');
       if (!allValid) {
