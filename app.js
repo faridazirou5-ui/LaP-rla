@@ -278,7 +278,13 @@
       const idx = liveProducts.findIndex(p => p.id == id);
       if (idx > -1 && liveProducts[idx].fullLoaded) return liveProducts[idx];
       try {
-        const { data } = await db.from('products').select('*').eq('id', id).maybeSingle();
+        // القطعة اللي جات من رابط الإعلان طلبناها من البداية (في index.html)
+        let data = null;
+        if (window.__lpAdProd && window.__lpAdId == id) {
+          data = await window.__lpAdProd;
+          window.__lpAdProd = null;
+        }
+        if (!data) ({ data } = await db.from('products').select('*').eq('id', id).maybeSingle());
         if (!data) return idx > -1 ? liveProducts[idx] : null;
         const full = mapProductRow(data);
         if (idx > -1) liveProducts[idx] = full; else liveProducts.push(full);
@@ -392,7 +398,7 @@
         return `
         <div class="iv-card" onclick="openProductModal('${prod.id}')">
           <div class="iv-card-img">
-            <img src="${coverImg}" alt="${escAttr(prod.title)}${prod.titleFr ? ' - ' + escAttr(prod.titleFr) : ''} | la Pérla" loading="${idx < 4 ? 'eager' : 'lazy'}" decoding="async">
+            <img src="${coverImg}" alt="${escAttr(prod.title)}${prod.titleFr ? ' - ' + escAttr(prod.titleFr) : ''} | la Pérla" loading="${idx < 4 && !window.__lpAdId ? 'eager' : 'lazy'}" decoding="async">
             ${discountPct > 0 ? `<span class="iv-badge" dir="ltr">-${discountPct}%</span>` : (prod.isSale ? `<span class="iv-badge">Promo</span>` : '')}
             ${hasBundle ? `<span class="iv-badge-bundle">عرض الزوج</span>` : ''}
           </div>
@@ -558,7 +564,7 @@
       section.classList.remove('hidden');
       grid.innerHTML = reviewImgs.slice(0, 6).map((src, idx) => `
         <div onclick="openReviewLightbox('${src}')" class="relative aspect-[3/4] rounded-xl overflow-hidden border border-[#ECECEC] cursor-pointer bg-white shadow-sm group transition">
-          <img src="${src}" alt="رأي زبونة رقم ${idx + 1}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+          <img src="${src}"${lpSlideSet(src) ? ` srcset="${lpSlideSet(src)}" sizes="(max-width: 480px) 50vw, 240px" onerror="if(this.srcset){this.removeAttribute('srcset')}"` : ''} alt="رأي زبونة رقم ${idx + 1}" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
           <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/30 to-transparent p-1.5 flex items-center justify-between text-white text-[10px] font-bold">
             <span>رأي #${idx + 1}</span>
             <i data-lucide="zoom-in" class="w-3.5 h-3.5 text-laperla-gold"></i>
@@ -850,7 +856,10 @@
     // الصور المصغرة: نسخة خفيفة من /img/thumbs/ للصور اللي في الموقع
     function thumbUrl(src) {
       const m = String(src || '').match(/^(?:https?:\/\/lap-rla\.vercel\.app)?\/img\/(.+\.(?:jpe?g|png|webp))$/i);
-      return m && !m[1].startsWith('thumbs/') ? '/img/thumbs/' + m[1].replace(/\.(?:png|webp)$/i, '.jpg') : src;
+      if (!m || m[1].startsWith('thumbs/')) return src;
+      // صور القفطان والواجهة عندها مصغّرات WebP خفاف بزاف
+      if (/^(caftan-kabyle|home)\/[^\/]+\.jpe?g$/i.test(m[1])) return '/img/thumbs/' + m[1].replace(/\.jpe?g$/i, '.webp');
+      return '/img/thumbs/' + m[1].replace(/\.(?:png|webp)$/i, '.jpg');
     }
 
     function getCurrentBundleItemsPrice() {
@@ -953,7 +962,7 @@
       const imagesList = (currentProduct.images && currentProduct.images.length > 0) ? currentProduct.images : [
         'https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&q=80&w=800'
       ];
-      document.getElementById('modal-thumb').src = imagesList[0];
+      document.getElementById('modal-thumb').src = lpSlideSet(imagesList[0]) ? thumbUrl(imagesList[0]) : imagesList[0];
 
       renderModalImageGallery(imagesList, 0);
       if (!currentProduct.fullLoaded) {
@@ -962,7 +971,7 @@
           if (!full || !currentProduct || currentProduct.id != pid) return;
           currentProduct = full;
           const imgs = full.images.length ? full.images : imagesList;
-          document.getElementById('modal-thumb').src = imgs[0];
+          document.getElementById('modal-thumb').src = lpSlideSet(imgs[0]) ? thumbUrl(imgs[0]) : imgs[0];
           const ci = colorPickedForImage ? colorImageIndex(full, colorPickedForImage) : -1;
           renderModalImageGallery(imgs, ci > -1 ? ci : selectedImageIndex);
           if (ci > -1) scrollSlidesTo(ci, false);
@@ -1058,10 +1067,25 @@
       const key = images.join('|');
       if (track && key !== slidesKey) {
         slidesKey = key;
-        track.innerHTML = images.map((src, idx) => `
-          <div class="kb-slide"><img src="${src}" alt="صورة الفستان ${idx + 1}" ${idx === 0 ? 'fetchpriority="high"' : 'loading="lazy"'} draggable="false"></div>
-        `).join('');
+        // الصورة الأولى (أو اللي اختارتها) تتحمّل دغيا؛ الباقي من بعد باش ما يزاحموهاش
+        track.innerHTML = images.map((src, idx) => {
+          const set = lpSlideSet(src);
+          const now = idx === 0 || idx === activeIndex;
+          const dims = set ? ' width="1080" height="1920"' : '';
+          const fb = set ? ` onerror="if(this.srcset){this.removeAttribute('srcset')}"` : '';
+          return now
+            ? `<div class="kb-slide"><img src="${src}"${set ? ` srcset="${set}" sizes="${lpSlideSizes()}"` : ''}${dims} alt="صورة الفستان ${idx + 1}" ${idx === 0 ? 'fetchpriority="high"' : ''} decoding="async" draggable="false"${fb}></div>`
+            : `<div class="kb-slide"><img data-src="${src}"${set ? ` data-srcset="${set}" sizes="${lpSlideSizes()}"` : ''}${dims} alt="صورة الفستان ${idx + 1}" loading="lazy" decoding="async" draggable="false"${fb}></div>`;
+        }).join('');
+        const firstImg = track.querySelector('img');
+        const wake = () => setTimeout(() => hydrateSlides(track), 200);
+        if (firstImg && !firstImg.complete) {
+          firstImg.addEventListener('load', wake, { once: true });
+          firstImg.addEventListener('error', wake, { once: true });
+          setTimeout(() => hydrateSlides(track), 4000);
+        } else wake();
         track.onscroll = () => {
+          if (Math.abs(track.scrollLeft) > 8) hydrateSlides(track);
           clearTimeout(slidesScrollTimer);
           slidesScrollTimer = setTimeout(() => {
             const w = track.clientWidth || 1;
@@ -1077,10 +1101,23 @@
           <img src="${thumbUrl(imgSrc)}" alt="صورة مصغرة للقطعة" loading="lazy" decoding="async" onerror="if(this.src.indexOf('/img/thumbs/')>-1){this.onerror=null;this.src='${imgSrc}'}" class="w-full h-full object-contain">
         </div>
       `).join('');
+      if (activeIndex > 0) hydrateSlides(track);
       requestAnimationFrame(() => scrollSlidesTo(activeIndex, false));
     }
 
+    function lpSlideSet(src) { return (typeof window.lpImgSet === 'function') ? window.lpImgSet(src) : ''; }
+    function lpSlideSizes() { return window.LP_SLIDE_SIZES || '(max-width: 480px) 100vw, 480px'; }
+    function hydrateSlides(track) {
+      if (!track) return;
+      track.querySelectorAll('img[data-src]').forEach(img => {
+        if (img.dataset.srcset) { img.srcset = img.dataset.srcset; img.removeAttribute('data-srcset'); }
+        img.src = img.dataset.src;
+        img.removeAttribute('data-src');
+      });
+    }
+
     function switchModalGalleryImage(index) {
+      hydrateSlides(document.getElementById('modal-slides'));
       const imagesList = (currentProduct.images && currentProduct.images.length > 0) ? currentProduct.images : [];
       if (imagesList.length > 0) {
         setActiveSlideUI(imagesList, index);

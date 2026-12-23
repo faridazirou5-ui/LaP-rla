@@ -67,12 +67,52 @@
     }
   </script>
 
-  <link rel="preconnect" href="https://images.unsplash.com">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com">
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Playfair+Display:ital,wght@0,800;1,600&family=Cairo:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <!-- سرعة صفحة المنتج: نطلبو القطعة وصورتها الأولى من البداية، قبل ما تكمّل السكريبتات -->
+  <script>
+    (function () {
+      // الصور تاعنا في /img/ عندها نسخ WebP أخف (نفس الجودة في التيليفون)
+      window.lpImgSet = function (src) {
+        var m = String(src || '').match(/^(?:https?:\/\/lap-rla\.vercel\.app)?\/img\/((caftan-kabyle|home)\/[^?#\/]+)\.jpe?g$/i);
+        if (!m) return '';
+        return m[2] === 'home' ? '/img/w720/' + m[1] + '.webp 720w'
+          : '/img/w720/' + m[1] + '.webp 720w, /img/w1080/' + m[1] + '.webp 1080w';
+      };
+      window.LP_SLIDE_SIZES = '(max-width: 480px) 100vw, 480px';
+      // lucide يتحمّل في الخلفية؛ قبل ما يوصل، الاستدعاءات ما تكسّر والو
+      if (!window.lucide) window.lucide = { createIcons: function () {} };
+      try {
+        var q = new URLSearchParams(location.search);
+        var id = q.get('p') || q.get('product');
+        if (!id) return;
+        window.__lpAdId = id;
+        var u = 'https://duwazuxedzussasjphqe.supabase.co/rest/v1/products?select=*&id=eq.' + encodeURIComponent(id) +
+          '&apikey=sb_publishable_OXs_iWjYnTZW6mSI7LeN8Q_jQQ7r5aC';
+        window.__lpAdProd = fetch(u).then(function (r) { return r.ok ? r.json() : null; }).then(function (rows) {
+          var row = rows && rows[0];
+          if (!row) return null;
+          var imgs = Array.isArray(row.images) ? row.images.filter(function (x) { return typeof x === 'string' && x.indexOf('REVIEW::') !== 0; }) : [];
+          var first = imgs[0] || row.image_url;
+          if (first) {
+            var l = document.createElement('link');
+            l.rel = 'preload'; l.as = 'image'; l.href = first;
+            l.setAttribute('fetchpriority', 'high');
+            var set = window.lpImgSet(first);
+            if (set) { l.setAttribute('imagesrcset', set); l.setAttribute('imagesizes', window.LP_SLIDE_SIZES); }
+            document.head.appendChild(l);
+          }
+          return row;
+        }).catch(function () { return null; });
+      } catch (e) {}
+    })();
+  </script>
   <link rel="preconnect" href="https://duwazuxedzussasjphqe.supabase.co" crossorigin>
-  <script defer src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- الخطوط ما تحبسش الصفحة: تبان بخط التيليفون وبعدها يتبدّل -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Playfair+Display:ital,wght@0,800;1,600&family=Cairo:wght@600;700;800;900&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Playfair+Display:ital,wght@0,800;1,600&family=Cairo:wght@600;700;800;900&display=swap"></noscript>
+  <script async src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" onload="try{lucide.createIcons()}catch(e){}"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
   <!-- فيسبوك بيكسل الرسمي -->
@@ -274,7 +314,8 @@
   </style>
   <link rel="stylesheet" href="/styles.css?v=20261216b">
   <!-- واجهة «مجلة العاج» (الصفحة الرئيسية فقط؛ صفحة الشراء ما تبدّلتش) -->
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Playfair+Display:ital,wght@0,600;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Playfair+Display:ital,wght@0,600;1,500&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Playfair+Display:ital,wght@0,600;1,500&display=swap"></noscript>
   <style>
     :root{--iv-bg:#F6F1E8;--iv-ink:#1B1712;--iv-sub:#4A4238;--iv-acc:#6E5419;--iv-line:#D6CBB8;--iv-tile:#E9E1D3;--iv-band:#EDE5D7}
     body{background-color:var(--iv-bg)}
@@ -417,11 +458,11 @@
       <p class="iv-hero-sub">القفطان القبائلي · قفطان الأصالة والفخامة</p>
       <div class="iv-duo">
         <button type="button" class="iv-duo-item" onclick="ivOpenProduct('ae19bf5b-015d-4bc8-b5a8-cbb3116debcd','أبيض')">
-          <span class="iv-arch"><img src="/img/home/caftan-blanc.jpg" alt="القفطان القبائلي الأبيض – la Pérla" width="700" height="1244" fetchpriority="high" decoding="async"></span>
+          <span class="iv-arch"><img src="/img/home/caftan-blanc.jpg" srcset="/img/w720/home/caftan-blanc.webp 720w" sizes="50vw" alt="القفطان القبائلي الأبيض – la Pérla" width="700" height="1244" fetchpriority="high" decoding="async"></span>
           <span class="iv-duo-btn iv-duo-light">الأبيض</span>
         </button>
         <button type="button" class="iv-duo-item" onclick="ivOpenProduct('ae19bf5b-015d-4bc8-b5a8-cbb3116debcd','أسود')">
-          <span class="iv-arch"><img src="/img/home/caftan-noir.jpg" alt="القفطان القبائلي الأسود – la Pérla" width="700" height="1244" fetchpriority="high" decoding="async"></span>
+          <span class="iv-arch"><img src="/img/home/caftan-noir.jpg" srcset="/img/w720/home/caftan-noir.webp 720w" sizes="50vw" alt="القفطان القبائلي الأسود – la Pérla" width="700" height="1244" fetchpriority="high" decoding="async"></span>
           <span class="iv-duo-btn iv-duo-dark">الأسود</span>
         </button>
       </div>
@@ -432,10 +473,10 @@
     <section id="occasions" class="iv-sec">
       <h2 class="iv-h2">اطلبي حسب المناسبة</h2>
       <div class="iv-occ">
-        <a href="#collection" onclick="filterCategory('caftan')" class="iv-occ-tile"><img src="/img/home/caftan-blanc.jpg" alt="" loading="lazy"><span>ينّاير والأعراس</span></a>
-        <a href="#collection" onclick="filterCategory('jean')" class="iv-occ-tile"><img src="/img/home/jean-laperla.jpg" alt="" loading="lazy"><span>الخدمة والقراية</span></a>
-        <a href="#collection" onclick="filterCategory('all')" class="iv-occ-tile"><img src="/img/home/dress-jean.jpg" alt="" loading="lazy"><span>الخرجات</span></a>
-        <a href="#collection" onclick="filterCategory('sets')" class="iv-occ-tile"><img src="/img/home/set-jean.jpg" alt="" loading="lazy"><span>الراحة في الدار</span></a>
+        <a href="#collection" onclick="filterCategory('caftan')" class="iv-occ-tile"><img src="/img/home/caftan-blanc.jpg" srcset="/img/w720/home/caftan-blanc.webp 720w" sizes="(max-width: 480px) 50vw, 300px" alt="" loading="lazy"><span>ينّاير والأعراس</span></a>
+        <a href="#collection" onclick="filterCategory('jean')" class="iv-occ-tile"><img src="/img/home/jean-laperla.jpg" srcset="/img/w720/home/jean-laperla.webp 720w" sizes="(max-width: 480px) 50vw, 300px" alt="" loading="lazy"><span>الخدمة والقراية</span></a>
+        <a href="#collection" onclick="filterCategory('all')" class="iv-occ-tile"><img src="/img/home/dress-jean.jpg" srcset="/img/w720/home/dress-jean.webp 720w" sizes="(max-width: 480px) 50vw, 300px" alt="" loading="lazy"><span>الخرجات</span></a>
+        <a href="#collection" onclick="filterCategory('sets')" class="iv-occ-tile"><img src="/img/home/set-jean.jpg" srcset="/img/w720/home/set-jean.webp 720w" sizes="(max-width: 480px) 50vw, 300px" alt="" loading="lazy"><span>الراحة في الدار</span></a>
       </div>
     </section>
 
@@ -459,15 +500,15 @@
     <section class="iv-sec">
       <h2 class="iv-h2">قطعة وحدة، زوج ستايلات</h2>
       <div class="iv-two">
-        <figure><img src="/img/home/jean-hijab.jpg" alt="فستان الجين لابيرلا بالحجاب" loading="lazy"><figcaption>بالحجاب</figcaption></figure>
-        <figure><img src="/img/home/jean-laperla.jpg" alt="فستان الجين لابيرلا بلا حجاب" loading="lazy"><figcaption>بلا حجاب</figcaption></figure>
+        <figure><img src="/img/home/jean-hijab.jpg" srcset="/img/w720/home/jean-hijab.webp 720w" sizes="(max-width: 480px) 50vw, 300px" alt="فستان الجين لابيرلا بالحجاب" loading="lazy"><figcaption>بالحجاب</figcaption></figure>
+        <figure><img src="/img/home/jean-laperla.jpg" srcset="/img/w720/home/jean-laperla.webp 720w" sizes="(max-width: 480px) 50vw, 300px" alt="فستان الجين لابيرلا بلا حجاب" loading="lazy"><figcaption>بلا حجاب</figcaption></figure>
       </div>
       <button type="button" class="iv-link-btn" onclick="ivOpenProduct('dd06c95d-4013-4d02-841e-b6bbc891f2ba')">شوفي فستان الجين لابيرلا</button>
     </section>
 
     <!-- التغليف -->
     <section class="iv-pack">
-      <img src="/img/home/packaging.jpg" alt="التغليف الحقيقي تاع la Pérla" loading="lazy">
+      <img src="/img/home/packaging.jpg" srcset="/img/w720/home/packaging.webp 720w" sizes="(max-width: 480px) 50vw, 300px" alt="التغليف الحقيقي تاع la Pérla" loading="lazy">
       <div>
         <h2 class="iv-h2">هكذا توصلك طلبيتك</h2>
         <p>مغلّفة في كيس La Pérla مع بطاقة شكر. تشوفيها قبل، والخلاص كي تستلمي.</p>
@@ -478,11 +519,11 @@
     <section id="reviews" class="iv-sec">
       <h2 class="iv-h2">قالو علينا</h2>
       <div class="iv-revs">
-        <button type="button" onclick="openReviewLightbox('/img/caftan-kabyle/avis-5.jpg')"><img src="/img/caftan-kabyle/avis-5.jpg" alt="رسالة زبونة la Pérla" loading="lazy"></button>
-        <button type="button" onclick="openReviewLightbox('/img/caftan-kabyle/avis-2.jpg')"><img src="/img/caftan-kabyle/avis-2.jpg" alt="رسالة زبونة la Pérla" loading="lazy"></button>
-        <button type="button" onclick="openReviewLightbox('/img/caftan-kabyle/avis-3.jpg')"><img src="/img/caftan-kabyle/avis-3.jpg" alt="رسالة زبونة la Pérla" loading="lazy"></button>
-        <button type="button" onclick="openReviewLightbox('/img/caftan-kabyle/avis-1.jpg')" class="iv-rev-extra"><img src="/img/caftan-kabyle/avis-1.jpg" alt="رسالة زبونة la Pérla" loading="lazy"></button>
-        <button type="button" onclick="openReviewLightbox('/img/caftan-kabyle/avis-4.jpg')" class="iv-rev-extra"><img src="/img/caftan-kabyle/avis-4.jpg" alt="رسالة زبونة la Pérla" loading="lazy"></button>
+        <button type="button" onclick="openReviewLightbox('/img/caftan-kabyle/avis-5.jpg')"><img src="/img/caftan-kabyle/avis-5.jpg" srcset="/img/w720/caftan-kabyle/avis-5.webp 720w" sizes="(max-width: 480px) 50vw, 300px" alt="رسالة زبونة la Pérla" loading="lazy"></button>
+        <button type="button" onclick="openReviewLightbox('/img/caftan-kabyle/avis-2.jpg')"><img src="/img/caftan-kabyle/avis-2.jpg" srcset="/img/w720/caftan-kabyle/avis-2.webp 720w" sizes="(max-width: 480px) 50vw, 300px" alt="رسالة زبونة la Pérla" loading="lazy"></button>
+        <button type="button" onclick="openReviewLightbox('/img/caftan-kabyle/avis-3.jpg')"><img src="/img/caftan-kabyle/avis-3.jpg" srcset="/img/w720/caftan-kabyle/avis-3.webp 720w" sizes="(max-width: 480px) 50vw, 300px" alt="رسالة زبونة la Pérla" loading="lazy"></button>
+        <button type="button" onclick="openReviewLightbox('/img/caftan-kabyle/avis-1.jpg')" class="iv-rev-extra"><img src="/img/caftan-kabyle/avis-1.jpg" srcset="/img/w720/caftan-kabyle/avis-1.webp 720w" sizes="(max-width: 480px) 50vw, 300px" alt="رسالة زبونة la Pérla" loading="lazy"></button>
+        <button type="button" onclick="openReviewLightbox('/img/caftan-kabyle/avis-4.jpg')" class="iv-rev-extra"><img src="/img/caftan-kabyle/avis-4.jpg" srcset="/img/w720/caftan-kabyle/avis-4.webp 720w" sizes="(max-width: 480px) 50vw, 300px" alt="رسالة زبونة la Pérla" loading="lazy"></button>
       </div>
       <p class="iv-muted">رسائل حقيقية من زبونات La Pérla</p>
     </section>
@@ -775,6 +816,6 @@
       } catch (e) {}
     });
   </script>
-  <script defer src="/app.js?v=20261223b"></script>
+  <script defer src="/app.js?v=20261223c"></script>
 </body>
 </html>
