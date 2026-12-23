@@ -1370,6 +1370,8 @@
               status: o.status || localMatch?.status || 'قيد الانتظار',
               notes: meta?.notes !== undefined ? meta.notes : (localMatch?.notes || ''),
               confirmedBy: o.confirmed_by || '',
+              productName: o.product_name || '',
+              productId: o.product_id || '',
               fromSupabase: true
             };
           });
@@ -1898,8 +1900,16 @@
     }
 
 
-    /* ================= الطلبيات المكرّرة: نفس رقم الهاتف في 7 أيام ================= */
+    /* ================= الطلبيات المكرّرة: نفس رقم الهاتف ونفس المنتج في 7 أيام ================= */
     const phoneKey = (p) => String(p || '').replace(/[^0-9]/g, '').slice(-9);
+    // اسم المنتج بلا اللون وبلا «[باقة ...]» (نفس القاعدة تاع order_product_base في Supabase)
+    const productBase = (p) => {
+      const b = String(p || '').split(' – ')[0].replace(/\s*\[باقة.*$/, '').trim();
+      return b === 'قفطان قبايلي 2027' ? 'قفطان الأصالة و الفخامة' : b;
+    };
+    const sameProduct = (a, b) => (a.productId && b.productId)
+      ? a.productId === b.productId
+      : productBase(a.productName || a.product) === productBase(b.productName || b.product);
     function findDuplicateOrderIds(list) {
       const ids = new Set();
       const groups = {};
@@ -1908,7 +1918,7 @@
         if (g.length < 2) return;
         g.forEach(o => {
           if (o.status === 'في مكتب التوصيل' || o.status === 'تم التوصيل') return;
-          if (g.some(x => x !== o && Math.abs((x.createdAt || 0) - (o.createdAt || 0)) <= 7 * 86400000)) ids.add(o.id);
+          if (g.some(x => x !== o && sameProduct(x, o) && Math.abs((x.createdAt || 0) - (o.createdAt || 0)) <= 7 * 86400000)) ids.add(o.id);
         });
       });
       return ids;
@@ -1917,7 +1927,7 @@
     async function deleteDuplicateOrder(orderId) {
       const target = allOrdersList.find(o => o.id === orderId);
       if (!target || !target.supabaseId) return;
-      if (!confirm('تمسح الطلبية ' + orderId + ' (' + (target.customerName || '') + ') خاطر مكرّرة؟\nالطلبية الأخرى تاع نفس الرقم تبقى.')) return;
+      if (!confirm('تمسح الطلبية ' + orderId + ' (' + (target.customerName || '') + ') خاطر مكرّرة؟\nالطلبية الأخرى تاع نفس الرقم ونفس المنتج تبقى.')) return;
       const { error } = await db.rpc('delete_duplicate_order', { p_order_id: target.supabaseId });
       if (error) {
         const m = String(error.message || '');
