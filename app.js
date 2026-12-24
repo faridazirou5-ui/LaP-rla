@@ -527,6 +527,13 @@
       return (prod.sizes || '38, 40, 42, 44').split(',').map(s => s.trim()).filter(s => s.length > 0);
     }
 
+    // الزبونة هي اللي تختار مقاسها (إذا كاين غير مقاس واحد يتحط وحدو)
+    function startPair(prod) {
+      const p = getFirstValidPair(prod);
+      return { color: p.color, size: getProductSizesArray(prod).length > 1 ? '' : p.size };
+    }
+    function sizeMissing() { return bundleSelections.some(s => !s.size); }
+
     function getFirstValidPair(prod) {
       const colors = getProductColorsArray(prod);
       const sizes = getProductSizesArray(prod);
@@ -621,7 +628,7 @@
           subtitle: `${perUnit2.toLocaleString('ar-DZ')} دج لكل ${unitLabel}`,
           price: cfg.price2,
           save: save2 > 0 ? save2 : 0,
-          badge: !cfg.price3 ? 'الأكثر طلباً' : ''
+          badge: ''
         });
       }
 
@@ -655,7 +662,7 @@
             </div>
             <div class="text-left">
               <span class="text-sm font-black text-laperla-brown block whitespace-nowrap">${opt.price.toLocaleString('ar-DZ')} دج</span>
-              ${opt.save > 0 ? `<span class="inline-block bg-emerald-700 text-white text-[9.5px] font-black px-1.5 py-0.5 rounded-md mt-0.5">وفّر ${opt.save.toLocaleString('ar-DZ')} دج</span>` : ''}
+              ${opt.save > 0 ? `<span class="inline-block bg-emerald-700 text-white text-[9.5px] font-black px-1.5 py-0.5 rounded-md mt-0.5">وفّري ${opt.save.toLocaleString('ar-DZ')} دج</span>` : ''}
             </div>
           </div>
         `;
@@ -665,7 +672,7 @@
     function selectBundleQuantity(qty) {
       if (!currentProduct) return;
       selectedBundleQty = qty;
-      const defaultPair = getFirstValidPair(currentProduct);
+      const defaultPair = startPair(currentProduct);
 
       while (bundleSelections.length < qty) {
         bundleSelections.push({ color: defaultPair.color, size: defaultPair.size });
@@ -709,7 +716,7 @@
 
       container.innerHTML = bundleSelections.map((sel, slotIdx) => {
         const slotHeader = isMulti
-          ? `<div class="kb-slot-title">${escHtml(unitLabel)} ${slotIdx + 1} — ${escHtml(sel.color)} (${escHtml(sel.size)})</div>`
+          ? `<div class="kb-slot-title">${escHtml(unitLabel)} ${slotIdx + 1} — ${escHtml(sel.color)}${sel.size ? ` (${escHtml(sel.size)})` : ''}</div>`
           : '';
 
         const colorsHtml = prodColors.length > 1
@@ -718,7 +725,7 @@
                <div class="kb-chips">
                  ${prodColors.map(c => {
                    const isSelected = (c === sel.color);
-                   const availInCurrentSize = isVariantAvailable(currentProduct, c, sel.size);
+                   const availInCurrentSize = !sel.size || isVariantAvailable(currentProduct, c, sel.size);
                    const availAnywhere = prodSizes.some(s => isVariantAvailable(currentProduct, c, s));
                    let cls = 'kb-chip ';
                    if (isSelected) cls += 'is-on';
@@ -743,7 +750,7 @@
             ${slotHeader}
             ${colorsHtml}
             <div>
-              <label class="kb-label">المقاس *</label>
+              <label class="kb-label">${sel.size ? 'المقاس *' : 'اختاري مقاسك *'}</label>
               <div class="kb-sizes">${sizesHtml}</div>
             </div>
           </div>
@@ -753,7 +760,7 @@
       const sizeGuide = document.getElementById('kb-size-guide');
       if (sizeGuide) sizeGuide.style.display = prodSizes.some(sz => /^\d{2}$/.test(sz)) ? '' : 'none';
 
-      const allValid = bundleSelections.every(sel => isVariantAvailable(currentProduct, sel.color, sel.size));
+      const allValid = bundleSelections.every(sel => !sel.size || isVariantAvailable(currentProduct, sel.color, sel.size));
       const submitBtn = document.getElementById('submit-order-btn');
       if (!allValid) {
         submitBtn.disabled = true;
@@ -806,7 +813,7 @@
       const prodSizes = getProductSizesArray(currentProduct);
       const currentSize = bundleSelections[slotIdx].size;
 
-      if (isVariantAvailable(currentProduct, color, currentSize)) {
+      if (!currentSize || isVariantAvailable(currentProduct, color, currentSize)) {
         bundleSelections[slotIdx].color = color;
         showVariantNotice('');
         renderModalVariantSlots();
@@ -919,13 +926,16 @@
       selectedImageIndex = 0;
       colorPickedForImage = null;
       selectedBundleQty = 1;
-      const initialPair = getFirstValidPair(currentProduct);
+      const initialPair = startPair(currentProduct);
       bundleSelections = [{ color: initialPair.color, size: initialPair.size }];
 
-      document.getElementById('modal-title').textContent = currentProduct.title;
+      const isCaftan = String(currentProduct.id) === 'ae19bf5b-015d-4bc8-b5a8-cbb3116debcd';
+      const titleEl = document.getElementById('modal-title');
+      if (isCaftan) titleEl.innerHTML = '<span>القفطان القبائلي</span><span class="sp-fr" dir="ltr" lang="fr">Caftan Kabyle</span>';
+      else titleEl.textContent = currentProduct.title;
       document.getElementById('modal-price').textContent = `${parseInt(currentProduct.price).toLocaleString('ar-DZ')} دج`;
       const titleFrEl = document.getElementById('modal-title-fr');
-      if (titleFrEl) titleFrEl.textContent = currentProduct.titleFr || '';
+      if (titleFrEl) titleFrEl.textContent = isCaftan ? '' : (currentProduct.titleFr || '');
       const oldPriceNum = parseInt(String(currentProduct.oldPrice || '').replace(/[^0-9]/g, ''), 10);
       document.getElementById('modal-old-price').textContent = oldPriceNum ? `${oldPriceNum.toLocaleString('ar-DZ')} دج` : (currentProduct.oldPrice || '');
       document.getElementById('modal-description').textContent = currentProduct.description || '';
@@ -1035,7 +1045,7 @@
 
     function scrollToOrderForm() {
       trackStep('sticky');
-      const target = document.getElementById('modal-bundle-section');
+      const target = document.getElementById('modal-variants-slots-container');
       const anchor = (target && !target.classList.contains('hidden')) ? target : document.getElementById('order-form');
       if (anchor) anchor.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
@@ -1183,7 +1193,7 @@
 
       document.getElementById('price-item-summary').textContent = `${itemsPrice.toLocaleString('ar-DZ')} دج`;
       updateStickyPrice();
-      document.getElementById('price-shipping-summary').textContent = wilayaCode ? `${shipping.toLocaleString('ar-DZ')} دج` : 'حسب الولاية';
+      document.getElementById('price-shipping-summary').textContent = wilayaCode ? `${shipping.toLocaleString('ar-DZ')} دج` : `ابتداءً من ${Math.min(...Object.values(shippingRatesByWilaya).map(r => r.desk)).toLocaleString('ar-DZ')} دج`;
       document.getElementById('price-total-summary').textContent = `${total.toLocaleString('ar-DZ')} دج`;
     }
 
@@ -1286,6 +1296,11 @@
       const botTrap = document.getElementById('bot-trap-field')?.value;
       if (botTrap) return false;
 
+      if (sizeMissing()) {
+        showVariantNotice('اختاري مقاسك من فضلك 👆');
+        document.getElementById('modal-variants-slots-container').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
       const allValid = bundleSelections.every(sel => isVariantAvailable(currentProduct, sel.color, sel.size));
       if (!allValid) {
         alert(`⚠️ عذراً، أحد المقاسات المختارة غير متوفر حالياً. يرجى اختيار مقاس أو لون متوفر.`);

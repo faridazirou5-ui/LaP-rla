@@ -411,6 +411,27 @@
     }
     @media (prefers-reduced-motion:reduce){.iv-arch img,.iv-card-img img{transition:none}}
   </style>
+
+  <style>
+    /* ===== النسخة المبسّطة ===== */
+    #product-modal .kb-page{background:#FAF7F1}
+    .kb-hero-frame{min-height:0 !important;height:64vh;height:64svh}
+    #modal-slides{height:100%}
+    #modal-slides>*{height:100% !important;min-height:0 !important}
+    #modal-slides img{width:100% !important;height:100% !important;max-height:none !important;object-fit:cover;object-position:50% 20%}
+    #kb-gallery.kb-hero #modal-thumbnails{justify-content:safe center}
+    .kb-title-block h2{font-size:clamp(19px,5.6vw,24px) !important;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:center;gap:2px 10px}
+    .sp-fr{font-family:'Playfair Display',Georgia,serif;font-weight:800;font-size:.92em;color:#8A1538;white-space:nowrap}
+    #modal-save-line,#ad-match-banner,.kb-socials,#modal-desc-heading{display:none !important}
+    .kb-label{font-size:14px !important}
+    .sp-trust{margin-top:16px;text-align:center;font-size:13.5px;font-weight:800;color:#1E7B3C}
+    .kb-info-box{background:#fff !important;border:1.5px solid #E3D6C2 !important;box-shadow:none !important;margin-top:8px !important}
+    .kb-info-box .kb-h3{justify-content:center;font-size:14px}
+    .kb-sum{background:transparent !important;border:0 !important;padding:12px 4px 0 !important}
+    #submit-order-btn{font-size:16px;padding:15px 14px}
+    .sp-desc summary{cursor:pointer;font-size:14px;font-weight:800;color:#2B1A0E}
+    .sp-desc[open] summary{margin-bottom:8px}
+  </style>
 </head>
 <body class="selection:bg-laperla-gold selection:text-white">
 
@@ -607,11 +628,6 @@
       <form id="order-form" onsubmit="handleCustomerOrder(event)">
         <input type="text" id="bot-trap-field" name="website_url_check" style="display:none !important;position:absolute;left:-9999px;" tabindex="-1" autocomplete="off">
 
-        <div id="modal-bundle-section" class="hidden">
-          <label class="kb-label">اختاري العرض المناسب لكِ *</label>
-          <div id="modal-bundle-options" class="space-y-2"></div>
-        </div>
-
         <div id="modal-variants-slots-container"></div>
 
         <div id="variant-availability-notice" class="hidden mt-2.5 bg-amber-50 border border-amber-300 text-amber-900 p-2.5 rounded-xl text-xs font-bold flex items-start gap-2">
@@ -619,9 +635,15 @@
           <span id="variant-notice-text"></span>
         </div>
 
+        <div id="modal-bundle-section" class="hidden">
+          <label class="kb-label">شحال من قطعة؟</label>
+          <div id="modal-bundle-options" class="space-y-2"></div>
+        </div>
+
         <!-- إطار معلومات الزبونة: باش تبان الاستمارة وحدها وما تتشتتش -->
+        <div class="sp-trust">✅ تشوفيها قبل ما تخلّصي · الدفع عند الاستلام</div>
         <div class="kb-info-box">
-        <h3 class="kb-h3">📝 املئي الاستمارة في الأسفل لتأكيد الطلب 👇</h3>
+        <h3 class="kb-h3">عمّري معلوماتك ونعيطولك للتأكيد</h3>
 
         <label class="kb-label">الاسم *</label>
         <input type="text" id="order-name" required placeholder="مثال: مريم" class="kb-input">
@@ -674,23 +696,6 @@
         </button>
       </form>
 
-      <!-- جدول القياسات تحت زر الطلب (يبان غير للقطع اللي مقاساتها بالأرقام) -->
-      <div id="kb-size-guide" class="kb-sg">
-        <div class="kb-sg-title">📏 جدول قياسات La PÉRLA</div>
-        <table>
-          <thead><tr><th>المقاس</th><th>محيط الصدر</th><th>محيط الخصر</th><th>محيط الأرداف</th></tr></thead>
-          <tbody>
-              <tr><td>38</td><td>88 سم</td><td>68 سم</td><td>94 سم</td></tr>
-              <tr><td>40</td><td>92 سم</td><td>72 سم</td><td>98 سم</td></tr>
-              <tr><td>42</td><td>96 سم</td><td>76 سم</td><td>102 سم</td></tr>
-              <tr><td>44</td><td>100 سم</td><td>80 سم</td><td>106 سم</td></tr>
-              <tr><td>46</td><td>104 سم</td><td>84 سم</td><td>110 سم</td></tr>
-              <tr><td>48</td><td>110 سم</td><td>90 سم</td><td>116 سم</td></tr>
-              <tr><td>50</td><td>116 سم</td><td>96 سم</td><td>122 سم</td></tr>
-          </tbody>
-        </table>
-      </div>
-
       <!-- آراء الزبونات: تحت زر الطلب -->
       <div id="modal-reviews-section" class="hidden mt-4">
         <label class="kb-label" style="margin-top:0">آراء زبوناتنا ★★★★★</label>
@@ -700,9 +705,10 @@
       <!-- الوصف: عنوان كبير، الوصف بالعربية ثم بالفرنسية، ثم رقم خدمة الزبائن (واتساب) -->
       <div class="mt-4 bg-white border border-[#ECECEC] rounded-2xl p-3.5">
         <h3 id="modal-desc-heading" class="kb-desc-heading" dir="ltr" style="display:none"></h3>
-        <label class="kb-label" style="margin-top:0">وصف وخامة القطعة</label>
+        <details class="sp-desc"><summary>وصف القطعة والقماش</summary>
         <p id="modal-description" class="text-xs text-neutral-800 leading-relaxed font-bold whitespace-pre-line"></p>
         <p id="modal-description-fr" class="kb-desc-fr" dir="ltr" lang="fr" style="display:none"></p>
+        </details>
         <div class="kb-desc-contact">
           <p>لمزيد من المعلومات، يمكنك التواصل مع خدمة الزبائن على الرقم التالي:</p>
           <p dir="ltr" lang="fr">Pour plus d'informations, contactez notre service client :</p>
@@ -816,6 +822,6 @@
       } catch (e) {}
     });
   </script>
-  <script defer src="/app.js?v=20261223d"></script>
+  <script defer src="/app.js?v=20261224a"></script>
 </body>
 </html>
