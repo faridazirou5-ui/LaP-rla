@@ -137,5 +137,28 @@
    "soft-impact",
    "sparkle"
   ]
+ },
+ {
+  "date": "2026-12-24",
+  "video": "posts/2026-12-24-sbah/reel.mp4",
+  "music": "music/library/mixkit/lazy-camel.mp3",
+  "offset": 29.5,
+  "sfx": [
+   "cinematic-rise",
+   "fabric",
+   "soft-impact",
+   "sparkle",
+   "whoosh"
+  ]
+ },
+ {
+  "date": "2026-12-24",
+  "video": "posts/2026-12-24-sbah/story.mp4",
+  "music": "music/library/mixkit/island-beat.mp3",
+  "offset": 75.0,
+  "sfx": [
+   "pop",
+   "sparkle"
+  ]
  }
 ]

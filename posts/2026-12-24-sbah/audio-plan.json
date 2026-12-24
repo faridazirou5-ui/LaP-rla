@@ -1,0 +1,30 @@
+{
+  "analysis": {
+    "1_product": "قفطان الأصالة والفخامة (الأبيض والأسود) كخلفية لقصة التراث",
+    "2_age_group": "45+ (ويوصل للـ 25–35 بالمنشن: بنتك ولا يماك)",
+    "3_mood": "حنين ودفا ← فخر بالتراث ← رغبة نورّثو للبنت",
+    "4_angle": "8 القصص والذكريات + 12 جهاز العروس والمناسبات + 14 النقاش (منشني بنتك ولا يماك)",
+    "5_pace": "هادي وسينمائي: 6 مشاهد 2.4–3.8ث، زوم بطيء وانتقالات ناعمة (xfade 8)، كتابة كبيرة",
+    "6_message": "عاطفي: القفطان القبائلي ذكرى تتوارث (جدّتك، يماك، أنتِ ← بنتك). بلا سعر. للمناسبات والجهاز برك",
+    "7_goal": "انتشار ومشاركات (منشن بين الأم والبنت)، ثقة وارتباط بالعلامة، ومن بعد رغبة",
+    "music_choice": "Lazy Camel (Mixkit، 60 BPM، emotional/oriental/heritage): شرقي هادي ودافي يخدم الحنين؛ أول استعمال، best_offset 29.5",
+    "sfx_choice": "fabric تحت الهوك (الطرز من قريب)، whoosh خفيف بين الأجيال، cinematic-rise قبل «وأنتِ؟»، soft-impact خفيف عند السؤال، sparkle على الخاتمة"
+  },
+  "video": "posts/2026-12-24-sbah/reel_silent.mp4",
+  "out": "posts/2026-12-24-sbah/reel.mp4",
+  "music": "music/library/mixkit/lazy-camel.mp3",
+  "music_offset": 29.5,
+  "music_gain_db": -4,
+  "fade_in": 0.05,
+  "fade_out": 1.8,
+  "dips": [{"from": 2.4, "to": 7.3, "db": -2}],
+  "swells": [{"from": 7.4, "to": 10.0, "db": 2}],
+  "sfx": [
+    {"t": 0.05, "name": "fabric", "db": -12},
+    {"t": 2.35, "name": "whoosh", "db": -15},
+    {"t": 4.85, "name": "whoosh", "db": -15},
+    {"t": 6.70, "name": "cinematic-rise", "db": -14},
+    {"t": 7.40, "name": "soft-impact", "db": -13},
+    {"t": 12.50, "name": "sparkle", "db": -14}
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "analysis": {
+    "1_product": "بلا منتج (سؤال فكاهي للنساء، القفطان الأسود مضبّب في الخلفية)",
+    "2_age_group": "25–35 و18–25",
+    "3_mood": "ابتسامة وخفّة",
+    "4_angle": "9 الفكاهة والمواقف النسائية + 14 النقاش (جاوبينا في الرسائل)",
+    "5_pace": "3 بطاقات نص، 2.4–3.8ث، انتقالات ناعمة",
+    "6_message": "تفاعلي: لبسة ينّاير تحضّريها من ضرك ولا الليلة اللي قبل؟",
+    "7_goal": "تفاعل (رسائل) وانتباه لينّاير",
+    "music_choice": "Island Beat (Mixkit، interactive/light/humor): خفيف ومبتسم، أول استعمال. offset 75 (best_offset 41.1 و20 عطاو ذروة فوق −1 dBTP)",
+    "sfx_choice": "pop على كل بطاقة نص، sparkle على الخاتمة"
+  },
+  "video": "posts/2026-12-24-sbah/story_silent.mp4",
+  "out": "posts/2026-12-24-sbah/story.mp4",
+  "music": "music/library/mixkit/island-beat.mp3",
+  "music_offset": 75.0,
+  "music_gain_db": -7,
+  "fade_in": 0.05,
+  "fade_out": 1.2,
+  "dips": [],
+  "swells": [],
+  "sfx": [
+    {"t": 0.10, "name": "pop", "db": -16},
+    {"t": 2.40, "name": "pop", "db": -16},
+    {"t": 6.00, "name": "pop", "db": -16},
+    {"t": 8.20, "name": "sparkle", "db": -15}
+  ]
+}
