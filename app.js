@@ -488,7 +488,7 @@
       setCommuneTextMode(false);
       communeSelect.innerHTML = '<option value="">-- اختاري البلدية --</option>';
 
-      // البلدية تتمسح كي تتبدل الولاية، والسعر يتخبى حتى تختار البلدية
+      // سعر التوصيل يبان دغيا كي تختار الولاية، ما يستناش تحميل البلديات
       calculateShippingCost();
 
       if (!wilayaCode) { return; }
@@ -1252,8 +1252,8 @@
       if (!currentProduct) return;
       const wilayaCode = document.getElementById('order-wilaya').value;
       const shippingType = document.querySelector('input[name="order-shipping-type"]:checked')?.value || 'home';
-      // سعر التوصيل ما يبان حتى تختار الزبونة الولاية والبلدية الزوج
-      const placeChosen = !!(wilayaCode && getSelectedCommune());
+      // سعر التوصيل يبان كي تختار الزبونة الولاية (للمنزل ولا للمكتب حسب الزر المختار)، وقبلها ما يتكتب والو
+      const placeChosen = !!wilayaCode;
 
       let shipping = 0;
       if (placeChosen) {
@@ -1273,7 +1273,7 @@
 
       document.getElementById('price-item-summary').textContent = `${itemsPrice.toLocaleString('ar-DZ')} دج`;
       updateStickyPrice();
-      document.getElementById('price-shipping-summary').textContent = placeChosen ? `${shipping.toLocaleString('ar-DZ')} دج` : 'يبان كي تختاري الولاية والبلدية';
+      document.getElementById('price-shipping-summary').textContent = placeChosen ? `${shipping.toLocaleString('ar-DZ')} دج` : '';
       document.getElementById('price-total-summary').textContent = `${total.toLocaleString('ar-DZ')} دج`;
     }
 
