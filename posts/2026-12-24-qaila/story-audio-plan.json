@@ -1,0 +1,27 @@
+{
+  "analysis": {
+    "1_product": "فستان الجين لابيرلا (تشويقة للريل)",
+    "2_age_group": "18–25 و25–35",
+    "3_mood": "فضول وابتسامة",
+    "4_angle": "1 الفضول والتشويق (ريل جديد في الصفحة) + 9 الفكاهة",
+    "5_pace": "3 مشاهد 2.2–3.2ث، زوم خفيف",
+    "6_message": "تشويقة: 7:52 والخدمة في 8، شوفي كيفاش تفكّت، روحي للصفحة",
+    "7_goal": "يدّي المشاهدات من الستوري للريل",
+    "music_choice": "Pop 08 (Mixkit، 60 BPM، interactive/light/chill-pop): مختلف على الريل؛ آخر استعمال 19/12 offset 115 → بلاصة جديدة 30",
+    "sfx_choice": "pop على أول بطاقة، whoosh على الثانية، sparkle على الخاتمة"
+  },
+  "video": "posts/2026-12-24-qaila/story_silent.mp4",
+  "out": "posts/2026-12-24-qaila/story.mp4",
+  "music": "music/library/mixkit/pop-08.mp3",
+  "music_offset": 30.0,
+  "music_gain_db": -6,
+  "fade_in": 0.05,
+  "fade_out": 1.2,
+  "dips": [],
+  "swells": [],
+  "sfx": [
+    {"t": 0.05, "name": "pop", "db": -15},
+    {"t": 2.20, "name": "whoosh", "db": -16},
+    {"t": 4.60, "name": "sparkle", "db": -15}
+  ]
+}

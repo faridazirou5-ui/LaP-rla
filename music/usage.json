@@ -160,5 +160,28 @@
    "pop",
    "sparkle"
   ]
+ },
+ {
+  "date": "2026-12-24",
+  "video": "posts/2026-12-24-qaila/reel.mp4",
+  "music": "music/library/mixkit/see-line-funk.mp3",
+  "offset": 40.0,
+  "sfx": [
+   "fabric",
+   "pop",
+   "sparkle",
+   "whoosh"
+  ]
+ },
+ {
+  "date": "2026-12-24",
+  "video": "posts/2026-12-24-qaila/story.mp4",
+  "music": "music/library/mixkit/pop-08.mp3",
+  "offset": 30.0,
+  "sfx": [
+   "pop",
+   "sparkle",
+   "whoosh"
+  ]
  }
 ]
