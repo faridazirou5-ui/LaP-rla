@@ -427,6 +427,17 @@
     .sp-fr{font-family:'Playfair Display',Georgia,serif;font-weight:800;font-size:.92em;color:#8A1538;white-space:nowrap}
     #modal-save-line,#ad-match-banner,.kb-socials,#modal-desc-heading{display:none !important}
     .kb-label{font-size:14px !important}
+    .kb-trust-top{margin-top:12px;background:#FFFFFF;border:1px solid #ECECEC;border-radius:16px;padding:12px}
+    .kb-trust-reviews{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+    .kb-trust-reviews button{display:block;aspect-ratio:3/4;border-radius:12px;overflow:hidden;border:1px solid #ECECEC;background:#FFFFFF;padding:0}
+    .kb-trust-reviews img{width:100%;height:100%;object-fit:cover;object-position:center}
+    .kb-trust-lines{margin:10px 0 0;padding:0;list-style:none;font-size:13px;font-weight:800;color:#2B1A0E;line-height:1.7}
+    .kb-size.kb-size-unknown{grid-column:1/-1;font-size:13px}
+    .kb-size-help{margin-top:6px;font-size:12.5px;font-weight:800;color:#1E7B3C}
+    .kb-sizes.kb-attn{animation:kbAttn .45s ease 3}
+    @keyframes kbAttn{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+    .kb-hint{margin-top:4px;font-size:11px;font-weight:700;color:#7A6A58;line-height:1.4}
+    .kb-wa-order{width:100%;margin-top:10px;display:flex;align-items:center;justify-content:center;gap:8px;background:#FFFFFF;color:#128C3E;border:2px solid #25D366;font-size:14px;font-weight:800;border-radius:14px;padding:10px 14px;text-decoration:none}
     .sp-trust{margin-top:16px;text-align:center;font-size:13.5px;font-weight:800;color:#1E7B3C}
     .kb-info-box{background:#fff !important;border:1.5px solid #E3D6C2 !important;box-shadow:none !important;margin-top:8px !important}
     .kb-info-box .kb-h3{justify-content:center;font-size:14px}
@@ -628,6 +639,16 @@
         <div id="ad-match-sub" class="kb-promo-sub"></div>
       </div>
 
+      <!-- قبل الاستمارة (القفطان برك): زوج آراء فيهم صورة القفطان وسطرين على القماش، باش الزبونة تتطمّن قبل ما تبدا -->
+      <div id="kb-trust-top" class="kb-trust-top" style="display:none">
+        <div class="kb-label" style="margin-top:0">قالو علينا الزبونات اللي لبسوه ★★★★★</div>
+        <div id="kb-trust-reviews" class="kb-trust-reviews"></div>
+        <ul class="kb-trust-lines">
+          <li>🧵 القماش مازيراتي، ناعم وأنيق</li>
+          <li>✨ غالون قبائلي على طول الواجهة والأكمام، مع حزام قبائلي</li>
+        </ul>
+      </div>
+
       <form id="order-form" onsubmit="handleCustomerOrder(event)">
         <input type="text" id="bot-trap-field" name="website_url_check" style="display:none !important;position:absolute;left:-9999px;" tabindex="-1" autocomplete="off">
 
@@ -660,9 +681,10 @@
             <select id="order-wilaya" required onchange="onWilayaChange()" class="kb-input"><option value="">اختاري الولاية...</option></select>
           </div>
           <div>
-            <label class="kb-label">البلدية *</label>
+            <label class="kb-label" id="order-commune-label">البلدية *</label>
             <select id="order-commune" required class="kb-input"><option value="">اختر الولاية أولاً</option></select>
             <input type="text" id="order-commune-text" maxlength="80" placeholder="اكتبي اسم البلدية" class="kb-input" style="display:none">
+            <div id="order-commune-hint" class="kb-hint" style="display:none">ما لقيتيهاش؟ ابعثي برك ونكمّلوها معاك في المكالمة</div>
           </div>
         </div>
 
@@ -697,6 +719,11 @@
           <span>أطلبي الآن – الدفع عند الاستلام</span>
           <i data-lucide="check-circle" class="w-5 h-5 shrink-0"></i>
         </button>
+        <!-- اطلبي بالواتساب (القفطان برك): الرسالة فيها اللون والمقاس اللي اختارتهم -->
+        <a id="kb-wa-order" href="https://wa.me/213542634573" target="_blank" rel="noopener" class="kb-wa-order" style="display:none" onclick="trackStep('wa')">
+          <svg width="20" height="20" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 7L3 29l6.4-2c2 1.1 4.3 1.6 6.6 1.6 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.3c-2.1 0-4.1-.6-5.9-1.7l-.4-.2-3.8 1.2 1.2-3.7-.3-.4c-1.2-1.8-1.8-3.8-1.8-5.9C5 10 9.9 5.2 16 5.2S27 10 27 15.9 22.1 26.3 16 26.3zm6-7.8c-.3-.2-2-1-2.3-1.1-.3-.1-.5-.2-.8.2-.2.3-.9 1.1-1.1 1.3-.2.2-.4.3-.7.1-.3-.2-1.4-.5-2.7-1.6-1-.9-1.7-2-1.9-2.3-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.5 0-.6l-1.1-2.6c-.3-.7-.6-.6-.8-.6h-.7c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.3 1.4 3.5c.2.2 2.4 3.6 5.8 5.1.8.3 1.4.5 1.9.7.8.3 1.6.2 2.2.1.7-.1 2-.8 2.3-1.6.3-.8.3-1.5.2-1.6-.1-.2-.3-.3-.7-.5z"/></svg>
+          <span>ولا اطلبي بالواتساب</span>
+        </a>
       </form>
 
       <!-- آراء الزبونات: تحت زر الطلب -->
@@ -825,6 +852,6 @@
       } catch (e) {}
     });
   </script>
-  <script defer src="/app.js?v=20261224c"></script>
+  <script defer src="/app.js?v=20261224d"></script>
 </body>
 </html>

@@ -211,7 +211,16 @@
 
     
 
+    // القفطان القبائلي: إضافات خاصة بصفحتو (زر «ما نعرفش مقاسي»، آراء فوق الاستمارة، الواتساب، البلدية ماشي إجبارية)
+    const CAFTAN_ID = 'ae19bf5b-015d-4bc8-b5a8-cbb3116debcd';
+    const SIZE_UNKNOWN = 'ما تعرفش المقاس';
+    const STORE_WA = '213542634573';
+    const CAFTAN_TOP_REVIEWS = ['/img/caftan-kabyle/avis-6.jpg', '/img/caftan-kabyle/avis-7.jpg'];
+    function isCaftanProduct(prod) { return !!prod && String(prod.id) === CAFTAN_ID; }
+    function communeIsRequired() { return !isCaftanProduct(currentProduct); }
+
     function isVariantAvailable(product, color, size) {
+      if (size === SIZE_UNKNOWN) return true;
       if (!product || !product.disabledVariants || product.disabledVariants.length === 0) return true;
       return !product.disabledVariants.includes(`${color}||${size}`);
     }
@@ -460,9 +469,9 @@
       const communeText = document.getElementById('order-commune-text');
       if (!communeSelect || !communeText) return;
       communeSelect.style.display = on ? 'none' : '';
-      communeSelect.required = !on;
+      communeSelect.required = !on && communeIsRequired();
       communeText.style.display = on ? '' : 'none';
-      communeText.required = on;
+      communeText.required = on && communeIsRequired();
       if (!on) communeText.value = '';
     }
 
@@ -743,7 +752,12 @@
           if (isSelected && isAvail) cls += 'is-on';
           else if (!isAvail) cls += 'is-off';
           return `<button type="button" onclick="onCustomerSelectSlotSize(${slotIdx}, '${escAttr(s)}')" class="${cls}">${escHtml(s)}</button>`;
-        }).join('');
+        }).join('') + (isCaftanProduct(currentProduct)
+          ? `<button type="button" onclick="onCustomerSelectSlotSize(${slotIdx}, '${escAttr(SIZE_UNKNOWN)}')" class="kb-size kb-size-unknown ${sel.size === SIZE_UNKNOWN ? 'is-on' : ''}">🤍 ما نعرفش مقاسي</button>`
+          : '');
+        const sizeHelp = sel.size === SIZE_UNKNOWN
+          ? '<div class="kb-size-help">ماكاش مشكل، نعيطولك ونعاونوك تختاري مقاسك 🤍</div>'
+          : '';
 
         return `
           <div class="${isMulti ? 'kb-slot' : ''}">
@@ -752,6 +766,7 @@
             <div>
               <label class="kb-label">${sel.size ? 'المقاس *' : 'اختاري مقاسك *'}</label>
               <div class="kb-sizes">${sizesHtml}</div>
+              ${sizeHelp}
             </div>
           </div>
         `;
@@ -771,7 +786,51 @@
         submitBtn.classList.remove('opacity-50', 'cursor-not-allowed');
         submitBtn.innerHTML = `<span>أطلبي الآن – الدفع عند الاستلام</span><i data-lucide="check-circle" class="w-5 h-5 shrink-0"></i>`;
       }
+      updateWaOrderLink();
       lucide.createIcons();
+    }
+
+    // رابط «اطلبي بالواتساب»: الرسالة فيها اللون والمقاس اللي اختارتهم الزبونة
+    function updateWaOrderLink() {
+      const a = document.getElementById('kb-wa-order');
+      if (!a) return;
+      if (!isCaftanProduct(currentProduct)) { a.style.display = 'none'; return; }
+      const sizeTxt = s => !s ? 'مازال ما اخترتش' : (s === SIZE_UNKNOWN ? 'ما نعرفش مقاسي' : s);
+      let msg = 'السلام عليكم، حابة نطلب القفطان القبائلي 🤍';
+      if (bundleSelections.length > 1) {
+        msg += `\nعرض ${bundleSelections.length} قطع:`;
+        bundleSelections.forEach((sel, i) => { msg += `\nقطعة ${i + 1}: اللون ${sel.color} – المقاس ${sizeTxt(sel.size)}`; });
+      } else if (bundleSelections[0]) {
+        msg += `\nاللون: ${bundleSelections[0].color}\nالمقاس: ${sizeTxt(bundleSelections[0].size)}`;
+      }
+      a.href = `https://wa.me/${STORE_WA}?text=${encodeURIComponent(msg)}`;
+      a.style.display = '';
+    }
+
+    // فوق الاستمارة: زوج آراء فيهم صورة القفطان + سطرين على القماش (القفطان برك)
+    function renderTopTrust() {
+      const box = document.getElementById('kb-trust-top');
+      const grid = document.getElementById('kb-trust-reviews');
+      if (!box || !grid) return;
+      if (!isCaftanProduct(currentProduct)) { box.style.display = 'none'; grid.innerHTML = ''; return; }
+      grid.innerHTML = CAFTAN_TOP_REVIEWS.map((src, i) => {
+        const set = lpSlideSet(src);
+        return `<button type="button" onclick="openReviewLightbox('${src}')" aria-label="رأي زبونة على القفطان ${i + 1}"><img src="${src}"${set ? ` srcset="${set}" sizes="(max-width: 480px) 50vw, 240px" onerror="if(this.srcset){this.removeAttribute('srcset')}"` : ''} alt="رأي زبونة على القفطان القبائلي" loading="lazy" decoding="async"></button>`;
+      }).join('');
+      box.style.display = '';
+    }
+
+    // البلدية: في صفحة القفطان ماشي إجبارية، المسيّرة تكملها في المكالمة
+    function applyCommuneRule() {
+      const req = communeIsRequired();
+      const sel = document.getElementById('order-commune');
+      const txt = document.getElementById('order-commune-text');
+      const lbl = document.getElementById('order-commune-label');
+      const hint = document.getElementById('order-commune-hint');
+      if (sel) sel.required = req && sel.style.display !== 'none';
+      if (txt) txt.required = req && txt.style.display !== 'none';
+      if (lbl) lbl.textContent = req ? 'البلدية *' : 'البلدية';
+      if (hint) hint.style.display = req ? 'none' : '';
     }
 
     // كي تختار الزبونة لون: نوريو الصورة اللي فيها القطعة كاملة بهاذ اللون (حسب اسم الصورة: blanc / noir ...)
@@ -968,6 +1027,8 @@
       renderModalProductReviews(currentProduct.reviewImages || []);
       renderModalBundleSelector();
       renderModalVariantSlots();
+      renderTopTrust();
+      applyCommuneRule();
 
       const imagesList = (currentProduct.images && currentProduct.images.length > 0) ? currentProduct.images : [
         'https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&q=80&w=800'
@@ -1048,6 +1109,13 @@
       const target = document.getElementById('modal-variants-slots-container');
       const anchor = (target && !target.classList.contains('hidden')) ? target : document.getElementById('order-form');
       if (anchor) anchor.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      // إذا مازال ما اختارتش المقاس: نفكروها
+      if (currentProduct && sizeMissing()) {
+        showVariantNotice('اختاري المقاس 👆');
+        document.querySelectorAll('#modal-variants-slots-container .kb-sizes').forEach(el => {
+          el.classList.remove('kb-attn'); void el.offsetWidth; el.classList.add('kb-attn');
+        });
+      }
     }
 
     // الصورة الكبيرة: شريط صور يتسحب بالإصبع (سحب لليمين/اليسار يبدّل الصورة)
@@ -1309,7 +1377,7 @@
       if (botTrap) return false;
 
       if (sizeMissing()) {
-        showVariantNotice('اختاري مقاسك من فضلك 👆');
+        showVariantNotice(isCaftanProduct(currentProduct) ? 'اختاري مقاسك 👆 ولا اضغطي «ما نعرفش مقاسي»' : 'اختاري مقاسك من فضلك 👆');
         document.getElementById('modal-variants-slots-container').scrollIntoView({ behavior: 'smooth', block: 'center' });
         return;
       }
@@ -1349,7 +1417,7 @@
       const name = document.getElementById('order-name').value.trim();
       const wilayaSelect = document.getElementById('order-wilaya');
       const wilayaName = wilayaSelect.options[wilayaSelect.selectedIndex]?.text || '';
-      const commune = getSelectedCommune() || 'المركز';
+      const commune = getSelectedCommune() || (isCaftanProduct(currentProduct) ? 'غير محددة (تكمّلها المسيّرة)' : 'المركز');
       const isHome = document.querySelector('input[name="order-shipping-type"]:checked')?.value === 'home';
       const shippingType = isHome ? 'توصيل للمنزل' : 'استلام من مكتب التوصيل';
 
