@@ -479,7 +479,7 @@
       setCommuneTextMode(false);
       communeSelect.innerHTML = '<option value="">-- اختاري البلدية --</option>';
 
-      // سعر التوصيل يبان دغيا كي تختار الولاية، ما يستناش تحميل البلديات
+      // البلدية تتمسح كي تتبدل الولاية، والسعر يتخبى حتى تختار البلدية
       calculateShippingCost();
 
       if (!wilayaCode) { return; }
@@ -1170,13 +1170,25 @@
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', setupPhoneFieldValidation);
     else setupPhoneFieldValidation();
 
+    // كي تختار الزبونة البلدية (من القائمة ولا تكتبها بيدها) يبان سعر التوصيل
+    function setupCommuneShippingListeners() {
+      const sel = document.getElementById('order-commune');
+      const txt = document.getElementById('order-commune-text');
+      if (sel && !sel.dataset.shipInit) { sel.dataset.shipInit = '1'; sel.addEventListener('change', calculateShippingCost); }
+      if (txt && !txt.dataset.shipInit) { txt.dataset.shipInit = '1'; txt.addEventListener('input', calculateShippingCost); }
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', setupCommuneShippingListeners);
+    else setupCommuneShippingListeners();
+
     function calculateShippingCost() {
       if (!currentProduct) return;
       const wilayaCode = document.getElementById('order-wilaya').value;
       const shippingType = document.querySelector('input[name="order-shipping-type"]:checked')?.value || 'home';
+      // سعر التوصيل ما يبان حتى تختار الزبونة الولاية والبلدية الزوج
+      const placeChosen = !!(wilayaCode && getSelectedCommune());
 
       let shipping = 0;
-      if (wilayaCode) {
+      if (placeChosen) {
         if (shippingRatesByWilaya[wilayaCode]) {
           shipping = shippingType === 'home' ? shippingRatesByWilaya[wilayaCode].home : shippingRatesByWilaya[wilayaCode].desk;
         } else {
@@ -1193,7 +1205,7 @@
 
       document.getElementById('price-item-summary').textContent = `${itemsPrice.toLocaleString('ar-DZ')} دج`;
       updateStickyPrice();
-      document.getElementById('price-shipping-summary').textContent = wilayaCode ? `${shipping.toLocaleString('ar-DZ')} دج` : `ابتداءً من ${Math.min(...Object.values(shippingRatesByWilaya).map(r => r.desk)).toLocaleString('ar-DZ')} دج`;
+      document.getElementById('price-shipping-summary').textContent = placeChosen ? `${shipping.toLocaleString('ar-DZ')} دج` : 'يبان كي تختاري الولاية والبلدية';
       document.getElementById('price-total-summary').textContent = `${total.toLocaleString('ar-DZ')} دج`;
     }
 
