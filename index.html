@@ -415,10 +415,13 @@
   <style>
     /* ===== النسخة المبسّطة ===== */
     #product-modal .kb-page{background:#FAF7F1}
-    .kb-hero-frame{min-height:0 !important;height:64vh;height:64svh}
+    .kb-hero-frame{min-height:0 !important;height:68vh;height:68svh}
     #modal-slides{height:100%}
     #modal-slides>*{height:100% !important;min-height:0 !important}
-    #modal-slides img{width:100% !important;height:100% !important;max-height:none !important;object-fit:cover;object-position:50% 20%}
+    /* القطعة تبان كاملة (من الراس حتى للرجلين)، والجوانب نفس الصورة ضبابية */
+    #modal-slides .kb-slide{position:relative;overflow:hidden}
+    #modal-slides .kb-slide::before{content:'';position:absolute;inset:-24px;background:var(--bg) center/cover no-repeat;filter:blur(16px)}
+    #modal-slides img{position:relative;width:100% !important;height:100% !important;max-height:none !important;object-fit:contain;object-position:50% 50%}
     #kb-gallery.kb-hero #modal-thumbnails{justify-content:safe center}
     .kb-title-block h2{font-size:clamp(19px,5.6vw,24px) !important;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:center;gap:2px 10px}
     .sp-fr{font-family:'Playfair Display',Georgia,serif;font-weight:800;font-size:.92em;color:#8A1538;white-space:nowrap}
@@ -822,6 +825,6 @@
       } catch (e) {}
     });
   </script>
-  <script defer src="/app.js?v=20261224a"></script>
+  <script defer src="/app.js?v=20261224b"></script>
 </body>
 </html>

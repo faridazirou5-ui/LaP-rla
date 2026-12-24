@@ -1084,8 +1084,8 @@
           const dims = set ? ' width="1080" height="1920"' : '';
           const fb = set ? ` onerror="if(this.srcset){this.removeAttribute('srcset')}"` : '';
           return now
-            ? `<div class="kb-slide"><img src="${src}"${set ? ` srcset="${set}" sizes="${lpSlideSizes()}"` : ''}${dims} alt="صورة الفستان ${idx + 1}" ${idx === 0 ? 'fetchpriority="high"' : ''} decoding="async" draggable="false"${fb}></div>`
-            : `<div class="kb-slide"><img data-src="${src}"${set ? ` data-srcset="${set}" sizes="${lpSlideSizes()}"` : ''}${dims} alt="صورة الفستان ${idx + 1}" loading="lazy" decoding="async" draggable="false"${fb}></div>`;
+            ? `<div class="kb-slide" style="--bg:url('${thumbUrl(src)}')"><img src="${src}"${set ? ` srcset="${set}" sizes="${lpSlideSizes()}"` : ''}${dims} alt="صورة الفستان ${idx + 1}" ${idx === 0 ? 'fetchpriority="high"' : ''} decoding="async" draggable="false"${fb}></div>`
+            : `<div class="kb-slide" style="--bg:url('${thumbUrl(src)}')"><img data-src="${src}"${set ? ` data-srcset="${set}" sizes="${lpSlideSizes()}"` : ''}${dims} alt="صورة الفستان ${idx + 1}" loading="lazy" decoding="async" draggable="false"${fb}></div>`;
         }).join('');
         const firstImg = track.querySelector('img');
         const wake = () => setTimeout(() => hydrateSlides(track), 200);
