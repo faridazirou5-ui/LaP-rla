@@ -571,7 +571,8 @@
       const section = document.getElementById('modal-reviews-section');
       const grid = document.getElementById('modal-review-screenshots-grid');
 
-      if (!Array.isArray(reviewImgs) || reviewImgs.length === 0) {
+      // صفحة القفطان: الآراء تبان غير فوق الاستمارة (الزوج اللي فيهم صورة القفطان)، نحّينا القائمة اللي تحت
+      if (!Array.isArray(reviewImgs) || reviewImgs.length === 0 || isCaftanProduct(currentProduct)) {
         section.classList.add('hidden');
         grid.innerHTML = '';
         return;
