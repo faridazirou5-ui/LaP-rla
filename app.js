@@ -1097,11 +1097,25 @@
       stickyObserver.observe(form);
     }
 
+    // سعر التوصيل حسب الولاية ونوع التوصيل (0 قبل ما تختار الزبونة الولاية)
+    function getCurrentShippingCost() {
+      const wilayaEl = document.getElementById('order-wilaya');
+      const wilayaCode = wilayaEl ? wilayaEl.value : '';
+      if (!wilayaCode) return 0;
+      const shippingType = document.querySelector('input[name="order-shipping-type"]:checked')?.value || 'home';
+      if (shippingRatesByWilaya[wilayaCode]) {
+        return shippingType === 'home' ? shippingRatesByWilaya[wilayaCode].home : shippingRatesByWilaya[wilayaCode].desk;
+      }
+      return shippingType === 'home' ? 900 : 700;
+    }
+
+    // الزر الأخضر الثابت يبيّن نفس «المجموع» تاع الاستمارة (القطعة + التوصيل كي تختار الولاية)
     function updateStickyPrice() {
       const el = document.getElementById('kb-sticky-price');
       if (!el || !currentProduct) return;
       const price = getCurrentBundleItemsPrice();
-      el.textContent = price ? `${price.toLocaleString('ar-DZ')} دج` : '';
+      const total = price ? price + getCurrentShippingCost() : 0;
+      el.textContent = total ? `${total.toLocaleString('ar-DZ')} دج` : '';
     }
 
     function scrollToOrderForm() {
@@ -1255,14 +1269,7 @@
       // سعر التوصيل يبان كي تختار الزبونة الولاية (للمنزل ولا للمكتب حسب الزر المختار)، وقبلها ما يتكتب والو
       const placeChosen = !!wilayaCode;
 
-      let shipping = 0;
-      if (placeChosen) {
-        if (shippingRatesByWilaya[wilayaCode]) {
-          shipping = shippingType === 'home' ? shippingRatesByWilaya[wilayaCode].home : shippingRatesByWilaya[wilayaCode].desk;
-        } else {
-          shipping = shippingType === 'home' ? 900 : 700;
-        }
-      }
+      const shipping = placeChosen ? getCurrentShippingCost() : 0;
 
       const itemsPrice = getCurrentBundleItemsPrice();
       const total = itemsPrice + shipping;
