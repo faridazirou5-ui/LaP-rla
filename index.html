@@ -405,8 +405,9 @@
     #modal-slides>*{height:100% !important;min-height:0 !important}
     #modal-slides img{width:100% !important;height:100% !important;max-height:none !important;object-fit:cover;object-position:50% 20%}
     #kb-gallery.kb-hero #modal-thumbnails{justify-content:safe center}
-    .kb-title-block h2{font-size:24px !important}
-    #modal-title-fr,#modal-save-line,#ad-match-banner,.kb-socials,#modal-desc-heading,#wa-float{display:none !important}
+    .kb-title-block h2{font-size:clamp(19px,5.6vw,24px) !important;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:center;gap:2px 10px}
+    .sp-fr{font-family:'Playfair Display',Georgia,serif;font-weight:800;font-size:.92em;color:#8A1538;white-space:nowrap}
+    #modal-save-line,#ad-match-banner,.kb-socials,#modal-desc-heading,#wa-float{display:none !important}
     .kb-label{font-size:14px !important}
     .sp-trust{margin-top:16px;text-align:center;font-size:13.5px;font-weight:800;color:#1E7B3C}
     .kb-info-box{background:#fff !important;border:1.5px solid #E3D6C2 !important;box-shadow:none !important;margin-top:8px !important}
@@ -824,7 +825,7 @@
       } catch (e) {}
     });
   </script>
-  <script defer src="/app.js?v=simple1"></script>
+  <script defer src="/app.js?v=simple2"></script>
   <div class="sp-test">نسخة تجريبية</div>
 </body>
 </html>

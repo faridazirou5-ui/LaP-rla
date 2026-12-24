@@ -932,10 +932,13 @@
       const initialPair = startPair(currentProduct);
       bundleSelections = [{ color: initialPair.color, size: initialPair.size }];
 
-      document.getElementById('modal-title').textContent = String(currentProduct.id) === 'ae19bf5b-015d-4bc8-b5a8-cbb3116debcd' ? 'القفطان القبائلي' : currentProduct.title;
+      const isCaftan = String(currentProduct.id) === 'ae19bf5b-015d-4bc8-b5a8-cbb3116debcd';
+      const titleEl = document.getElementById('modal-title');
+      if (isCaftan) titleEl.innerHTML = '<span>القفطان القبائلي</span><span class="sp-fr" dir="ltr" lang="fr">Caftan Kabyle</span>';
+      else titleEl.textContent = currentProduct.title;
       document.getElementById('modal-price').textContent = `${parseInt(currentProduct.price).toLocaleString('ar-DZ')} دج`;
       const titleFrEl = document.getElementById('modal-title-fr');
-      if (titleFrEl) titleFrEl.textContent = currentProduct.titleFr || '';
+      if (titleFrEl) titleFrEl.textContent = isCaftan ? '' : (currentProduct.titleFr || '');
       const oldPriceNum = parseInt(String(currentProduct.oldPrice || '').replace(/[^0-9]/g, ''), 10);
       document.getElementById('modal-old-price').textContent = oldPriceNum ? `${oldPriceNum.toLocaleString('ar-DZ')} دج` : (currentProduct.oldPrice || '');
       document.getElementById('modal-description').textContent = currentProduct.description || '';
