@@ -115,22 +115,7 @@
   <script async src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" onload="try{lucide.createIcons()}catch(e){}"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-  <!-- فيسبوك بيكسل الرسمي -->
-  <script>
-    !function(f,b,e,v,n,t,s)
-    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-    n.queue=[];t=b.createElement(e);t.async=!0;
-    t.src=v;s=b.getElementsByTagName(e)[0];
-    s.parentNode.insertBefore(t,s)}(window, document,'script',
-    'https://connect.facebook.net/en_US/fbevents.js');
-    fbq('init', '2486705951740370');
-    fbq('track', 'PageView');
-  </script>
-  <noscript>
-    <img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=2486705951740370&ev=PageView&noscript=1"/>
-  </noscript>
+<meta name="robots" content="noindex">
 
   <style>
     body { background-color: #FAF6F0; color: #1A1410; font-family: 'Cairo', sans-serif; font-weight: 600; touch-action: manipulation; }
@@ -411,6 +396,27 @@
     }
     @media (prefers-reduced-motion:reduce){.iv-arch img,.iv-card-img img{transition:none}}
   </style>
+
+  <style>
+    /* ===== النسخة المبسّطة (تجريبية) ===== */
+    #product-modal .kb-page{background:#FAF7F1}
+    .kb-hero-frame{min-height:0 !important;height:64vh;height:64svh}
+    #modal-slides{height:100%}
+    #modal-slides>*{height:100% !important;min-height:0 !important}
+    #modal-slides img{width:100% !important;height:100% !important;max-height:none !important;object-fit:cover;object-position:50% 20%}
+    #kb-gallery.kb-hero #modal-thumbnails{justify-content:safe center}
+    .kb-title-block h2{font-size:24px !important}
+    #modal-title-fr,#modal-save-line,#ad-match-banner,.kb-socials,#modal-desc-heading,#wa-float{display:none !important}
+    .kb-label{font-size:14px !important}
+    .sp-trust{margin-top:16px;text-align:center;font-size:13.5px;font-weight:800;color:#1E7B3C}
+    .kb-info-box{background:#fff !important;border:1.5px solid #E3D6C2 !important;box-shadow:none !important;margin-top:8px !important}
+    .kb-info-box .kb-h3{justify-content:center;font-size:14px}
+    .kb-sum{background:transparent !important;border:0 !important;padding:12px 4px 0 !important}
+    #submit-order-btn{font-size:16px;padding:15px 14px}
+    .sp-desc summary{cursor:pointer;font-size:14px;font-weight:800;color:#2B1A0E}
+    .sp-desc[open] summary{margin-bottom:8px}
+    .sp-test{position:fixed;top:0;left:50%;transform:translateX(-50%);z-index:70;background:#111;color:#fff;font-size:11px;font-weight:800;padding:3px 12px;border-radius:0 0 10px 10px}
+  </style>
 </head>
 <body class="selection:bg-laperla-gold selection:text-white">
 
@@ -607,11 +613,6 @@
       <form id="order-form" onsubmit="handleCustomerOrder(event)">
         <input type="text" id="bot-trap-field" name="website_url_check" style="display:none !important;position:absolute;left:-9999px;" tabindex="-1" autocomplete="off">
 
-        <div id="modal-bundle-section" class="hidden">
-          <label class="kb-label">اختاري العرض المناسب لكِ *</label>
-          <div id="modal-bundle-options" class="space-y-2"></div>
-        </div>
-
         <div id="modal-variants-slots-container"></div>
 
         <div id="variant-availability-notice" class="hidden mt-2.5 bg-amber-50 border border-amber-300 text-amber-900 p-2.5 rounded-xl text-xs font-bold flex items-start gap-2">
@@ -619,9 +620,15 @@
           <span id="variant-notice-text"></span>
         </div>
 
+        <div id="modal-bundle-section" class="hidden">
+          <label class="kb-label">شحال من قطعة؟</label>
+          <div id="modal-bundle-options" class="space-y-2"></div>
+        </div>
+
         <!-- إطار معلومات الزبونة: باش تبان الاستمارة وحدها وما تتشتتش -->
+        <div class="sp-trust">✅ تشوفيها قبل ما تخلّصي · الدفع عند الاستلام</div>
         <div class="kb-info-box">
-        <h3 class="kb-h3">📝 املئي الاستمارة في الأسفل لتأكيد الطلب 👇</h3>
+        <h3 class="kb-h3">عمّري معلوماتك ونعيطولك للتأكيد</h3>
 
         <label class="kb-label">الاسم *</label>
         <input type="text" id="order-name" required placeholder="مثال: مريم" class="kb-input">
@@ -674,6 +681,12 @@
         </button>
       </form>
 
+      <!-- آراء الزبونات: تحت زر الطلب -->
+      <div id="modal-reviews-section" class="hidden mt-4">
+        <label class="kb-label" style="margin-top:0">آراء زبوناتنا ★★★★★</label>
+        <div id="modal-review-screenshots-grid" class="grid grid-cols-3 gap-2"></div>
+      </div>
+
       <!-- جدول القياسات تحت زر الطلب (يبان غير للقطع اللي مقاساتها بالأرقام) -->
       <div id="kb-size-guide" class="kb-sg">
         <div class="kb-sg-title">📏 جدول قياسات La PÉRLA</div>
@@ -691,18 +704,13 @@
         </table>
       </div>
 
-      <!-- آراء الزبونات: تحت زر الطلب -->
-      <div id="modal-reviews-section" class="hidden mt-4">
-        <label class="kb-label" style="margin-top:0">آراء زبوناتنا ★★★★★</label>
-        <div id="modal-review-screenshots-grid" class="grid grid-cols-3 gap-2"></div>
-      </div>
-
       <!-- الوصف: عنوان كبير، الوصف بالعربية ثم بالفرنسية، ثم رقم خدمة الزبائن (واتساب) -->
       <div class="mt-4 bg-white border border-[#ECECEC] rounded-2xl p-3.5">
         <h3 id="modal-desc-heading" class="kb-desc-heading" dir="ltr" style="display:none"></h3>
-        <label class="kb-label" style="margin-top:0">وصف وخامة القطعة</label>
+        <details class="sp-desc"><summary>وصف القطعة والقماش</summary>
         <p id="modal-description" class="text-xs text-neutral-800 leading-relaxed font-bold whitespace-pre-line"></p>
         <p id="modal-description-fr" class="kb-desc-fr" dir="ltr" lang="fr" style="display:none"></p>
+        </details>
         <div class="kb-desc-contact">
           <p>لمزيد من المعلومات، يمكنك التواصل مع خدمة الزبائن على الرقم التالي:</p>
           <p dir="ltr" lang="fr">Pour plus d'informations, contactez notre service client :</p>
@@ -816,6 +824,7 @@
       } catch (e) {}
     });
   </script>
-  <script defer src="/app.js?v=20261223d"></script>
+  <script defer src="/app.js?v=simple1"></script>
+  <div class="sp-test">نسخة تجريبية</div>
 </body>
 </html>
