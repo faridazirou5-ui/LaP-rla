@@ -1372,6 +1372,8 @@
               confirmedBy: o.confirmed_by || '',
               productName: o.product_name || '',
               productId: o.product_id || '',
+              productPrice: o.product_price != null ? parseInt(o.product_price, 10) : null,
+              shippingFee: o.shipping_fee != null ? parseInt(o.shipping_fee, 10) : null,
               fromSupabase: true
             };
           });
@@ -1535,7 +1537,8 @@
       const dupIds = findDuplicateOrderIds(sourceOrders);
       tbody.innerHTML = sortedOrders.map((o) => {
         const cleanPhone = String(o.phone || '').replace(/[^0-9]/g, '');
-        const waPhone = cleanPhone.startsWith('0') ? '213' + cleanPhone.substring(1) : cleanPhone;
+        const waPhone = cleanPhone.startsWith('0') ? '213' + cleanPhone.substring(1) : (cleanPhone.length === 9 ? '213' + cleanPhone : cleanPhone);
+        const waUrl = buildOrderWhatsAppUrl(o, waPhone);
 
         let badgeColor = 'bg-amber-100 text-amber-800';
         if (o.status === 'مؤكدة') badgeColor = 'bg-emerald-100 text-emerald-800';
@@ -1561,7 +1564,7 @@
           <td class="p-4">
             <div class="flex items-center gap-1.5">
               <a href="tel:${cleanPhone}" class="bg-neutral-100 hover:bg-neutral-200 text-neutral-800 px-2.5 py-1 rounded-lg text-xs flex items-center gap-1 transition" title="اتصال مباشر"><i data-lucide="phone" class="w-3.5 h-3.5"></i> ${cleanPhone}</a>
-              <a href="https://wa.me/${waPhone}" target="_blank" rel="noopener noreferrer" class="bg-emerald-600 hover:bg-emerald-700 text-white p-1.5 rounded-lg transition" title="محادثة واتساب"><i data-lucide="message-circle" class="w-3.5 h-3.5"></i></a>
+              <a href="${escAttr(waUrl)}" target="_blank" rel="noopener noreferrer" class="bg-emerald-600 hover:bg-emerald-700 text-white p-1.5 rounded-lg transition" title="ابعث رسالة تأكيد الطلبية في الواتساب"><i data-lucide="message-circle" class="w-3.5 h-3.5"></i></a>
             </div>
           </td>
           <td class="p-4">
@@ -1593,6 +1596,52 @@
       `}).join('');
       lucide.createIcons();
       initOrdersZoom();
+    }
+
+    // رسالة واتساب جاهزة: وصلتنا الطلبية + التفاصيل + زوج اختيارات (1 تأكيد هنا / 2 نعيطولها)
+    function waMoney(n) {
+      return String(Math.round(Number(n) || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, '.') + ' دج';
+    }
+    function buildOrderWhatsAppMessage(o) {
+      const clean = v => String(v == null ? '' : v).trim();
+      const name = clean(o.customerName);
+      const qty = parseInt(o.quantity, 10) || 1;
+      const size = clean(o.size);
+      const commune = clean(o.commune);
+      const communeKnown = commune && !commune.startsWith('غير محددة');
+      const isDesk = clean(o.shippingType).includes('مكتب');
+      const total = parseInt(o.total, 10) || 0;
+      const pp = Number.isFinite(o.productPrice) ? o.productPrice : null;
+      const sf = Number.isFinite(o.shippingFee) ? o.shippingFee : null;
+      const pricesMatch = pp != null && sf != null && pp > 0 && (pp + sf) === total;
+
+      const lines = [];
+      lines.push(`السلام عليكم${name ? ' ' + name : ''} 🌸`);
+      lines.push('معاك La Pérla Élégance ✨');
+      lines.push('وصلتنا طلبيتك، يعطيك الصحة على الثقة 🤍');
+      lines.push('');
+      lines.push(`🧾 تفاصيل الطلبية${o.id ? ' رقم ' + clean(o.id) : ''}:`);
+      if (clean(o.product)) lines.push(`👗 المنتوج: ${clean(o.product)}`);
+      if (clean(o.color)) lines.push(`🎨 اللون: ${clean(o.color)}`);
+      if (size) lines.push(`📏 المقاس: ${size.includes('تعرفش') ? 'نشوفوه معاك' : size}`);
+      lines.push(`🔢 العدد: ${qty}`);
+      const place = [clean(o.wilaya), communeKnown ? commune : ''].filter(Boolean).join(' – ');
+      if (place) lines.push(`📍 ${communeKnown && clean(o.wilaya) ? 'الولاية والبلدية' : 'الولاية'}: ${place}`);
+      lines.push(`🚚 التوصيل: ${isDesk ? 'تستلميها من مكتب التوصيل' : 'حتى للدار'}`);
+      if (pricesMatch) {
+        lines.push(`💰 سوم ${qty > 1 ? 'القطع' : 'القطعة'}: ${waMoney(pp)}`);
+        lines.push(`🚚 سوم التوصيل: ${waMoney(sf)}`);
+      }
+      if (total > 0) lines.push(`✅ المجموع${pricesMatch ? '' : ' مع التوصيل'}: ${waMoney(total)}`);
+      lines.push('💵 تخلصي غير كي توصلك السلعة');
+      lines.push('');
+      lines.push('باش نبعثولك الطلبية، ختاري واحد من زوج:');
+      lines.push('1️⃣ ابعثيلنا «1» باش تأكدي الطلبية هنا في الواتساب');
+      lines.push('2️⃣ ابعثيلنا «2» إذا تحبي نعيطولك في التيليفون قبل ما نبعثوها');
+      return lines.join('\n');
+    }
+    function buildOrderWhatsAppUrl(o, waPhone) {
+      return `https://wa.me/${waPhone}?text=${encodeURIComponent(buildOrderWhatsAppMessage(o))}`;
     }
 
     async function updateOrderStatus(orderId, newStatus) {
