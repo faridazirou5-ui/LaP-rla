@@ -1641,7 +1641,8 @@
       return lines.join('\n');
     }
     function buildOrderWhatsAppUrl(o, waPhone) {
-      return `https://wa.me/${waPhone}?text=${encodeURIComponent(buildOrderWhatsAppMessage(o))}`;
+      // api.whatsapp.com (ماشي wa.me): wa.me يكسّر الإيموجي في الرسالة
+      return `https://api.whatsapp.com/send?phone=${waPhone}&text=${encodeURIComponent(buildOrderWhatsAppMessage(o))}`;
     }
 
     async function updateOrderStatus(orderId, newStatus) {
