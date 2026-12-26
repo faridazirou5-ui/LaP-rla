@@ -217,6 +217,34 @@
     const STORE_WA = '213542634573';
     const CAFTAN_TOP_REVIEWS = ['/img/caftan-kabyle/avis-6.jpg', '/img/caftan-kabyle/avis-7.jpg'];
     function isCaftanProduct(prod) { return !!prod && String(prod.id) === CAFTAN_ID; }
+    // فيديو القفطان: الثاني في الصور (نفس الملف الأصلي، بلا ما ننقصو الجودة)
+    const CAFTAN_VIDEO = '/img/caftan-kabyle/video-yennayer.mp4';
+    const CAFTAN_VIDEO_POSTER = '/img/caftan-kabyle/video-yennayer-poster.jpg';
+    const CAFTAN_VIDEO_THUMB = '/img/thumbs/caftan-kabyle/video-yennayer-poster.jpg';
+    const VIDEO_TOKEN = 'VIDEO::' + CAFTAN_VIDEO;
+    function isVideoMedia(src) { return String(src || '').startsWith('VIDEO::'); }
+    function galleryMedia(images) {
+      if (!isCaftanProduct(currentProduct) || !images || images.length < 1 || images.some(isVideoMedia)) return images;
+      return [images[0], VIDEO_TOKEN].concat(images.slice(1));
+    }
+    // رقم الصورة في قائمة الصور → رقمها في المعرض (بعد ما زدنا الفيديو)
+    function mediaIndex(i) { return (isCaftanProduct(currentProduct) && i >= 1) ? i + 1 : i; }
+    // الزبونة اللي دخلت مباشرة لصفحة القفطان (من الإعلان) ما تشوفش زر الإغلاق
+    let soloEntryId = null;
+    // نص زر الطلب: القفطان فيه السعر + التوصيل والمدة
+    function orderBtnHtml() {
+      if (isCaftanProduct(currentProduct)) {
+        const p = getCurrentBundleItemsPrice();
+        return `<span class="kb-btn-main">أطلبي الآن – ${p.toLocaleString('ar-DZ')} دج + التوصيل</span><span class="kb-btn-sub">يوصلك بعد يومين فقط</span>`;
+      }
+      return `<span>أطلبي الآن – الدفع عند الاستلام</span><i data-lucide="check-circle" class="w-5 h-5 shrink-0"></i>`;
+    }
+    function paintOrderBtn(btn) {
+      if (!btn) return;
+      btn.innerHTML = orderBtnHtml();
+      btn.classList.toggle('kb-btn-2l', isCaftanProduct(currentProduct));
+      if (window.lucide) lucide.createIcons();
+    }
     function communeIsRequired() { return !isCaftanProduct(currentProduct); }
 
     function isVariantAvailable(product, color, size) {
@@ -229,6 +257,7 @@
       const urlParams = new URLSearchParams(window.location.search);
       const prodId = urlParams.get('p') || urlParams.get('product');
       if (prodId) {
+        soloEntryId = String(prodId);
         setTimeout(() => { openProductModal(prodId); }, 350);
       }
     }
@@ -753,11 +782,9 @@
           if (isSelected && isAvail) cls += 'is-on';
           else if (!isAvail) cls += 'is-off';
           return `<button type="button" onclick="onCustomerSelectSlotSize(${slotIdx}, '${escAttr(s)}')" class="${cls}">${escHtml(s)}</button>`;
-        }).join('') + (isCaftanProduct(currentProduct)
-          ? `<button type="button" onclick="onCustomerSelectSlotSize(${slotIdx}, '${escAttr(SIZE_UNKNOWN)}')" class="kb-size kb-size-unknown ${sel.size === SIZE_UNKNOWN ? 'is-on' : ''}">🤍 ما نعرفش مقاسي</button>`
-          : '');
-        const sizeHelp = sel.size === SIZE_UNKNOWN
-          ? '<div class="kb-size-help">ماكاش مشكل، نعيطولك ونعاونوك تختاري مقاسك 🤍</div>'
+        }).join('');
+        const sizeHelp = isCaftanProduct(currentProduct)
+          ? '<div class="kb-size-help">📞 نعيطولك ونعاونوك تتأكدي من المقاس</div>'
           : '';
 
         return `
@@ -781,11 +808,12 @@
       if (!allValid) {
         submitBtn.disabled = true;
         submitBtn.classList.add('opacity-50', 'cursor-not-allowed');
+        submitBtn.classList.remove('kb-btn-2l');
         submitBtn.innerHTML = `<span>⚠️ أحد المقاسات المختارة غير متوفر</span>`;
       } else {
         submitBtn.disabled = false;
         submitBtn.classList.remove('opacity-50', 'cursor-not-allowed');
-        submitBtn.innerHTML = `<span>أطلبي الآن – الدفع عند الاستلام</span><i data-lucide="check-circle" class="w-5 h-5 shrink-0"></i>`;
+        paintOrderBtn(submitBtn);
       }
       updateWaOrderLink();
       lucide.createIcons();
@@ -795,7 +823,8 @@
     function updateWaOrderLink() {
       const a = document.getElementById('kb-wa-order');
       if (!a) return;
-      if (!isCaftanProduct(currentProduct)) { a.style.display = 'none'; return; }
+      // طريق واحد للطلب: الاستمارة برك (فراريد، 26/12)
+      a.style.display = 'none'; return;
       const sizeTxt = s => !s ? 'مازال ما اخترتش' : (s === SIZE_UNKNOWN ? 'ما نعرفش مقاسي' : s);
       let msg = 'السلام عليكم، حابة نطلب القفطان القبائلي 🤍';
       if (bundleSelections.length > 1) {
@@ -853,12 +882,12 @@
       colorPickedForImage = color;
       const idx = colorImageIndex(currentProduct, color);
       if (idx < 0) return;
-      switchModalGalleryImage(idx);
+      switchModalGalleryImage(mediaIndex(idx));
       // كي تتحل الصفحة توّا، المعرض يرجع للصورة الأولى في الفريم الجاي: نعاودو نحطو صورة اللون من بعدو
       requestAnimationFrame(() => requestAnimationFrame(() => {
         if (colorPickedForImage !== color || !currentProduct) return;
-        const imgs = currentProduct.images || [];
-        const i2 = colorImageIndex(currentProduct, color);
+        const imgs = galleryMedia(currentProduct.images || []);
+        const i2 = mediaIndex(colorImageIndex(currentProduct, color));
         const track = document.getElementById('modal-slides');
         if (i2 > -1 && track && Math.round(Math.abs(track.scrollLeft) / (track.clientWidth || 1)) !== i2) {
           setActiveSlideUI(imgs, i2);
@@ -1045,8 +1074,8 @@
           const imgs = full.images.length ? full.images : imagesList;
           document.getElementById('modal-thumb').src = lpSlideSet(imgs[0]) ? thumbUrl(imgs[0]) : imgs[0];
           const ci = colorPickedForImage ? colorImageIndex(full, colorPickedForImage) : -1;
-          renderModalImageGallery(imgs, ci > -1 ? ci : selectedImageIndex);
-          if (ci > -1) scrollSlidesTo(ci, false);
+          renderModalImageGallery(imgs, ci > -1 ? mediaIndex(ci) : selectedImageIndex);
+          if (ci > -1) scrollSlidesTo(mediaIndex(ci), false);
           renderModalProductReviews(full.reviewImages || []);
         });
       }
@@ -1067,6 +1096,7 @@
       checkoutTrackedFor = null;
 
       const modal = document.getElementById('product-modal');
+      modal.classList.toggle('kb-solo', isCaftan && soloEntryId === String(currentProduct.id));
       modal.classList.remove('hidden');
       modal.scrollTop = 0;
       lucide.createIcons();
@@ -1112,6 +1142,17 @@
 
     // الزر الأخضر الثابت يبيّن نفس «المجموع» تاع الاستمارة (القطعة + التوصيل كي تختار الولاية)
     function updateStickyPrice() {
+      const stickyBtn = document.querySelector('#kb-sticky-order button');
+      if (stickyBtn && currentProduct && isCaftanProduct(currentProduct)) {
+        paintOrderBtn(stickyBtn);
+        const sb = document.getElementById('submit-order-btn');
+        if (sb && !sb.disabled) paintOrderBtn(sb);
+        return;
+      }
+      if (stickyBtn && !document.getElementById('kb-sticky-price')) {
+        stickyBtn.classList.remove('kb-btn-2l');
+        stickyBtn.innerHTML = '<span>أطلبي الآن – الدفع عند الاستلام</span><span id="kb-sticky-price" class="kb-sticky-price"></span>';
+      }
       const el = document.getElementById('kb-sticky-price');
       if (!el || !currentProduct) return;
       const price = getCurrentBundleItemsPrice();
@@ -1144,6 +1185,7 @@
     }
     function setActiveSlideUI(images, activeIndex) {
       selectedImageIndex = activeIndex;
+      syncSlideVideos(activeIndex);
       document.getElementById('modal-photo-counter').textContent = `صورة ${activeIndex + 1} من ${images.length}`;
       document.querySelectorAll('#modal-thumbnails > div').forEach((el, idx) => {
         const on = idx === activeIndex;
@@ -1154,7 +1196,22 @@
       const thumb = document.querySelectorAll('#modal-thumbnails > div')[activeIndex];
       if (thumb && thumb.scrollIntoView) thumb.scrollIntoView({ block: 'nearest', inline: 'nearest' });
     }
+    // الفيديو يخدم (بلا صوت) كي تكون الزبونة عليه، ويحبس كي تفوت
+    function syncSlideVideos(activeIndex) {
+      const track = document.getElementById('modal-slides');
+      if (!track) return;
+      track.querySelectorAll('.kb-slide').forEach((slide, i) => {
+        const v = slide.querySelector('video');
+        if (!v) return;
+        if (i === activeIndex) {
+          if (v.dataset.poster && !v.poster) v.poster = v.dataset.poster;
+          v.muted = true;
+          const pr = v.play(); if (pr && pr.catch) pr.catch(() => {});
+        } else if (!v.paused) v.pause();
+      });
+    }
     function renderModalImageGallery(images, activeIndex) {
+      images = galleryMedia(images);
       selectedImageIndex = activeIndex;
       const track = document.getElementById('modal-slides');
       const key = images.join('|');
@@ -1162,6 +1219,9 @@
         slidesKey = key;
         // الصورة الأولى (أو اللي اختارتها) تتحمّل دغيا؛ الباقي من بعد باش ما يزاحموهاش
         track.innerHTML = images.map((src, idx) => {
+          if (isVideoMedia(src)) {
+            return `<div class="kb-slide kb-slide-video" style="--bg:url('${CAFTAN_VIDEO_THUMB}')"><video src="${src.slice(7)}" data-poster="${CAFTAN_VIDEO_POSTER}" preload="none" controls playsinline muted loop width="1080" height="1920" aria-label="فيديو القفطان القبائلي"></video></div>`;
+          }
           const set = lpSlideSet(src);
           const now = idx === 0 || idx === activeIndex;
           const dims = set ? ' width="1080" height="1920"' : '';
@@ -1189,7 +1249,12 @@
       }
       document.getElementById('modal-photo-counter').textContent = `صورة ${activeIndex + 1} من ${images.length}`;
 
-      document.getElementById('modal-thumbnails').innerHTML = images.map((imgSrc, idx) => `
+      document.getElementById('modal-thumbnails').innerHTML = images.map((imgSrc, idx) => isVideoMedia(imgSrc) ? `
+        <div onclick="switchModalGalleryImage(${idx})" class="kb-thumb-video w-16 shrink-0 aspect-square rounded-xl border-2 cursor-pointer overflow-hidden transition ${idx === activeIndex ? 'border-[#2B1A0E]' : 'border-[#ECECEC] opacity-65 hover:opacity-100'}" style="background:#F7F2EA;position:relative">
+          <img src="${CAFTAN_VIDEO_THUMB}" alt="فيديو القفطان" loading="lazy" decoding="async" class="w-full h-full object-cover">
+          <span class="kb-thumb-play">▶</span>
+        </div>
+      ` : `
         <div onclick="switchModalGalleryImage(${idx})" class="w-16 shrink-0 aspect-square rounded-xl border-2 cursor-pointer overflow-hidden transition ${idx === activeIndex ? 'border-[#2B1A0E]' : 'border-[#ECECEC] opacity-65 hover:opacity-100'}" style="background:#F7F2EA">
           <img src="${thumbUrl(imgSrc)}" alt="صورة مصغرة للقطعة" loading="lazy" decoding="async" onerror="if(this.src.indexOf('/img/thumbs/')>-1){this.onerror=null;this.src='${imgSrc}'}" class="w-full h-full object-contain">
         </div>
@@ -1202,6 +1267,7 @@
     function lpSlideSizes() { return window.LP_SLIDE_SIZES || '(max-width: 480px) 100vw, 480px'; }
     function hydrateSlides(track) {
       if (!track) return;
+      track.querySelectorAll('video[data-poster]').forEach(v => { if (!v.poster) v.poster = v.dataset.poster; });
       track.querySelectorAll('img[data-src]').forEach(img => {
         if (img.dataset.srcset) { img.srcset = img.dataset.srcset; img.removeAttribute('data-srcset'); }
         img.src = img.dataset.src;
@@ -1211,7 +1277,7 @@
 
     function switchModalGalleryImage(index) {
       hydrateSlides(document.getElementById('modal-slides'));
-      const imagesList = (currentProduct.images && currentProduct.images.length > 0) ? currentProduct.images : [];
+      const imagesList = galleryMedia((currentProduct.images && currentProduct.images.length > 0) ? currentProduct.images : []);
       if (imagesList.length > 0) {
         setActiveSlideUI(imagesList, index);
         scrollSlidesTo(index, true);
@@ -1385,7 +1451,7 @@
       if (botTrap) return false;
 
       if (sizeMissing()) {
-        showVariantNotice(isCaftanProduct(currentProduct) ? 'اختاري مقاسك 👆 ولا اضغطي «ما نعرفش مقاسي»' : 'اختاري مقاسك من فضلك 👆');
+        showVariantNotice('اختاري مقاسك من فضلك 👆');
         document.getElementById('modal-variants-slots-container').scrollIntoView({ behavior: 'smooth', block: 'center' });
         return;
       }
@@ -1420,6 +1486,7 @@
 
       const submitBtn = document.getElementById('submit-order-btn');
       submitBtn.disabled = true;
+      submitBtn.classList.remove('kb-btn-2l');
       submitBtn.textContent = "جاري التحقق وتثبيت الحجز...";
 
       const name = document.getElementById('order-name').value.trim();
@@ -1511,7 +1578,7 @@
         apiOk = res.ok && out && out.ok === true;
         if (out && out.error === 'blocked') {
           submitBtn.disabled = false;
-          submitBtn.innerHTML = `<span>أطلبي الآن – الدفع عند الاستلام</span><i data-lucide="check-circle" class="w-5 h-5 shrink-0"></i>`;
+          paintOrderBtn(submitBtn);
           lucide.createIcons();
           alert('عذراً، ما قدرناش نسجلو الطلبية بهاذ الرقم. تواصلي معانا على الواتساب باش نعاونوك.');
           return;
@@ -1520,7 +1587,7 @@
           // نفس الرقم سجّل طلبية لهاذ المنتج من قبل: نوريو رسالة التنبيه وما نسجلوش طلبية ثانية
           trackStep('dup');
           submitBtn.disabled = false;
-          submitBtn.innerHTML = `<span>أطلبي الآن – الدفع عند الاستلام</span><i data-lucide="check-circle" class="w-5 h-5 shrink-0"></i>`;
+          paintOrderBtn(submitBtn);
           lucide.createIcons();
           showDuplicateProductAlert(out.previous || {});
           return;
@@ -1529,7 +1596,7 @@
           // نفس الرقم عندو طلبية مسجلة ومازالت قيد الانتظار: ما نسجلوش طلبية ثانية
           trackStep('dup');
           submitBtn.disabled = false;
-          submitBtn.innerHTML = `<span>أطلبي الآن – الدفع عند الاستلام</span><i data-lucide="check-circle" class="w-5 h-5 shrink-0"></i>`;
+          paintOrderBtn(submitBtn);
           lucide.createIcons();
           alert('✅ طلبيتك مسجلة عندنا من قبل بهذا الرقم، وفريقنا راح يتصل بيك قريب باش يأكدها.\nإذا حبيتي تبدلي اللون ولا المقاس ولا تزيدي قطعة، قوليلنا في المكالمة.');
           return;
