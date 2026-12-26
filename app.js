@@ -231,11 +231,11 @@
     function mediaIndex(i) { return (isCaftanProduct(currentProduct) && i >= 1) ? i + 1 : i; }
     // الزبونة اللي دخلت مباشرة لصفحة القفطان (من الإعلان) ما تشوفش زر الإغلاق
     let soloEntryId = (() => { try { const q = new URLSearchParams(window.location.search); return q.get('p') || q.get('product') || null; } catch (e) { return null; } })();
-    // نص زر الطلب: القفطان فيه السعر + التوصيل والمدة
+    // نص زر الطلب: فيه السعر والمدة (بلا «+ التوصيل»)
     function orderBtnHtml() {
       if (currentProduct) {
         const p = getCurrentBundleItemsPrice();
-        return `<span class="kb-btn-main">أطلبي الآن – ${p.toLocaleString('ar-DZ')} دج + التوصيل</span><span class="kb-btn-sub">توصيل سريع</span>`;
+        return `<span class="kb-btn-main">أطلبي الآن – ${p.toLocaleString('ar-DZ')} دج</span><span class="kb-btn-sub">توصيل سريع</span>`;
       }
       return `<span>أطلبي الآن – الدفع عند الاستلام</span><i data-lucide="check-circle" class="w-5 h-5 shrink-0"></i>`;
     }
