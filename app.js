@@ -233,7 +233,7 @@
     let soloEntryId = (() => { try { const q = new URLSearchParams(window.location.search); return q.get('p') || q.get('product') || null; } catch (e) { return null; } })();
     // نص زر الطلب: القفطان فيه السعر + التوصيل والمدة
     function orderBtnHtml() {
-      if (isCaftanProduct(currentProduct)) {
+      if (currentProduct) {
         const p = getCurrentBundleItemsPrice();
         return `<span class="kb-btn-main">أطلبي الآن – ${p.toLocaleString('ar-DZ')} دج + التوصيل</span><span class="kb-btn-sub">توصيل سريع</span>`;
       }
@@ -242,7 +242,7 @@
     function paintOrderBtn(btn) {
       if (!btn) return;
       btn.innerHTML = orderBtnHtml();
-      btn.classList.toggle('kb-btn-2l', isCaftanProduct(currentProduct));
+      btn.classList.toggle('kb-btn-2l', !!currentProduct);
       if (window.lucide) lucide.createIcons();
     }
     function communeIsRequired() { return !isCaftanProduct(currentProduct); }
@@ -783,9 +783,7 @@
           else if (!isAvail) cls += 'is-off';
           return `<button type="button" onclick="onCustomerSelectSlotSize(${slotIdx}, '${escAttr(s)}')" class="${cls}">${escHtml(s)}</button>`;
         }).join('');
-        const sizeHelp = isCaftanProduct(currentProduct)
-          ? '<div class="kb-size-help">📞 نعيطولك ونعاونوك تتأكدي من المقاس</div>'
-          : '';
+        const sizeHelp = '<div class="kb-size-help">📞 نعيطولك ونعاونوك تتأكدي من المقاس</div>';
 
         return `
           <div class="${isMulti ? 'kb-slot' : ''}">
@@ -1096,7 +1094,7 @@
       checkoutTrackedFor = null;
 
       const modal = document.getElementById('product-modal');
-      modal.classList.toggle('kb-solo', isCaftan && soloEntryId === String(currentProduct.id));
+      modal.classList.toggle('kb-solo', soloEntryId === String(currentProduct.id));
       const heroLine = document.getElementById('kb-hero-line');
       if (heroLine) heroLine.style.display = isCaftan ? '' : 'none';
       modal.classList.remove('hidden');
@@ -1145,7 +1143,7 @@
     // الزر الأخضر الثابت يبيّن نفس «المجموع» تاع الاستمارة (القطعة + التوصيل كي تختار الولاية)
     function updateStickyPrice() {
       const stickyBtn = document.querySelector('#kb-sticky-order button');
-      if (stickyBtn && currentProduct && isCaftanProduct(currentProduct)) {
+      if (stickyBtn && currentProduct) {
         paintOrderBtn(stickyBtn);
         const sb = document.getElementById('submit-order-btn');
         if (sb && !sb.disabled) paintOrderBtn(sb);
