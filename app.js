@@ -1097,6 +1097,8 @@
 
       const modal = document.getElementById('product-modal');
       modal.classList.toggle('kb-solo', isCaftan && soloEntryId === String(currentProduct.id));
+      const heroLine = document.getElementById('kb-hero-line');
+      if (heroLine) heroLine.style.display = isCaftan ? '' : 'none';
       modal.classList.remove('hidden');
       modal.scrollTop = 0;
       lucide.createIcons();
