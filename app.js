@@ -230,7 +230,7 @@
     // رقم الصورة في قائمة الصور → رقمها في المعرض (بعد ما زدنا الفيديو)
     function mediaIndex(i) { return (isCaftanProduct(currentProduct) && i >= 1) ? i + 1 : i; }
     // الزبونة اللي دخلت مباشرة لصفحة القفطان (من الإعلان) ما تشوفش زر الإغلاق
-    let soloEntryId = null;
+    let soloEntryId = (() => { try { const q = new URLSearchParams(window.location.search); return q.get('p') || q.get('product') || null; } catch (e) { return null; } })();
     // نص زر الطلب: القفطان فيه السعر + التوصيل والمدة
     function orderBtnHtml() {
       if (isCaftanProduct(currentProduct)) {
