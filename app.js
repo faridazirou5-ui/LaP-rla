@@ -235,7 +235,7 @@
     function orderBtnHtml() {
       if (isCaftanProduct(currentProduct)) {
         const p = getCurrentBundleItemsPrice();
-        return `<span class="kb-btn-main">أطلبي الآن – ${p.toLocaleString('ar-DZ')} دج + التوصيل</span><span class="kb-btn-sub">🚚 توصيل سريع</span>`;
+        return `<span class="kb-btn-main">أطلبي الآن – ${p.toLocaleString('ar-DZ')} دج + التوصيل</span><span class="kb-btn-sub">توصيل سريع</span>`;
       }
       return `<span>أطلبي الآن – الدفع عند الاستلام</span><i data-lucide="check-circle" class="w-5 h-5 shrink-0"></i>`;
     }
