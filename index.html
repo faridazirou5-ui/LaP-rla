@@ -110,8 +110,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <!-- الخطوط ما تحبسش الصفحة: تبان بخط التيليفون وبعدها يتبدّل -->
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Playfair+Display:ital,wght@0,800;1,600&family=Cairo:wght@600;700;800;900&display=swap" media="print" onload="this.media='all'">
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Playfair+Display:ital,wght@0,800;1,600&family=Cairo:wght@600;700;800;900&display=swap"></noscript>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Playfair+Display:ital,wght@0,800;1,600&family=Cairo:wght@400;500;600;700;800;900&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Playfair+Display:ital,wght@0,800;1,600&family=Cairo:wght@400;500;600;700;800;900&display=swap"></noscript>
   <script async src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" onload="try{lucide.createIcons()}catch(e){}"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
@@ -452,6 +452,41 @@
     #submit-order-btn{font-size:16px;padding:15px 14px}
     .sp-desc summary{cursor:pointer;font-size:14px;font-weight:800;color:#2B1A0E}
     .sp-desc[open] summary{margin-bottom:8px}
+    /* ===== مسودة التصميم (26/12): ألوان 60-30-10، خط Cairo وحدو، أحجام الهاتف ===== */
+    #product-modal{--lp-bg:#FAF9F6;--lp-ink:#222222;--lp-soft:#F3F4F6;--lp-line:#E5E7EB;--lp-muted:#6B7280;--lp-acc:#0D6E52;--lp-acc-dk:#09503B;--lp-red:#991B1B;color:var(--lp-ink);font-family:'Cairo',sans-serif;font-weight:400}
+    #product-modal .kb-page{background:var(--lp-bg) !important}
+    #product-modal .sp-fr,#product-modal .kb-title-fr{font-family:'Cairo',sans-serif !important;font-weight:600 !important;color:var(--lp-muted) !important}
+    #product-modal .kb-title-block h2,#product-modal #modal-title{font-size:21px !important;font-weight:700 !important;color:var(--lp-ink) !important}
+    #product-modal .kb-card{background:#FFFFFF;border-color:var(--lp-line) !important}
+    #product-modal .kb-title-block .kb-price,#product-modal .kb-price{font-size:25px !important;font-weight:700 !important;color:var(--lp-ink) !important}
+    #product-modal .kb-title-block .kb-old-price,#product-modal .kb-old-price{font-size:16px !important;font-weight:400 !important;color:#9CA3AF !important}
+    #product-modal #modal-discount-badge{background:var(--lp-red) !important;font-size:12px !important;font-weight:700 !important}
+    #product-modal .kb-hero-line{font-size:17px;font-weight:700;color:var(--lp-ink)}
+    #product-modal .kb-trust-top{background:#FFFFFF;border-color:var(--lp-line)}
+    #product-modal .kb-trust-lines{font-size:15px;font-weight:400;color:var(--lp-ink)}
+    #product-modal .kb-label{font-size:15px !important;font-weight:700;color:var(--lp-ink)}
+    #product-modal .kb-size,#product-modal .kb-chip{background:var(--lp-soft) !important;border-color:var(--lp-line) !important;color:var(--lp-ink);font-weight:600;font-size:15px}
+    #product-modal .kb-size.is-on,#product-modal .kb-chip.is-on{background:var(--lp-ink) !important;border-color:var(--lp-ink) !important;color:#FFFFFF}
+    #product-modal .kb-size-help{font-size:15px;font-weight:600;color:var(--lp-acc)}
+    #product-modal .sp-trust{font-size:15px;font-weight:600;color:var(--lp-acc)}
+    #product-modal .kb-info-box{background:#FFFFFF !important;border-color:var(--lp-line) !important}
+    #product-modal .kb-h3{font-size:16px !important;font-weight:700;color:var(--lp-ink)}
+    #product-modal .kb-input,#product-modal .kb-info-box .kb-input{background:var(--lp-soft) !important;border-color:var(--lp-line) !important;font-size:16px !important;font-weight:400 !important;color:var(--lp-ink)}
+    #product-modal .kb-input::placeholder{font-size:15px;color:#9CA3AF}
+    #product-modal .kb-input:focus{border-color:var(--lp-acc) !important}
+    #product-modal .kb-ship,#product-modal .kb-info-box .kb-ship{background:var(--lp-soft) !important;border-color:var(--lp-line) !important;font-size:15px !important;font-weight:600;color:var(--lp-ink)}
+    #product-modal .kb-ship:has(input:checked){border-color:var(--lp-acc) !important;background:#FFFFFF !important}
+    #product-modal .kb-ship:has(input:checked) .kb-radio{background:var(--lp-acc) !important;border-color:var(--lp-acc) !important}
+    #product-modal .kb-hint{font-size:13px;font-weight:400;color:var(--lp-muted)}
+    #product-modal .kb-row{font-size:15px;font-weight:400;color:var(--lp-ink)}
+    #product-modal .kb-total{font-size:17px;font-weight:700;color:var(--lp-ink)}
+    #product-modal .kb-total #price-total-summary{color:var(--lp-ink) !important}
+    #product-modal .kb-btn{background:var(--lp-acc) !important;box-shadow:0 4px 0 var(--lp-acc-dk),0 6px 14px rgba(13,110,82,.25) !important;font-weight:700}
+    #product-modal .kb-btn-2l .kb-btn-main{font-size:16.5px;font-weight:700}
+    #product-modal .kb-btn-2l .kb-btn-sub{font-size:13px;font-weight:500}
+    #product-modal .sp-desc summary{font-size:15px;font-weight:700;color:var(--lp-ink)}
+    #product-modal #modal-description{font-size:15px !important;font-weight:400 !important;color:var(--lp-ink) !important}
+    #product-modal .kb-desc-contact{font-size:14px;font-weight:400;color:var(--lp-ink);border-top-color:var(--lp-line)}
   </style>
 </head>
 <body class="selection:bg-laperla-gold selection:text-white">
@@ -861,6 +896,6 @@
       } catch (e) {}
     });
   </script>
-  <script defer src="/app.js?v=20261226e"></script>
+  <script defer src="/app.js?v=20261226f"></script>
 </body>
 </html>
