@@ -698,20 +698,20 @@
             </details>
 
             <div class="flex flex-col md:flex-row justify-between items-stretch md:items-center gap-3 pt-1">
-              <div class="relative" id="orders-day-picker" style="position:relative;z-index:60">
+              <div id="orders-day-picker" style="width:100%;max-width:20rem">
                 <button type="button" onclick="toggleOrdersDayMenu()" id="btn-orders-day" class="gold-btn px-4 py-2 rounded-xl text-sm font-black flex items-center gap-1.5 shadow-sm">
                   <span>📅</span>
                   <span id="orders-day-label">طلبيات اليوم</span>
                   <span id="orders-day-count" class="bg-white/80 text-laperla-brown px-2 py-0.5 rounded-full text-[11px]">0</span>
                   <span>▾</span>
                 </button>
-                <div id="orders-day-menu" style="position:absolute;z-index:60;top:100%;right:0;width:16rem;margin-top:4px" class="hidden bg-white border border-neutral-200 rounded-xl shadow-lg p-1.5 space-y-1">
+                <div id="orders-day-menu" style="margin-top:6px" class="hidden bg-white border border-neutral-200 rounded-xl shadow p-1.5 space-y-1">
                   <button type="button" onclick="switchOrderFilter('today')" class="w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs font-black hover:bg-laperla-cream"><span>🟢 اليوم</span><span id="count-orders-today" class="bg-neutral-100 px-2 py-0.5 rounded-full text-[11px]">0</span></button>
                   <button type="button" onclick="switchOrderFilter('yesterday')" class="w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs font-black hover:bg-laperla-cream"><span>⚪ الأمس</span><span id="count-orders-yesterday" class="bg-neutral-100 px-2 py-0.5 rounded-full text-[11px]">0</span></button>
                   <button type="button" onclick="switchOrderFilter('all')" class="w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs font-black hover:bg-laperla-cream"><span>📦 كل الطلبيات</span><span id="count-orders-all" class="bg-neutral-100 px-2 py-0.5 rounded-full text-[11px]">0</span></button>
                   <label class="block px-3 py-2 rounded-lg text-xs font-black border-t border-neutral-100">
                     <span class="block mb-1">🗓️ اختار تاريخ</span>
-                    <input type="date" id="orders-day-date" onchange="switchOrderFilter('date', this.value)" class="w-full border border-neutral-300 rounded-lg px-2 py-1.5 text-xs bg-white" dir="ltr">
+                    <input type="date" id="orders-day-date" onchange="switchOrderFilter('date', this.value)" style="width:100%;min-height:44px;font-size:16px" class="border border-neutral-300 rounded-lg px-2 py-1.5 bg-white" dir="ltr">
                   </label>
                 </div>
               </div>
@@ -1048,7 +1048,7 @@
   </footer>
 
   <!-- سكريبت العمليات والإحصائيات المكتمل -->
-  <script defer src="/admin.js?v=20261227a"></script>
+  <script defer src="/admin.js?v=20261227b"></script>
   <script>
   // صفحة معاينة فقط: طلبيات وهمية، ما تتبعث حتى حاجة
   window.addEventListener('load', () => setTimeout(() => {
@@ -1060,7 +1060,7 @@
       document.querySelectorAll('[id^="admin-"][id$="-tab"]').forEach(t => t.classList.add('hidden'));
       document.getElementById('admin-orders-tab')?.classList.remove('hidden');
       const now = Date.now(), H = 3600e3;
-      const mk = (id, name, st, h, prod, w, c, total) => ({ id, customerName: name, phone: '0550000000', product: prod, color: 'أسود', size: 'M', quantity: 1, wilaya: w, wilayaCode: w.slice(0,2), commune: c, shippingType: 'توصيل للمنزل', total, status: st, createdAt: now - h*H, date: '' });
+      const mk = (id, name, st, h, prod, w, c, total) => ({ id, customerName: name, phone: '0550000000', product: prod, color: 'أسود', size: 'M', quantity: 1, wilaya: w, wilayaCode: w.slice(0,2), commune: c, shippingType: 'توصيل للمنزل', total, status: st, createdAt: now - (h+24)*H, date: '' });
       allOrdersList = [
         mk('LP-1042', 'زبونة تجربة 1', 'مؤكدة', 1, 'قفطان قبائلي', '15 - تيزي وزو', 'عزازقة', 7200),
         mk('LP-1041', 'زبونة تجربة 2', 'قيد الانتظار', 2, 'جبة سهرة', '16 - الجزائر', 'باب الزوار', 5600),
