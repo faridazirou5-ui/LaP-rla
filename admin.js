@@ -1502,13 +1502,35 @@
       else applyOrdersZoom(1);
       const w = document.getElementById('orders-zoom-wrap');
       if (!w) return;
-      let startDist = 0, startZoom = 1;
+      // زوم بالصباع بالشوية: أثناء الحركة نكبّرو بـ transform (سلس)، وكي يطلق الصباع نثبّتو الحجم
+      const t = document.getElementById('orders-table');
+      let startDist = 0, startZoom = 1, pinchZoom = null, raf = 0;
       const dist = (e) => Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
-      w.addEventListener('touchstart', (e) => { if (e.touches.length === 2) { startDist = dist(e); startZoom = ordersZoom || 1; } }, { passive: true });
+      const clampZ = (z) => Math.min(1.6, Math.max(0.3, z));
+      const endPinch = () => {
+        if (startDist > 0 && pinchZoom !== null && t) {
+          t.style.transform = '';
+          t.style.transformOrigin = '';
+          t.style.willChange = '';
+          applyOrdersZoom(pinchZoom);
+        }
+        startDist = 0; pinchZoom = null;
+      };
+      w.addEventListener('touchstart', (e) => {
+        if (e.touches.length === 2) {
+          startDist = dist(e); startZoom = ordersZoom || 1; pinchZoom = startZoom;
+          if (t) { t.style.transformOrigin = (getComputedStyle(t).direction === 'rtl' ? 'top right' : 'top left'); t.style.willChange = 'transform'; }
+        }
+      }, { passive: true });
       w.addEventListener('touchmove', (e) => {
-        if (e.touches.length === 2 && startDist > 0) { e.preventDefault(); applyOrdersZoom(startZoom * dist(e) / startDist); }
+        if (e.touches.length !== 2 || startDist <= 0) return;
+        e.preventDefault();
+        const ratio = dist(e) / startDist;
+        pinchZoom = clampZ(startZoom * Math.pow(ratio, 0.6)); // 0.6 = يكبر بالشوية
+        if (!raf) raf = requestAnimationFrame(() => { raf = 0; if (t && startDist > 0 && pinchZoom !== null) t.style.transform = `scale(${pinchZoom / startZoom})`; });
       }, { passive: false });
-      w.addEventListener('touchend', (e) => { if (e.touches.length < 2) startDist = 0; }, { passive: true });
+      w.addEventListener('touchend', (e) => { if (e.touches.length < 2) endPinch(); }, { passive: true });
+      w.addEventListener('touchcancel', endPinch, { passive: true });
     }
     function renderOrdersInDashboard() {
       updateSaveIndicator();
