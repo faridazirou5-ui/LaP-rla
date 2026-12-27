@@ -697,14 +697,14 @@
             </details>
 
             <div class="flex flex-col md:flex-row justify-between items-stretch md:items-center gap-3 pt-1">
-              <div class="relative" id="orders-day-picker">
+              <div class="relative" id="orders-day-picker" style="position:relative;z-index:60">
                 <button type="button" onclick="toggleOrdersDayMenu()" id="btn-orders-day" class="gold-btn px-4 py-2 rounded-xl text-sm font-black flex items-center gap-1.5 shadow-sm">
                   <span>📅</span>
                   <span id="orders-day-label">طلبيات اليوم</span>
                   <span id="orders-day-count" class="bg-white/80 text-laperla-brown px-2 py-0.5 rounded-full text-[11px]">0</span>
                   <span>▾</span>
                 </button>
-                <div id="orders-day-menu" class="hidden absolute z-30 mt-1 right-0 w-64 bg-white border border-neutral-200 rounded-xl shadow-lg p-1.5 space-y-1">
+                <div id="orders-day-menu" style="position:absolute;z-index:60;top:100%;right:0;width:16rem;margin-top:4px" class="hidden bg-white border border-neutral-200 rounded-xl shadow-lg p-1.5 space-y-1">
                   <button type="button" onclick="switchOrderFilter('today')" class="w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs font-black hover:bg-laperla-cream"><span>🟢 اليوم</span><span id="count-orders-today" class="bg-neutral-100 px-2 py-0.5 rounded-full text-[11px]">0</span></button>
                   <button type="button" onclick="switchOrderFilter('yesterday')" class="w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs font-black hover:bg-laperla-cream"><span>⚪ الأمس</span><span id="count-orders-yesterday" class="bg-neutral-100 px-2 py-0.5 rounded-full text-[11px]">0</span></button>
                   <button type="button" onclick="switchOrderFilter('all')" class="w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs font-black hover:bg-laperla-cream"><span>📦 كل الطلبيات</span><span id="count-orders-all" class="bg-neutral-100 px-2 py-0.5 rounded-full text-[11px]">0</span></button>
