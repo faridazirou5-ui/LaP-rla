@@ -656,10 +656,6 @@
                 <p class="text-[11px] text-neutral-500">محفوظة بشكل دائم ويمكنك عرضها وتعديلها في أي وقت</p>
               </div>
               <div class="flex flex-wrap items-center gap-2">
-                <button onclick="toggleOrdersSortDirection()" id="btn-orders-sort" class="bg-laperla-silk hover:bg-laperla-cream border border-laperla-gold text-laperla-brown px-3 py-1.5 rounded-lg text-xs font-extrabold flex items-center gap-1.5">
-                  <i data-lucide="clock" class="w-3.5 h-3.5"></i>
-                  <span id="orders-sort-label">الترتيب: الأحدث ساعة ودقيقة</span>
-                </button>
                 <button onclick="saveAllOrderChanges()" id="btn-save-all-orders" style="background:#047857;color:#fff" class="px-4 py-2 rounded-xl text-sm font-black flex items-center gap-1.5 shadow">
                   💾 حفظ كل التعديلات
                 </button>
@@ -1048,7 +1044,7 @@
   </footer>
 
   <!-- سكريبت العمليات والإحصائيات المكتمل -->
-  <script defer src="/admin.js?v=20261227b"></script>
+  <script defer src="/admin.js?v=20261227c"></script>
   <script>
   // صفحة معاينة فقط: طلبيات وهمية، ما تتبعث حتى حاجة
   window.addEventListener('load', () => setTimeout(() => {
@@ -1060,14 +1056,14 @@
       document.querySelectorAll('[id^="admin-"][id$="-tab"]').forEach(t => t.classList.add('hidden'));
       document.getElementById('admin-orders-tab')?.classList.remove('hidden');
       const now = Date.now(), H = 3600e3;
-      const mk = (id, name, st, h, prod, w, c, total) => ({ id, customerName: name, phone: '0550000000', product: prod, color: 'أسود', size: 'M', quantity: 1, wilaya: w, wilayaCode: w.slice(0,2), commune: c, shippingType: 'توصيل للمنزل', total, status: st, createdAt: now - (h+24)*H, date: '' });
+      const mk = (id, name, st, h, prod, w, c, total) => ({ id, customerName: name, phone: '0550000000', product: prod, color: 'أسود', size: 'M', quantity: 1, wilaya: w, wilayaCode: w.slice(0,2), commune: c, shippingType: 'توصيل للمنزل', total, status: st, createdAt: now - h*H, date: '' });
       allOrdersList = [
         mk('LP-1042', 'زبونة تجربة 1', 'مؤكدة', 1, 'قفطان قبائلي', '15 - تيزي وزو', 'عزازقة', 7200),
         mk('LP-1041', 'زبونة تجربة 2', 'قيد الانتظار', 2, 'جبة سهرة', '16 - الجزائر', 'باب الزوار', 5600),
         mk('LP-1039', 'زبونة تجربة 3', 'في مكتب التوصيل', 3, 'قفطان قبائلي', '06 - بجاية', 'أقبو', 7150),
       ];
       renderOrdersInDashboard();
-      document.getElementById('orders-day-menu')?.classList.remove('hidden');
+      
       lucide.createIcons();
     } catch (e) { document.body.insertAdjacentHTML('afterbegin', '<pre>'+e+'</pre>'); }
   }, 2500));
