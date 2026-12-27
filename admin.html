@@ -663,13 +663,6 @@
                   💾 حفظ كل التعديلات
                 </button>
                 <span id="orders-save-indicator" class="text-xs font-black" style="color:#047857">✅ كلشي محفوظ</span>
-                <button onclick="loadOrders()" class="bg-neutral-100 hover:bg-neutral-200 text-neutral-800 px-3 py-1.5 rounded-lg text-xs font-extrabold flex items-center gap-1">
-                  <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i> تحديث السجل
-                </button>
-                <button onclick="exportConfirmedToEcom()" id="btn-export-ecom" title="ملف إكسل بنموذج استيراد إيكوم ديليفري للطلبيات المؤكدة" style="background:#dc2626;color:#fff" class="bg-rose-600 text-white px-3 py-1.5 rounded-lg text-xs font-extrabold flex items-center gap-1 shadow">
-                  <i data-lucide="truck" class="w-3.5 h-3.5"></i> تصدير المؤكدة لإيكوم
-                </button>
-                <button onclick="clearAllOrders()" class="admin-only text-xs text-rose-600 hover:underline font-extrabold px-2">مسح السجل بالكامل</button>
               </div>
             </div>
 
@@ -704,19 +697,22 @@
             </details>
 
             <div class="flex flex-col md:flex-row justify-between items-stretch md:items-center gap-3 pt-1">
-              <div class="flex flex-wrap gap-2">
-                <button onclick="switchOrderFilter('today')" id="btn-order-filter-today" class="gold-btn px-4 py-2 rounded-xl text-xs font-black flex items-center gap-1.5 transition">
-                  <span>🟢 طلبيات اليوم (بالساعة والدقيقة)</span>
-                  <span id="count-orders-today" class="bg-white/80 text-laperla-brown px-2 py-0.5 rounded-full text-[11px]">0</span>
+              <div class="relative" id="orders-day-picker">
+                <button type="button" onclick="toggleOrdersDayMenu()" id="btn-orders-day" class="gold-btn px-4 py-2 rounded-xl text-sm font-black flex items-center gap-1.5 shadow-sm">
+                  <span>📅</span>
+                  <span id="orders-day-label">طلبيات اليوم</span>
+                  <span id="orders-day-count" class="bg-white/80 text-laperla-brown px-2 py-0.5 rounded-full text-[11px]">0</span>
+                  <span>▾</span>
                 </button>
-                <button onclick="switchOrderFilter('yesterday')" id="btn-order-filter-yesterday" class="bg-neutral-100 border border-neutral-300 text-neutral-700 hover:border-laperla-gold px-4 py-2 rounded-xl text-xs font-black flex items-center gap-1.5 transition">
-                  <span>⚪ طلبيات الأمس</span>
-                  <span id="count-orders-yesterday" class="bg-white text-neutral-700 px-2 py-0.5 rounded-full text-[11px]">0</span>
-                </button>
-                <button onclick="switchOrderFilter('all')" id="btn-order-filter-all" class="bg-neutral-100 border border-neutral-300 text-neutral-700 hover:border-laperla-gold px-4 py-2 rounded-xl text-xs font-black flex items-center gap-1.5 transition">
-                  <span>📦 كل الطلبيات</span>
-                  <span id="count-orders-all" class="bg-white text-neutral-700 px-2 py-0.5 rounded-full text-[11px]">0</span>
-                </button>
+                <div id="orders-day-menu" class="hidden absolute z-30 mt-1 right-0 w-64 bg-white border border-neutral-200 rounded-xl shadow-lg p-1.5 space-y-1">
+                  <button type="button" onclick="switchOrderFilter('today')" class="w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs font-black hover:bg-laperla-cream"><span>🟢 اليوم</span><span id="count-orders-today" class="bg-neutral-100 px-2 py-0.5 rounded-full text-[11px]">0</span></button>
+                  <button type="button" onclick="switchOrderFilter('yesterday')" class="w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs font-black hover:bg-laperla-cream"><span>⚪ الأمس</span><span id="count-orders-yesterday" class="bg-neutral-100 px-2 py-0.5 rounded-full text-[11px]">0</span></button>
+                  <button type="button" onclick="switchOrderFilter('all')" class="w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs font-black hover:bg-laperla-cream"><span>📦 كل الطلبيات</span><span id="count-orders-all" class="bg-neutral-100 px-2 py-0.5 rounded-full text-[11px]">0</span></button>
+                  <label class="block px-3 py-2 rounded-lg text-xs font-black border-t border-neutral-100">
+                    <span class="block mb-1">🗓️ اختار تاريخ</span>
+                    <input type="date" id="orders-day-date" onchange="switchOrderFilter('date', this.value)" class="w-full border border-neutral-300 rounded-lg px-2 py-1.5 text-xs bg-white" dir="ltr">
+                  </label>
+                </div>
               </div>
 
               <div class="relative min-w-[220px]">
@@ -742,7 +738,7 @@
                   <th class="p-4">القطعة والخيارات</th>
                   <th class="p-4">الولاية والبلدية</th>
                   <th class="p-4">المبلغ الكلي</th>
-                  <th class="p-4">حالة الطلبية</th>
+                  <th class="p-4">حالة الطلبية وإيكوم</th>
                   <th class="p-4">تعديل / حذف</th>
                 </tr>
               </thead>
@@ -1051,6 +1047,6 @@
   </footer>
 
   <!-- سكريبت العمليات والإحصائيات المكتمل -->
-  <script defer src="/admin.js?v=20261225c"></script>
+  <script defer src="/admin.js?v=20261227a"></script>
 </body>
 </html>
