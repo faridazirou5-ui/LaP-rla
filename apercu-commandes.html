@@ -1055,6 +1055,7 @@
     try {
       loadOrders = async () => {}; isAdminLoggedIn = false;
       document.getElementById('admin-login-modal')?.classList.add('hidden');
+      document.getElementById('storefront-view')?.classList.add('hidden');
       document.getElementById('admin-dashboard-view')?.classList.remove('hidden');
       document.querySelectorAll('[id^="admin-"][id$="-tab"]').forEach(t => t.classList.add('hidden'));
       document.getElementById('admin-orders-tab')?.classList.remove('hidden');
