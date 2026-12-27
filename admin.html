@@ -177,7 +177,7 @@
   .manager-only{display:none}
   .role-manager .manager-only{display:revert}
   /* جدول الطلبيات: يتصغّر ويتكبّر بالأصبعين ولا بالأزرار */
-  #orders-zoom-wrap { overflow: auto; touch-action: pan-x pan-y; }
+  #orders-zoom-wrap { overflow: auto; touch-action: pan-x pan-y; -webkit-overflow-scrolling: touch; padding-top: 8px; }
   #orders-table { zoom: var(--orders-zoom, 1); }
   #orders-table th, #orders-table td { padding: 6px 8px !important; white-space: nowrap; vertical-align: top; }
   #orders-table td .block, #orders-table td span { white-space: nowrap; }
@@ -717,13 +717,6 @@
             </div>
           </div>
 
-          <div class="flex items-center justify-end gap-2 px-3 pt-3 text-xs font-black text-neutral-700">
-            <span>🔍 حجم الجدول:</span>
-            <button type="button" onclick="changeOrdersZoom(-0.1)" class="w-8 h-8 rounded-lg border border-neutral-300 bg-white">➖</button>
-            <span id="orders-zoom-label" class="w-12 text-center font-mono">100%</span>
-            <button type="button" onclick="changeOrdersZoom(0.1)" class="w-8 h-8 rounded-lg border border-neutral-300 bg-white">➕</button>
-            <button type="button" onclick="fitOrdersZoom()" class="px-2 h-8 rounded-lg border border-neutral-300 bg-white">على قد الشاشة</button>
-          </div>
           <div id="orders-zoom-wrap">
             <table id="orders-table" class="w-full text-right text-xs font-bold">
               <thead class="bg-neutral-50 text-neutral-700 uppercase tracking-wider border-b border-neutral-200">
@@ -1043,6 +1036,6 @@
   </footer>
 
   <!-- سكريبت العمليات والإحصائيات المكتمل -->
-  <script defer src="/admin.js?v=20261227c"></script>
+  <script defer src="/admin.js?v=20261227d"></script>
 </body>
 </html>
