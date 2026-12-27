@@ -76,6 +76,7 @@
 
     let allOrdersList = [];
     let activeOrderFilter = 'today';
+    let activeOrderDate = ''; // YYYY-MM-DD لما يختار تاريخ
     let ordersSortAsc = false;
     let ordersSearchQuery = '';
     let ordersRealtimeSubscribed = false;
@@ -1405,6 +1406,11 @@
       renderOrdersInDashboard();
     }
 
+    // الزر «تحديث السجل» تنحّى: السجل يتحدّث وحدو (realtime) وكي ترجع للصفحة
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible' && typeof isAdminLoggedIn !== 'undefined' && isAdminLoggedIn) loadOrders();
+    });
+
     function initOrdersRealtime() {
       if (ordersRealtimeSubscribed) return;
       try {
@@ -1426,15 +1432,32 @@
       return { startOfToday, endOfToday, startOfYesterday, endOfYesterday };
     }
 
-    function switchOrderFilter(filter) {
+    function toggleOrdersDayMenu(force) {
+      const m = document.getElementById('orders-day-menu');
+      if (!m) return;
+      const open = typeof force === 'boolean' ? force : m.classList.contains('hidden');
+      m.classList.toggle('hidden', !open);
+    }
+    document.addEventListener('click', (e) => {
+      const p = document.getElementById('orders-day-picker');
+      if (p && !p.contains(e.target)) toggleOrdersDayMenu(false);
+    });
+
+    function formatPickedDate(ymd) {
+      const [y, m, d] = String(ymd || '').split('-');
+      return (y && m && d) ? `${d}/${m}/${y}` : '';
+    }
+
+    function switchOrderFilter(filter, dateVal) {
+      if (filter === 'date') {
+        if (!dateVal) return;
+        activeOrderDate = dateVal;
+      } else {
+        const di = document.getElementById('orders-day-date');
+        if (di) di.value = '';
+      }
       activeOrderFilter = filter;
-      ['today', 'yesterday', 'all'].forEach(t => {
-        const btn = document.getElementById(`btn-order-filter-${t}`);
-        if (!btn) return;
-        btn.className = (t === filter)
-          ? 'gold-btn px-4 py-2 rounded-xl text-xs font-black flex items-center gap-1.5 transition shadow-sm'
-          : 'bg-neutral-100 border border-neutral-300 text-neutral-700 hover:border-laperla-gold px-4 py-2 rounded-xl text-xs font-black flex items-center gap-1.5 transition';
-      });
+      toggleOrdersDayMenu(false);
       renderOrdersInDashboard();
     }
 
@@ -1507,6 +1530,19 @@
       let filteredOrders = sourceOrders;
       if (activeOrderFilter === 'today') filteredOrders = todayOrders;
       else if (activeOrderFilter === 'yesterday') filteredOrders = yesterdayOrders;
+      else if (activeOrderFilter === 'date' && activeOrderDate) {
+        const [y, m, d] = activeOrderDate.split('-').map(Number);
+        const start = new Date(y, m - 1, d, 0, 0, 0, 0).getTime();
+        const end = new Date(y, m - 1, d, 23, 59, 59, 999).getTime();
+        filteredOrders = sourceOrders.filter(o => (o.createdAt || 0) >= start && (o.createdAt || 0) <= end);
+      }
+
+      const dayLabel = document.getElementById('orders-day-label');
+      const dayCount = document.getElementById('orders-day-count');
+      if (dayLabel) dayLabel.textContent = activeOrderFilter === 'today' ? 'طلبيات اليوم'
+        : activeOrderFilter === 'yesterday' ? 'طلبيات الأمس'
+        : activeOrderFilter === 'date' ? `طلبيات ${formatPickedDate(activeOrderDate)}` : 'كل الطلبيات';
+      if (dayCount) dayCount.textContent = filteredOrders.length;
 
       if (ordersSearchQuery) {
         filteredOrders = filteredOrders.filter(o => `${o.id || ''} ${o.customerName || ''} ${o.phone || ''} ${o.wilaya || ''} ${o.commune || ''} ${o.product || ''}`.toLowerCase().includes(ordersSearchQuery));
@@ -1522,6 +1558,7 @@
       if (statOrdersLabel && statRevenueLabel) {
         if (activeOrderFilter === 'today') { statOrdersLabel.textContent = 'طلبيات اليوم'; statRevenueLabel.textContent = 'مبيعات اليوم'; }
         else if (activeOrderFilter === 'yesterday') { statOrdersLabel.textContent = 'طلبيات الأمس'; statRevenueLabel.textContent = 'مبيعات الأمس'; }
+        else if (activeOrderFilter === 'date') { statOrdersLabel.textContent = `طلبيات ${formatPickedDate(activeOrderDate)}`; statRevenueLabel.textContent = `مبيعات ${formatPickedDate(activeOrderDate)}`; }
         else { statOrdersLabel.textContent = 'إجمالي كل الطلبيات'; statRevenueLabel.textContent = 'المبيعات الإجمالية'; }
       }
 
@@ -1529,7 +1566,7 @@
       document.getElementById('stat-total-revenue').textContent = `${totalRev.toLocaleString('ar-DZ')} دج`;
 
       if (sortedOrders.length === 0) {
-        const emptyText = activeOrderFilter === 'today' ? 'لا توجد طلبيات مسجلة اليوم حتى الآن.' : (activeOrderFilter === 'yesterday' ? 'لا توجد طلبيات مسجلة يوم أمس.' : 'لا توجد طلبيات مطابقة للبحث أو مسجلة حتى الآن.');
+        const emptyText = activeOrderFilter === 'today' ? 'لا توجد طلبيات مسجلة اليوم حتى الآن.' : (activeOrderFilter === 'yesterday' ? 'لا توجد طلبيات مسجلة يوم أمس.' : activeOrderFilter === 'date' ? `لا توجد طلبيات في ${formatPickedDate(activeOrderDate)}.` : 'لا توجد طلبيات مطابقة للبحث أو مسجلة حتى الآن.');
         tbody.innerHTML = `<tr><td colspan="8" class="text-center p-8 text-neutral-400">${emptyText}</td></tr>`;
         return;
       }
@@ -1584,6 +1621,7 @@
               <option value="تم التوصيل" ${o.status === 'تم التوصيل' ? 'selected' : ''}>✅ تم التوصيل</option>
               <option value="ملغاة" ${o.status === 'ملغاة' ? 'selected' : ''}>🔴 ملغاة</option>
             </select>
+            <button onclick="sendOrderToEcom('${escAttr(o.id)}', this)" style="${o.status === 'مؤكدة' ? 'background:#dc2626;color:#fff' : 'background:#f5f5f5;color:#525252'}" class="mt-2 border border-neutral-200 px-2.5 py-1.5 rounded-lg text-[11px] font-black flex items-center gap-1 whitespace-nowrap shadow-sm" title="ملف إكسل لهذي الطلبية بنموذج استيراد إيكوم ديليفري"><i data-lucide="truck" class="w-3.5 h-3.5"></i> ${(o.status === 'في مكتب التوصيل' || o.status === 'تم التوصيل') ? 'تبعثت لإيكوم' : 'ابعث لإيكوم'}</button>
           </td>
           <td class="p-4">
             <div class="flex items-center gap-1.5">
@@ -1709,14 +1747,26 @@
         || desks[0];
     }
 
-    async function exportConfirmedToEcom() {
-      const btn = document.getElementById('btn-export-ecom');
-      const confirmed = (visibleOrdersForExport || allOrdersList).filter(o => o.status === 'مؤكدة');
+    // زر «إيكوم» داخل كل طلبية: يحضّر ملف الاستيراد لهذي الطلبية وحدها
+    async function sendOrderToEcom(orderId, btn) {
+      const o = allOrdersList.find(x => x.id === orderId);
+      if (!o) return;
+      if (o.status === 'في مكتب التوصيل' || o.status === 'تم التوصيل') {
+        if (!confirm(`الطلبية ${o.id} راهي «${o.status}» – يعني تبعثت قبل.\nتحب تحضّر ملفها مرة أخرى؟`)) return;
+      } else if (o.status !== 'مؤكدة') {
+        if (!confirm(`الطلبية ${o.id} مازالت ماشي «🟢 مؤكدة».\nأكّدها بالهاتف أولاً. تحب تكمّل ولا لا؟`)) return;
+      }
+      return exportConfirmedToEcom([o], btn);
+    }
+
+    async function exportConfirmedToEcom(ordersArg, btnArg) {
+      const btn = btnArg || document.getElementById('btn-export-ecom');
+      const confirmed = ordersArg || (visibleOrdersForExport || allOrdersList).filter(o => o.status === 'مؤكدة');
       if (!confirmed.length) {
         alert('لا توجد أي طلبية «مؤكدة» في القائمة الظاهرة.\nأكّد الطلبيات بالهاتف وغيّر حالتها إلى 🟢 مؤكدة، ثم صدّرها.\n(الزر يصدّر فقط ما يظهر حسب اليوم/الأمس/الكل والبحث)');
         return;
       }
-      if (!confirm(`سيتم تصدير ${confirmed.length} طلبية مؤكدة ظاهرة في القائمة:\n${confirmed.slice(0, 8).map(o => o.id).join('، ')}${confirmed.length > 8 ? '…' : ''}\n\nلتصدير طلبية واحدة فقط: اكتب رقمها في خانة البحث ثم اضغط الزر.\nمتابعة؟`)) return;
+      if (!ordersArg && !confirm(`سيتم تصدير ${confirmed.length} طلبية مؤكدة ظاهرة في القائمة:\n${confirmed.slice(0, 8).map(o => o.id).join('، ')}${confirmed.length > 8 ? '…' : ''}\n\nمتابعة؟`)) return;
       if (btn) { btn.disabled = true; btn.dataset.label = btn.innerHTML; btn.innerHTML = '⏳ جاري التحضير...'; }
       try {
         const refs = await loadEcomRefs();
@@ -1762,17 +1812,22 @@
         const stamp = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}_${String(d.getHours()).padStart(2, '0')}${String(d.getMinutes()).padStart(2, '0')}`;
         XLSX.writeFile(wb, `ecom-import_${stamp}.xlsx`);
 
-        let msg = `✅ تم تجهيز ملف فيه ${confirmed.length} طلبية مؤكدة.\nارفعه في حساب إيكوم: القائمة ← Importation Excel.`;
+        let msg = confirmed.length === 1
+          ? `✅ تم تجهيز ملف الطلبية ${confirmed[0].id} (${confirmed[0].customerName || ''}).\nارفعه في حساب إيكوم: القائمة ← Importation Excel.`
+          : `✅ تم تجهيز ملف فيه ${confirmed.length} طلبية مؤكدة.\nارفعه في حساب إيكوم: القائمة ← Importation Excel.`;
         if (warnings.length) msg += `\n\n⚠️ راجع هذه النقاط قبل الرفع:\n• ` + warnings.join('\n• ');
         alert(msg);
 
-        if (confirm(`هل تريد تغيير حالة هذه الطلبيات (${confirmed.length}) إلى «🔵 في مكتب التوصيل» حتى لا تُصدَّر مرتين؟\n(اضغط موافق فقط إذا رفعت الملف إلى إيكوم)`)) {
+        const statusQ = confirmed.length === 1
+          ? `تحب تبدّل حالة الطلبية ${confirmed[0].id} إلى «🔵 في مكتب التوصيل»؟\n(اضغط موافق غير إذا رفعت الملف إلى إيكوم)`
+          : `هل تريد تغيير حالة هذه الطلبيات (${confirmed.length}) إلى «🔵 في مكتب التوصيل» حتى لا تُصدَّر مرتين؟\n(اضغط موافق فقط إذا رفعت الملف إلى إيكوم)`;
+        if (confirm(statusQ)) {
           for (const o of confirmed) await updateOrderStatus(o.id, 'في مكتب التوصيل');
         }
       } catch (e) {
         alert('⚠️ حدث خطأ أثناء التصدير: ' + (e.message || e));
       } finally {
-        if (btn) { btn.disabled = false; btn.innerHTML = btn.dataset.label || btn.innerHTML; lucide.createIcons(); }
+        if (btn && btn.isConnected) { btn.disabled = false; btn.innerHTML = btn.dataset.label || btn.innerHTML; lucide.createIcons(); }
       }
     }
 
