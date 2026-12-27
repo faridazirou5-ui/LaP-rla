@@ -453,7 +453,7 @@
 
     function populateWilayas() {
       const select = document.getElementById('order-wilaya');
-      select.innerHTML = '<option value="">-- اختاري الولاية --</option>';
+      select.innerHTML = '<option value="">الولاية</option>';
       wilayasList.forEach(w => {
         const opt = document.createElement('option');
         opt.value = w.code;
@@ -515,7 +515,7 @@
       if (wilayaCode) trackStep('wilaya');
       const communeSelect = document.getElementById('order-commune');
       setCommuneTextMode(false);
-      communeSelect.innerHTML = '<option value="">-- اختاري البلدية --</option>';
+      communeSelect.innerHTML = '<option value="">البلدية</option>';
 
       // سعر التوصيل يبان دغيا كي تختار الولاية، ما يستناش تحميل البلديات
       calculateShippingCost();
@@ -525,7 +525,7 @@
         communeSelect.innerHTML = '<option value="">جاري التحميل...</option>';
         await fetchCommunesData();
         if (document.getElementById('order-wilaya').value !== wilayaCode) return;
-        communeSelect.innerHTML = '<option value="">-- اختاري البلدية --</option>';
+        communeSelect.innerHTML = '<option value="">البلدية</option>';
       }
 
       if (NEW_WILAYAS_COMMUNES[wilayaCode]) {
@@ -1029,7 +1029,19 @@
 
       const discBadge = document.getElementById('modal-discount-badge');
       const discountPct = parseInt(currentProduct.discountPct) || 0;
-      if (discountPct > 0) {
+      // التصميم الأول (27/12): «-25%» فوق الصورة، و«وفّري ... دج» حذا السعر
+      const heroDisc = document.getElementById('lp-hero-disc');
+      const oldN = parseInt(String(currentProduct.oldPrice || '').replace(/[^0-9]/g, ''), 10) || 0;
+      const newN = parseInt(String(currentProduct.price || '').replace(/[^0-9]/g, ''), 10) || 0;
+      const savedN = oldN > newN && newN > 0 ? oldN - newN : 0;
+      if (heroDisc) {
+        if (discountPct > 0) { heroDisc.textContent = `-${discountPct}%`; heroDisc.style.display = ''; }
+        else { heroDisc.textContent = ''; heroDisc.style.display = 'none'; }
+      }
+      if (savedN > 0) {
+        discBadge.textContent = `وفّري ${savedN.toLocaleString('ar-DZ')} دج`;
+        discBadge.classList.remove('hidden');
+      } else if (discountPct > 0) {
         discBadge.textContent = `خصم -${discountPct}%`;
         discBadge.classList.remove('hidden');
       } else {
