@@ -1347,7 +1347,10 @@
 
       document.getElementById('price-item-summary').textContent = `${itemsPrice.toLocaleString('ar-DZ')} دج`;
       updateStickyPrice();
-      document.getElementById('price-shipping-summary').textContent = placeChosen ? `${shipping.toLocaleString('ar-DZ')} دج` : '';
+      const shipEl = document.getElementById('price-shipping-summary');
+      // قبل ما تختار الولاية: نقاط باش تفهم بلي كاين حاجة ناقصة (فريد، 27/12)
+      shipEl.textContent = placeChosen ? `${shipping.toLocaleString('ar-DZ')} دج` : '...';
+      shipEl.classList.toggle('kb-ship-pending', !placeChosen);
       document.getElementById('price-total-summary').textContent = `${total.toLocaleString('ar-DZ')} دج`;
     }
 
