@@ -631,6 +631,14 @@
       document.getElementById('review-lightbox-modal').classList.add('hidden');
     }
 
+    // اختيار العرض (فريد، 29/12، التصميم 2): شريط «عرض قطعتين و توفير ... دج» فوق «الكمية» مع − و +
+    function bundleMaxQty(cfg) {
+      if (!cfg || !cfg.enabled) return 1;
+      if (cfg.price3 && cfg.price3 > 0) return 3;
+      if (cfg.price2 && cfg.price2 > 0) return 2;
+      return 1;
+    }
+
     function renderModalBundleSelector() {
       const section = document.getElementById('modal-bundle-section');
       const container = document.getElementById('modal-bundle-options');
@@ -646,66 +654,28 @@
       }
 
       section.classList.remove('hidden');
-      const unitLabel = cfg.unitLabel || 'قطعة';
-      const options = [
-        {
-          qty: 1,
-          title: `1 ${unitLabel}`,
-          subtitle: 'السعر العادي للقطعة',
-          price: unitPrice,
-          save: 0,
-          badge: ''
-        }
-      ];
+      const maxQty = bundleMaxQty(cfg);
+      const qty = selectedBundleQty || 1;
+      const save2 = cfg.price2 > 0 ? (unitPrice * 2) - cfg.price2 : 0;
+      const saveNow = qty > 1 ? (unitPrice * qty) - getCurrentBundleItemsPrice() : 0;
+      const isOn = qty > 1 && saveNow > 0;
+      const ribbon = isOn
+        ? `✓ تفعّل العرض: وفّرتي ${saveNow.toLocaleString('ar-DZ')} دج`
+        : (save2 > 0 ? `عرض قطعتين و توفير ${save2.toLocaleString('ar-DZ')} دج` : 'عرض قطعتين');
 
-      if (cfg.price2 && cfg.price2 > 0) {
-        const save2 = (unitPrice * 2) - cfg.price2;
-        const perUnit2 = Math.round(cfg.price2 / 2);
-        options.push({
-          qty: 2,
-          title: `2 ${unitLabel}`,
-          subtitle: `${perUnit2.toLocaleString('ar-DZ')} دج لكل ${unitLabel}`,
-          price: cfg.price2,
-          save: save2 > 0 ? save2 : 0,
-          badge: ''
-        });
-      }
-
-      if (cfg.price3 && cfg.price3 > 0) {
-        const save3 = (unitPrice * 3) - cfg.price3;
-        const perUnit3 = Math.round(cfg.price3 / 3);
-        options.push({
-          qty: 3,
-          title: `3 ${unitLabel}`,
-          subtitle: `${perUnit3.toLocaleString('ar-DZ')} دج لكل ${unitLabel}`,
-          price: cfg.price3,
-          save: save3 > 0 ? save3 : 0,
-          badge: 'أفضل قيمة'
-        });
-      }
-
-      container.innerHTML = options.map(opt => {
-        const isChecked = (selectedBundleQty === opt.qty);
-        return `
-          <div onclick="selectBundleQuantity(${opt.qty})"
-               class="relative cursor-pointer border-[1.5px] rounded-xl p-2.5 transition flex items-center justify-between ${isChecked ? 'border-[#2B1A0E] bg-[#FAF7F3]' : 'border-[#DADADA] bg-white'}">
-            ${opt.badge ? `<span class="absolute -top-2 left-3 bg-[#4A2E18] text-white text-[9.5px] font-black px-2 py-0.5 rounded-full shadow-xs">${opt.badge}</span>` : ''}
-            <div class="flex items-center gap-2.5">
-              <span class="w-4 h-4 rounded-full border-[1.5px] flex items-center justify-center ${isChecked ? 'border-[#2B1A0E] bg-[#2B1A0E]' : 'border-neutral-400'}">
-                ${isChecked ? '<span class="w-1.5 h-1.5 rounded-full bg-white"></span>' : ''}
-              </span>
-              <div>
-                <span class="text-xs font-black text-neutral-900 block">${opt.title}</span>
-                <span class="text-[10.5px] text-neutral-600 font-bold">${opt.subtitle}</span>
-              </div>
-            </div>
-            <div class="text-left">
-              <span class="text-sm font-black text-laperla-brown block whitespace-nowrap">${opt.price.toLocaleString('ar-DZ')} دج</span>
-              ${opt.save > 0 ? `<span class="inline-block bg-emerald-700 text-white text-[9.5px] font-black px-1.5 py-0.5 rounded-md mt-0.5">وفّري ${opt.save.toLocaleString('ar-DZ')} دج</span>` : ''}
+      container.innerHTML = `
+        <div class="lp-offer${isOn ? ' is-on' : ''}">
+          <div class="lp-offer-ribbon">${ribbon}</div>
+          <div class="lp-offer-row">
+            <span class="lp-offer-q">الكمية</span>
+            <div class="lp-step" dir="ltr">
+              <button type="button" class="lp-step-minus" aria-label="نقصي قطعة" ${qty <= 1 ? 'disabled' : ''} onclick="selectBundleQuantity(${Math.max(1, qty - 1)})">−</button>
+              <span class="lp-step-n">${qty}</span>
+              <button type="button" class="lp-step-plus" aria-label="زيدي قطعة" ${qty >= maxQty ? 'disabled' : ''} onclick="selectBundleQuantity(${Math.min(maxQty, qty + 1)})">+</button>
             </div>
           </div>
-        `;
-      }).join('');
+        </div>
+      `;
     }
 
     function selectBundleQuantity(qty) {
@@ -1354,10 +1324,15 @@
       const total = itemsPrice + shipping;
       const itemLabelEl = document.getElementById('price-item-label');
       if (itemLabelEl) {
-        itemLabelEl.textContent = selectedBundleQty > 1 ? `سعر الباقة (${selectedBundleQty} قطع):` : 'سعر القطعة:';
+        itemLabelEl.textContent = selectedBundleQty === 2 ? 'سعر القطعتين:' : (selectedBundleQty > 2 ? `سعر ${selectedBundleQty} قطع:` : 'سعر القطعة:');
       }
 
-      document.getElementById('price-item-summary').textContent = `${itemsPrice.toLocaleString('ar-DZ')} دج`;
+      // كي يكون العرض: السعر العادي مشطوب قدام سعر العرض (12.800 → 12.000)
+      const fullPrice = (parseInt(currentProduct.price) || 0) * (selectedBundleQty || 1);
+      const itemSumEl = document.getElementById('price-item-summary');
+      itemSumEl.innerHTML = (selectedBundleQty > 1 && fullPrice > itemsPrice)
+        ? `<span class="lp-strike">${fullPrice.toLocaleString('ar-DZ')}</span> ${itemsPrice.toLocaleString('ar-DZ')} دج`
+        : `${itemsPrice.toLocaleString('ar-DZ')} دج`;
       updateStickyPrice();
       const shipEl = document.getElementById('price-shipping-summary');
       // قبل ما تختار الولاية: نقاط باش تفهم بلي كاين حاجة ناقصة (فريد، 27/12)

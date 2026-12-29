@@ -522,6 +522,20 @@
     #product-modal .lp-foot{margin:18px -18px -24px;background:#111;color:#BBBBBB;text-align:center;font-size:12.5px;padding:14px 12px calc(14px + 80px)}
     #product-modal .lp-foot b{display:block;color:#E6C77A;font-size:15px}
     @media (max-width:380px){#product-modal .lp-brandbar,#product-modal .lp-strip,#product-modal .lp-foot{margin-left:-16px;margin-right:-16px}}
+    /* اختيار العرض «التصميم 2» (فريد، 29/12): شريط أحمر يولّي أخضر كي تختار قطعتين */
+    #product-modal .lp-offer{position:relative;background:#FFFFFF;border:1.5px solid var(--lp-line);border-radius:14px;padding:22px 12px 10px;margin-top:22px}
+    #product-modal .lp-offer.is-on{border-color:var(--lp-acc)}
+    #product-modal .lp-offer-ribbon{position:absolute;top:-14px;right:12px;left:12px;text-align:center;background:var(--lp-red);color:#FFFFFF;font-weight:700;font-size:15px;border-radius:20px;padding:3px 8px;line-height:1.5}
+    #product-modal .lp-offer.is-on .lp-offer-ribbon{background:var(--lp-acc)}
+    #product-modal .lp-offer-row{display:flex;justify-content:space-between;align-items:center}
+    #product-modal .lp-offer-q{font-size:16px;font-weight:700;color:var(--lp-ink)}
+    #product-modal .lp-step{display:flex;align-items:center;border:1.5px solid var(--lp-line);border-radius:12px;background:#FFFFFF;overflow:hidden}
+    #product-modal .lp-step button{width:44px;height:40px;font-size:22px;font-weight:700;line-height:1;color:var(--lp-ink);background:#FFFFFF;border:0;cursor:pointer}
+    #product-modal .lp-step .lp-step-plus{background:var(--lp-acc);color:#FFFFFF}
+    #product-modal .lp-step button:disabled{background:#E5E7EB;color:#FFFFFF;cursor:default}
+    #product-modal .lp-step .lp-step-minus:disabled{background:#FFFFFF;color:#D1D5DB}
+    #product-modal .lp-step-n{width:42px;text-align:center;font-size:18px;font-weight:700;border-left:1.5px solid var(--lp-line);border-right:1.5px solid var(--lp-line);line-height:40px}
+    #product-modal .lp-strike{color:#9CA3AF;text-decoration:line-through;font-size:13.5px;margin-left:4px}
   </style>
 </head>
 <body class="selection:bg-laperla-gold selection:text-white">
@@ -733,8 +747,7 @@
         </div>
 
         <div id="modal-bundle-section" class="hidden">
-          <label class="kb-label">شحال من قطعة؟</label>
-          <div id="modal-bundle-options" class="space-y-2"></div>
+          <div id="modal-bundle-options"></div>
         </div>
 
         <!-- إطار معلومات الزبونة: باش تبان الاستمارة وحدها وما تتشتتش -->
