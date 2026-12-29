@@ -753,7 +753,6 @@
           else if (!isAvail) cls += 'is-off';
           return `<button type="button" onclick="onCustomerSelectSlotSize(${slotIdx}, '${escAttr(s)}')" class="${cls}">${escHtml(s)}</button>`;
         }).join('');
-        const sizeHelp = '<div class="kb-size-help">📞 نعيطولك ونعاونوك تتأكدي من المقاس</div>';
 
         return `
           <div class="${isMulti ? 'kb-slot' : ''}">
@@ -762,7 +761,6 @@
             <div>
               <label class="kb-label">${sel.size ? 'المقاس *' : 'اختاري مقاسك *'}</label>
               <div class="kb-sizes">${sizesHtml}</div>
-              ${sizeHelp}
             </div>
           </div>
         `;
