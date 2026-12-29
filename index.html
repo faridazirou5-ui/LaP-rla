@@ -58,7 +58,7 @@
 
   <!-- إعدادات تطبيق الهاتف PWA -->
   <link rel="manifest" href="manifest.json">
-  <meta name="theme-color" content="#FAF6F0">
+  <meta name="theme-color" content="#3A4A43">
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
@@ -536,6 +536,68 @@
     #product-modal .lp-step .lp-step-minus:disabled{background:#FFFFFF;color:#D1D5DB}
     #product-modal .lp-step-n{width:42px;text-align:center;font-size:18px;font-weight:700;border-left:1.5px solid var(--lp-line);border-right:1.5px solid var(--lp-line);line-height:40px}
     #product-modal .lp-strike{color:#9CA3AF;text-decoration:line-through;font-size:13.5px;margin-left:4px}
+  </style>
+  <style>
+    /* ===== ألوان الصالون «الأخضر الفخم» (فريد، 29/12): أخضر الحيط، كريمي، أزرق المخدّات، ذهبي ===== */
+    :root{--iv-bg:#EFEADC;--iv-ink:#26332E;--iv-sub:#53625B;--iv-acc:#8A6A2A;--iv-line:#DCD3BD;--iv-tile:#E6DFCB;--iv-band:#E4E7E1;--sl-deep:#3A4A43;--sl-sage:#5E7068;--sl-cream:#E6DFCB;--sl-card:#FBF8F1;--sl-blue:#4E7389;--sl-gold:#C9A24E;--sl-gold-lt:#D6B66A;--sl-gold-dk:#9C7A33;--sl-gold-ink:#1E2925;--sl-red:#9B2C2C}
+    body{background-color:var(--iv-bg)}
+    /* الصفحة الرئيسية */
+    .iv-topbar{background:var(--sl-gold);color:var(--sl-gold-ink)}
+    .iv-header{background:rgba(58,74,67,.97);border-bottom:1px solid var(--sl-gold)}
+    .iv-icon-btn,.iv-menu summary{color:#F3EAD3}
+    .iv-logo-main{color:var(--sl-gold-lt)}
+    .iv-logo-sub{color:var(--sl-cream)}
+    .iv-menu-panel{background:var(--sl-card)}
+    .iv-menu-panel a{color:var(--iv-ink)}
+    .iv-hero{background:var(--sl-sage);box-shadow:0 0 0 100vmax var(--sl-sage);clip-path:inset(0 -100vmax);padding-bottom:18px}
+    .iv-hero .iv-h1{color:#F6F3EC}
+    .iv-hero .iv-hero-sub,.iv-hero .iv-hero-note{color:#F6F3EC;opacity:.95}
+    .iv-hero .iv-eyebrow{color:var(--sl-gold-lt)}
+    .iv-arch{border:2.5px solid var(--sl-gold-lt);padding:4px;background:var(--sl-card)}
+    .iv-arch img{border-radius:999px 999px 0 0}
+    .iv-duo-btn{border-radius:999px}
+    .iv-duo-light{background:var(--sl-card);color:var(--iv-ink);border:1.5px solid var(--sl-gold-lt)}
+    .iv-duo-dark{background:var(--sl-blue);color:#FFFFFF;border:1.5px solid var(--sl-blue)}
+    .iv-occ-tile{border-radius:14px}
+    .iv-occ-tile::after{background:linear-gradient(to top,rgba(38,51,46,.82),rgba(38,51,46,0) 62%)}
+    #collection{background:var(--iv-band);box-shadow:0 0 0 100vmax var(--iv-band);clip-path:inset(0 -100vmax);margin-top:24px;padding-bottom:22px}
+    .iv-pill{border-radius:999px;background:var(--sl-card);border-color:var(--iv-line)}
+    .iv-pill.is-on{background:var(--sl-blue);border-color:var(--sl-blue);color:#FFFFFF}
+    .iv-card{background:var(--sl-card);border:1px solid var(--iv-line);border-radius:14px;overflow:hidden;padding-bottom:8px}
+    .iv-card-name,.iv-card-price{padding:0 9px}
+    .iv-card-btn{margin:2px 9px 0;border-radius:10px;background:var(--sl-gold);border-color:var(--sl-gold);color:var(--sl-gold-ink)}
+    .iv-card:hover .iv-card-btn{background:var(--sl-gold-dk);border-color:var(--sl-gold-dk);color:#FFFFFF}
+    .iv-badge{background:var(--sl-red);color:#FFFFFF;border-color:var(--sl-red);border-radius:999px;padding:1px 8px}
+    .iv-badge-bundle{background:var(--sl-deep);border-radius:999px}
+    .iv-two img,.iv-pack img{border-radius:12px}
+    .iv-revs button{border-radius:12px;overflow:hidden;background:var(--sl-card)}
+    .iv-link-btn{border-bottom-color:var(--sl-gold)}
+    .iv-faq summary::after{color:var(--sl-gold-dk)}
+    .iv-footer{background:var(--iv-ink)}
+    .iv-footer-logo{color:var(--sl-gold-lt)}
+    .iv-footer-sub{color:var(--sl-cream)}
+    /* صفحة الشراء */
+    #product-modal{--lp-bg:#EFEADC;--lp-ink:#26332E;--lp-soft:#F4F0E6;--lp-line:#DCD3BD;--lp-muted:#53625B;--lp-acc:#C9A24E;--lp-acc-dk:#9C7A33;--lp-red:#9B2C2C}
+    #product-modal .kb-card,#product-modal .kb-trust-top,#product-modal .kb-info-box,#product-modal .lp-offer,#product-modal .lp-trust3 div,#product-modal .lp-step,#product-modal .lp-step button{background:var(--sl-card) !important}
+    #product-modal .kb-size.is-on,#product-modal .kb-chip.is-on{background:var(--sl-blue) !important;border-color:var(--sl-blue) !important;color:#FFFFFF}
+    #product-modal .kb-input:focus{border-color:var(--sl-blue) !important}
+    #product-modal .kb-ship:has(input:checked){border-color:var(--sl-blue) !important;background:var(--sl-card) !important}
+    #product-modal .kb-ship:has(input:checked) .kb-radio{background:var(--sl-blue) !important;border-color:var(--sl-blue) !important}
+    #product-modal .kb-size-help,#product-modal .sp-trust{color:var(--sl-deep)}
+    #product-modal .kb-btn{color:var(--sl-gold-ink) !important;box-shadow:0 4px 0 var(--lp-acc-dk),0 8px 18px rgba(201,162,78,.45) !important}
+    #product-modal .kb-btn:not(:disabled)::after{background:linear-gradient(100deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.45) 50%,rgba(255,255,255,0) 100%)}
+    #product-modal .kb-sticky{background:linear-gradient(180deg,rgba(239,234,220,0),#EFEADC 35%)}
+    #product-modal .lp-brandbar{background:var(--sl-deep);color:var(--sl-gold-lt)}
+    #product-modal .lp-brandbar small{color:var(--sl-cream)}
+    #product-modal .lp-strip{background:var(--sl-cream);color:var(--sl-deep)}
+    #product-modal .lp-foot{background:var(--iv-ink);color:var(--sl-cream)}
+    #product-modal .lp-foot b{color:var(--sl-gold-lt)}
+    #product-modal .lp-offer.is-on{border-color:var(--sl-deep)}
+    #product-modal .lp-offer.is-on .lp-offer-ribbon{background:var(--sl-deep);color:#FFFFFF}
+    #product-modal .lp-step .lp-step-plus{background:var(--sl-blue) !important;color:#FFFFFF}
+    #product-modal .lp-step button:disabled{background:#E3DDCD !important;color:#FFFFFF}
+    #product-modal .lp-step .lp-step-minus:disabled{background:var(--sl-card) !important;color:#C9C3B3}
+    #product-modal .kb-stars,#product-modal .lp-rev-title .kb-stars{color:var(--sl-gold)}
   </style>
 </head>
 <body class="selection:bg-laperla-gold selection:text-white">
