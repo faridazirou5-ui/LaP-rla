@@ -647,6 +647,18 @@
     #product-modal .kb-sum .kb-total > span:first-child::before{content:"🧾";display:inline-block;width:24px}
     #product-modal .kb-sum .kb-total{border-top:1.5px solid var(--lp-line);font-size:17px}
   </style>
+  <style id="lp-zer-takid">
+    /* زر «تأكيد الطلب» أخضر فاقع يرتج (فريد، 30/12): احذف هذا البلوك باش يرجع الزر الذهبي */
+    #product-modal .kb-btn{background:linear-gradient(180deg,#8DFA34,#74E513) !important;color:#0E2A0E !important;box-shadow:0 4px 0 #4C9A0B,0 8px 18px rgba(122,247,21,.45) !important}
+    #product-modal .kb-btn:active{box-shadow:0 2px 0 #4C9A0B !important}
+    #product-modal .kb-btn-2l .kb-btn-main{font-size:19px;font-weight:800}
+    #product-modal .kb-btn-2l .kb-btn-sub{font-size:13px;font-weight:700}
+    #product-modal .kb-btn:not(:disabled){animation:lp-rtj 2.2s ease-in-out infinite}
+    #product-modal .kb-btn:not(:disabled)::after{background:linear-gradient(100deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.55) 50%,rgba(255,255,255,0) 100%)}
+    #product-modal .kb-btn:active{animation:none}
+    @keyframes lp-rtj{0%,62%,100%{transform:translateX(0) rotate(0)}66%{transform:translateX(-4px) rotate(-2deg)}70%{transform:translateX(4px) rotate(2deg)}74%{transform:translateX(-4px) rotate(-2deg)}78%{transform:translateX(3px) rotate(1.5deg)}82%{transform:translateX(-2px) rotate(-1deg)}86%{transform:translateX(0) rotate(0)}}
+    @media (prefers-reduced-motion:reduce){#product-modal .kb-btn{animation:none !important}}
+  </style>
   <style id="lp-tasghir">
     /* تصغير الأحجام (80%): احذف هذا البلوك باش ترجع الأحجام كيما كانت */
     html{zoom:.8}
@@ -922,7 +934,7 @@
         </div>
 
         <button type="submit" id="submit-order-btn" class="kb-btn">
-          <span>أطلبي الآن – الدفع عند الاستلام</span>
+          <span>تأكيد الطلب – الدفع عند الاستلام</span>
           <i data-lucide="check-circle" class="w-5 h-5 shrink-0"></i>
         </button>
         <!-- اطلبي بالواتساب (القفطان برك): الرسالة فيها اللون والمقاس اللي اختارتهم -->
@@ -976,8 +988,8 @@
 
     <!-- زر طلب ثابت أسفل الشاشة: يبان غير كي الاستمارة ماهيش ظاهرة -->
     <div id="kb-sticky-order" class="kb-sticky" aria-hidden="true">
-      <button type="button" onclick="scrollToOrderForm()" class="kb-btn" style="margin-top:0">
-        <span>أطلبي الآن – الدفع عند الاستلام</span>
+      <button type="button" onclick="stickyOrderTap()" class="kb-btn" style="margin-top:0">
+        <span>تأكيد الطلب – الدفع عند الاستلام</span>
         <span id="kb-sticky-price" class="kb-sticky-price"></span>
       </button>
     </div>
@@ -1071,6 +1083,6 @@
       } catch (e) {}
     });
   </script>
-  <script defer src="/app.js?v=20261230b"></script>
+  <script defer src="/app.js?v=20261230c"></script>
 </body>
 </html>

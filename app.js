@@ -235,9 +235,9 @@
     function orderBtnHtml() {
       if (currentProduct) {
         const p = getCurrentBundleItemsPrice();
-        return `<span class="kb-btn-main">أطلبي الآن – ${p.toLocaleString('ar-DZ')} دج</span><span class="kb-btn-sub">توصيل سريع</span>`;
+        return `<span class="kb-btn-main">تأكيد الطلب</span><span class="kb-btn-sub">${p.toLocaleString('ar-DZ')} دج · توصيل سريع</span>`;
       }
-      return `<span>أطلبي الآن – الدفع عند الاستلام</span><i data-lucide="check-circle" class="w-5 h-5 shrink-0"></i>`;
+      return `<span>تأكيد الطلب – الدفع عند الاستلام</span><i data-lucide="check-circle" class="w-5 h-5 shrink-0"></i>`;
     }
     function paintOrderBtn(btn) {
       if (!btn) return;
@@ -1118,8 +1118,9 @@
         const open = !modal.classList.contains('hidden');
         sticky.classList.toggle('is-on', open && !visible);
         sticky.setAttribute('aria-hidden', (!open || visible) ? 'true' : 'false');
-      }, { root: modal, threshold: 0.15 });
-      stickyObserver.observe(form);
+      }, { root: modal, threshold: 0.5 });
+      // الزر الثابت يبان دايما، غير كي زر «تأكيد الطلب» تاع الاستمارة ظاهر في الشاشة (فريد، 30/12)
+      stickyObserver.observe(document.getElementById('submit-order-btn') || form);
     }
 
     // سعر التوصيل حسب الولاية ونوع التوصيل (0 قبل ما تختار الزبونة الولاية)
@@ -1145,13 +1146,24 @@
       }
       if (stickyBtn && !document.getElementById('kb-sticky-price')) {
         stickyBtn.classList.remove('kb-btn-2l');
-        stickyBtn.innerHTML = '<span>أطلبي الآن – الدفع عند الاستلام</span><span id="kb-sticky-price" class="kb-sticky-price"></span>';
+        stickyBtn.innerHTML = '<span>تأكيد الطلب – الدفع عند الاستلام</span><span id="kb-sticky-price" class="kb-sticky-price"></span>';
       }
       const el = document.getElementById('kb-sticky-price');
       if (!el || !currentProduct) return;
       const price = getCurrentBundleItemsPrice();
       const total = price ? price + getCurrentShippingCost() : 0;
       el.textContent = total ? `${total.toLocaleString('ar-DZ')} دج` : '';
+    }
+
+    // الزر الثابت «تأكيد الطلب»: إذا الزبونة راهي في الاستمارة يأكد الطلب، وإلا يهبطها للاستمارة
+    function stickyOrderTap() {
+      const modal = document.getElementById('product-modal');
+      const form = document.getElementById('order-form');
+      if (form && modal && currentProduct && typeof form.requestSubmit === 'function') {
+        const r = form.getBoundingClientRect(), m = modal.getBoundingClientRect();
+        if (r.top < m.bottom - 80 && r.bottom > m.top + 80) { trackStep('sticky'); form.requestSubmit(); return; }
+      }
+      scrollToOrderForm();
     }
 
     function scrollToOrderForm() {
@@ -1607,7 +1619,7 @@
 
       if (!apiOk) {
         submitBtn.disabled = false;
-        submitBtn.innerHTML = `<span>أطلبي الآن – الدفع عند الاستلام</span><i data-lucide="check-circle" class="w-5 h-5 shrink-0"></i>`;
+        submitBtn.innerHTML = `<span>تأكيد الطلب – الدفع عند الاستلام</span><i data-lucide="check-circle" class="w-5 h-5 shrink-0"></i>`;
         lucide.createIcons();
         alert('⚠️ تعذّر تسجيل طلبيتك بسبب مشكل في الاتصال. يرجى المحاولة مرة أخرى، أو الاتصال بنا على الرقم 0' + String(CONFIG.MANAGER_PHONE).slice(3));
         return;
@@ -1621,7 +1633,7 @@
       closeProductModal();
       document.getElementById('order-form').reset();
       submitBtn.disabled = false;
-      submitBtn.innerHTML = `<span>أطلبي الآن – الدفع عند الاستلام</span><i data-lucide="check-circle" class="w-5 h-5 shrink-0"></i>`;
+      submitBtn.innerHTML = `<span>تأكيد الطلب – الدفع عند الاستلام</span><i data-lucide="check-circle" class="w-5 h-5 shrink-0"></i>`;
 
       document.getElementById('thank-cust-name').textContent = name;
       document.getElementById('thank-order-id').textContent = orderId;
