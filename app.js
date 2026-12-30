@@ -639,6 +639,12 @@
       return 1;
     }
 
+    // اختيار العرض «التصميم 3 بالخطوات» (فريد، 30/12): بطاقات «قطعة وحدة» و«قطعتين ★ الأكثر طلبا» جنب بعضاهم
+    function lpSetStepsSub(hasOffer) {
+      const sub = document.getElementById('lp-sf-sub');
+      if (sub) sub.textContent = hasOffer ? '3 خطوات برك وتوصلك الطلبية' : 'زوج خطوات برك وتوصلك الطلبية';
+    }
+
     function renderModalBundleSelector() {
       const section = document.getElementById('modal-bundle-section');
       const container = document.getElementById('modal-bundle-options');
@@ -650,31 +656,37 @@
       if (!cfg || !cfg.enabled || (!cfg.price2 && !cfg.price3)) {
         section.classList.add('hidden');
         selectedBundleQty = 1;
+        lpSetStepsSub(false);
         return;
       }
 
       section.classList.remove('hidden');
-      const maxQty = bundleMaxQty(cfg);
+      lpSetStepsSub(true);
       const qty = selectedBundleQty || 1;
+      const oldUnit = parseInt(String(currentProduct.oldPrice || '').replace(/[^0-9]/g, ''), 10) || 0;
+      const fmt = n => `${Number(n).toLocaleString('ar-DZ')} دج`;
+      const opts = [{ q: 1, name: 'قطعة وحدة', price: unitPrice, old: oldUnit > unitPrice ? oldUnit : 0 }];
+      if (cfg.price2 > 0) opts.push({ q: 2, name: 'قطعتين', price: parseInt(cfg.price2), old: unitPrice * 2 });
+      if (cfg.price3 > 0) opts.push({ q: 3, name: '3 قطع', price: parseInt(cfg.price3), old: unitPrice * 3 });
+      const popQ = cfg.price2 > 0 ? 2 : 3;
       const save2 = cfg.price2 > 0 ? (unitPrice * 2) - cfg.price2 : 0;
       const saveNow = qty > 1 ? (unitPrice * qty) - getCurrentBundleItemsPrice() : 0;
-      const isOn = qty > 1 && saveNow > 0;
-      const ribbon = isOn
-        ? `✓ تفعّل العرض: وفّرتي ${saveNow.toLocaleString('ar-DZ')} دج`
-        : (save2 > 0 ? `عرض قطعتين و توفير ${save2.toLocaleString('ar-DZ')} دج` : 'عرض قطعتين');
+      const note = (qty > 1 && saveNow > 0)
+        ? `<div class="lp-offc-note is-on">✓ تفعّل العرض: وفّرتي ${saveNow.toLocaleString('ar-DZ')} دج</div>`
+        : (save2 > 0 ? `<div class="lp-offc-note">في القطعتين تربحي ${save2.toLocaleString('ar-DZ')} دج</div>` : '');
 
       container.innerHTML = `
-        <div class="lp-offer${isOn ? ' is-on' : ''}">
-          <div class="lp-offer-ribbon">${ribbon}</div>
-          <div class="lp-offer-row">
-            <span class="lp-offer-q">الكمية</span>
-            <div class="lp-step" dir="ltr">
-              <button type="button" class="lp-step-minus" aria-label="نقصي قطعة" ${qty <= 1 ? 'disabled' : ''} onclick="selectBundleQuantity(${Math.max(1, qty - 1)})">−</button>
-              <span class="lp-step-n">${qty}</span>
-              <button type="button" class="lp-step-plus" aria-label="زيدي قطعة" ${qty >= maxQty ? 'disabled' : ''} onclick="selectBundleQuantity(${Math.min(maxQty, qty + 1)})">+</button>
-            </div>
-          </div>
+        <div class="lp-offc" role="radiogroup" aria-label="اختاري العرض">
+          ${opts.map(o => `
+            <button type="button" role="radio" aria-checked="${o.q === qty}" class="${o.q === qty ? 'is-on' : ''}" onclick="selectBundleQuantity(${o.q})">
+              ${o.q === popQ ? '<span class="lp-pop">★ الأكثر طلبا</span>' : ''}
+              <span class="lp-rad"></span>
+              <span class="lp-o-n">${o.name}</span>
+              <span class="lp-o-p">${fmt(o.price)}</span>
+              ${o.old > o.price ? `<s>${fmt(o.old)}</s>` : ''}
+            </button>`).join('')}
         </div>
+        ${note}
       `;
     }
 

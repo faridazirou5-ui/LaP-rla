@@ -601,6 +601,51 @@
     #product-modal .kb-title-block{background:transparent !important}
     #product-modal .kb-slot{background:var(--sl-card);border-color:var(--lp-line)}
     #product-modal .lp-hero-disc{direction:ltr}
+    /* ===== التصميم 3 «بالخطوات» لصفحة الشراء (فريد اختارو، 30/12، كل المنتجات) ===== */
+    #product-modal #order-form{overflow:hidden;counter-reset:lpstep;background:var(--sl-card);padding:0 12px 14px}
+    #product-modal .lp-sf-hd{margin:0 -12px 4px;background:var(--sl-deep);color:var(--sl-gold-lt);text-align:center;padding:10px 8px 8px}
+    #product-modal .lp-sf-hd b{display:block;font-size:21px;font-weight:800;line-height:1.3}
+    #product-modal .lp-sf-hd span{display:block;color:var(--sl-cream);font-size:13px;font-weight:400}
+    #product-modal .lp-sn{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:800;color:var(--lp-ink);margin:14px 0 8px;counter-increment:lpstep}
+    #product-modal .lp-sn::before{content:counter(lpstep);width:26px;height:26px;border-radius:50%;background:var(--sl-gold);color:var(--sl-gold-ink);text-align:center;line-height:26px;font-size:14px;flex:none}
+    #product-modal .kb-info-box .lp-sn{margin-top:4px}
+    #product-modal #modal-bundle-section.hidden .lp-sn{counter-increment:none}
+    /* بطاقات العرض: قطعة وحدة / قطعتين جنب بعضاهم */
+    #product-modal .lp-offc{display:flex;gap:8px;margin-top:14px}
+    #product-modal .lp-offc button{position:relative;flex:1;background:#FFFFFF;border:1.5px solid var(--lp-line);border-radius:14px;padding:16px 6px 10px;text-align:center;color:var(--lp-ink);font-family:inherit;cursor:pointer}
+    #product-modal .lp-offc button.is-on{border:2px solid var(--sl-gold);background:#FBF3E0}
+    #product-modal .lp-offc .lp-rad{position:absolute;top:8px;right:8px;width:20px;height:20px;border-radius:50%;border:2px solid #C8C2B2;background:#FFFFFF}
+    #product-modal .lp-offc button.is-on .lp-rad{border-color:var(--sl-gold)}
+    #product-modal .lp-offc button.is-on .lp-rad::after{content:"";position:absolute;top:3px;left:3px;width:10px;height:10px;border-radius:50%;background:var(--sl-gold)}
+    #product-modal .lp-offc .lp-o-n{display:block;font-size:15px;font-weight:800;line-height:1.3}
+    #product-modal .lp-offc .lp-o-p{display:block;font-size:19px;font-weight:800;color:var(--sl-deep);line-height:1.35}
+    #product-modal .lp-offc s{display:block;font-size:12.5px;color:var(--lp-muted);line-height:1.3}
+    #product-modal .lp-offc .lp-pop{position:absolute;top:-12px;left:50%;transform:translateX(-50%);white-space:nowrap;background:var(--sl-red);color:#FFFFFF;font-size:12px;font-weight:700;border-radius:8px;padding:0 10px;line-height:1.7}
+    #product-modal .lp-offc-note{text-align:center;font-size:13px;font-weight:700;color:var(--sl-red);margin-top:6px}
+    #product-modal .lp-offc-note.is-on{color:var(--sl-deep)}
+    /* اللون: دوائر كبار والاسم تحتها؛ المقاس: أزرار دائرية كيما الراديو */
+    #product-modal #modal-variants-slots-container .kb-chips{gap:12px}
+    #product-modal #modal-variants-slots-container .kb-chip{flex-direction:column;gap:3px;background:transparent !important;border:0 !important;box-shadow:none !important;padding:2px;color:var(--lp-ink) !important;font-size:12.5px;font-weight:700}
+    #product-modal #modal-variants-slots-container .kb-chip .kb-dot{width:38px;height:38px;border:1.5px solid #C8C2B2}
+    #product-modal #modal-variants-slots-container .kb-chip.is-on .kb-dot{box-shadow:0 0 0 3px var(--sl-card),0 0 0 5px var(--sl-blue)}
+    #product-modal #modal-variants-slots-container .kb-sizes{display:flex;flex-wrap:wrap;gap:6px 14px}
+    #product-modal #modal-variants-slots-container .kb-size{display:inline-flex;align-items:center;gap:5px;min-width:0;padding:4px 0;background:transparent !important;border:0 !important;box-shadow:none !important;color:var(--lp-ink) !important;font-size:15px;font-weight:600}
+    #product-modal #modal-variants-slots-container .kb-size::before{content:"";width:19px;height:19px;border-radius:50%;border:1.5px solid #B9B3A3;background:#FFFFFF;box-sizing:border-box;flex:none}
+    #product-modal #modal-variants-slots-container .kb-size.is-on::before{border:5px solid var(--sl-blue)}
+    #product-modal #modal-variants-slots-container .kb-label{font-size:13.5px;color:var(--lp-muted);margin:8px 0 4px}
+    /* الخانات بأيقونات */
+    #product-modal .lp-fi{position:relative}
+    #product-modal .lp-fi::before{content:attr(data-i);position:absolute;right:6px;top:6px;width:32px;height:32px;border-radius:9px;background:#E8E1CF;text-align:center;line-height:32px;font-size:15px;pointer-events:none;z-index:1}
+    #product-modal .lp-fi .kb-input{padding-right:46px !important;min-height:44px}
+    #product-modal .lp-flat .lp-fi .kb-input{margin-bottom:9px}
+    #product-modal .lp-place .lp-fi .kb-input{margin-bottom:0}
+    /* ملخص السعر بأيقونات */
+    #product-modal .kb-sum{background:#FFFFFF !important;border:1px solid var(--lp-line) !important;border-radius:14px;padding:10px 12px !important}
+    #product-modal .kb-sum .kb-row{font-size:15px;font-weight:600}
+    #product-modal .kb-sum .kb-row:nth-of-type(1) span:first-child::before{content:"🛒";display:inline-block;width:24px}
+    #product-modal .kb-sum .kb-row:nth-of-type(2) span:first-child::before{content:"🚚";display:inline-block;width:24px}
+    #product-modal .kb-sum .kb-total span:first-child::before{content:"🧾";display:inline-block;width:24px}
+    #product-modal .kb-sum .kb-total{border-top:1.5px solid var(--lp-line);font-size:17px}
   </style>
 </head>
 <body class="selection:bg-laperla-gold selection:text-white">
@@ -804,6 +849,15 @@
       <form id="order-form" onsubmit="handleCustomerOrder(event)">
         <input type="text" id="bot-trap-field" name="website_url_check" style="display:none !important;position:absolute;left:-9999px;" tabindex="-1" autocomplete="off">
 
+        <!-- التصميم 3 «بالخطوات» (فريد اختارو، 30/12): شريط أخضر غامق + خطوات مرقّمة -->
+        <div class="lp-sf-hd"><b>استمارة الطلب</b><span id="lp-sf-sub">زوج خطوات برك وتوصلك الطلبية</span></div>
+
+        <div id="modal-bundle-section" class="hidden">
+          <div class="lp-sn">اختاري العرض</div>
+          <div id="modal-bundle-options"></div>
+        </div>
+
+        <div class="lp-sn">اللون والمقاس</div>
         <div id="modal-variants-slots-container"></div>
 
         <div id="variant-availability-notice" class="hidden mt-2.5 bg-amber-50 border border-amber-300 text-amber-900 p-2.5 rounded-xl text-xs font-bold flex items-start gap-2">
@@ -811,29 +865,25 @@
           <span id="variant-notice-text"></span>
         </div>
 
-        <div id="modal-bundle-section" class="hidden">
-          <div id="modal-bundle-options"></div>
-        </div>
-
         <!-- إطار معلومات الزبونة: باش تبان الاستمارة وحدها وما تتشتتش -->
         <div class="kb-info-box lp-flat">
-        <h3 class="kb-h3 lp-form-title">اطلبي دروك والدفع عند الاستلام</h3>
+        <div class="lp-sn">معلوماتك</div>
 
         <label class="kb-label lp-sr" for="order-name">الاسم *</label>
-        <input type="text" id="order-name" required placeholder="الاسم واللقب" class="kb-input">
+        <div class="lp-fi" data-i="👤"><input type="text" id="order-name" required placeholder="الاسم واللقب" class="kb-input"></div>
 
         <label class="kb-label lp-sr" for="order-phone">رقم الهاتف *</label>
-        <input type="tel" id="order-phone" maxlength="10" required placeholder="رقم الهاتف (05 / 06 / 07)" class="kb-input lp-phone">
+        <div class="lp-fi" data-i="📞"><input type="tel" id="order-phone" maxlength="10" required placeholder="رقم الهاتف (05 / 06 / 07)" class="kb-input lp-phone"></div>
 
         <div class="grid grid-cols-2 gap-2.5 lp-place">
           <div>
             <label class="kb-label lp-sr" for="order-wilaya">الولاية *</label>
-            <select id="order-wilaya" required onchange="onWilayaChange()" class="kb-input"><option value="">الولاية</option></select>
+            <div class="lp-fi" data-i="🗺️"><select id="order-wilaya" required onchange="onWilayaChange()" class="kb-input"><option value="">الولاية</option></select></div>
           </div>
           <div>
             <label class="kb-label lp-sr" id="order-commune-label" for="order-commune">البلدية *</label>
-            <select id="order-commune" required class="kb-input"><option value="">البلدية</option></select>
-            <input type="text" id="order-commune-text" maxlength="80" placeholder="اكتبي اسم البلدية" class="kb-input" style="display:none">
+            <div class="lp-fi" data-i="🏘️"><select id="order-commune" required class="kb-input"><option value="">البلدية</option></select>
+            <input type="text" id="order-commune-text" maxlength="80" placeholder="اكتبي اسم البلدية" class="kb-input" style="display:none"></div>
           </div>
         </div>
 
@@ -873,13 +923,13 @@
           <svg width="20" height="20" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 7L3 29l6.4-2c2 1.1 4.3 1.6 6.6 1.6 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.3c-2.1 0-4.1-.6-5.9-1.7l-.4-.2-3.8 1.2 1.2-3.7-.3-.4c-1.2-1.8-1.8-3.8-1.8-5.9C5 10 9.9 5.2 16 5.2S27 10 27 15.9 22.1 26.3 16 26.3zm6-7.8c-.3-.2-2-1-2.3-1.1-.3-.1-.5-.2-.8.2-.2.3-.9 1.1-1.1 1.3-.2.2-.4.3-.7.1-.3-.2-1.4-.5-2.7-1.6-1-.9-1.7-2-1.9-2.3-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.5 0-.6l-1.1-2.6c-.3-.7-.6-.6-.8-.6h-.7c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.3 1.4 3.5c.2.2 2.4 3.6 5.8 5.1.8.3 1.4.5 1.9.7.8.3 1.6.2 2.2.1.7-.1 2-.8 2.3-1.6.3-.8.3-1.5.2-1.6-.1-.2-.3-.3-.7-.5z"/></svg>
           <span>ولا اطلبي بالواتساب</span>
         </a>
+        <!-- خانات الثقة داخل الإطار تحت الزر (التصميم 3) -->
+        <div class="lp-trust3">
+          <div><b>🚚</b>توصيل لكل الولايات</div>
+          <div><b>💵</b>تخلصي كي تستلمي</div>
+        </div>
       </form>
 
-      <!-- خانات الثقة تحت الإطار الأخضر (فريد نحّى «نعيطولك نأكدو»، 29/12) -->
-      <div class="lp-trust3">
-        <div><b>🚚</b>توصيل لكل الولايات</div>
-        <div><b>💵</b>تخلصي كي تستلمي</div>
-      </div>
 
       <!-- القفطان برك: زوج آراء فيهم صورة القفطان، ولّاو تحت الاستمارة (التصميم الأول) -->
       <div id="kb-trust-top" class="kb-trust-top" style="display:none">
@@ -1014,6 +1064,6 @@
       } catch (e) {}
     });
   </script>
-  <script defer src="/app.js?v=20261227b"></script>
+  <script defer src="/app.js?v=20261230a"></script>
 </body>
 </html>
