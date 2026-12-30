@@ -732,6 +732,8 @@
       const prodSizes = getProductSizesArray(currentProduct);
       const unitLabel = (currentProduct.bundleConfig && currentProduct.bundleConfig.unitLabel) ? currentProduct.bundleConfig.unitLabel : 'قطعة';
       const isMulti = bundleSelections.length > 1;
+      const snVar = document.getElementById('lp-sn-var');
+      if (snVar) snVar.textContent = prodColors.length > 1 ? 'اللون والمقاس' : 'المقاس';
 
       updateModalHeaderColorBadge();
 
