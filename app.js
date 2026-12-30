@@ -1155,14 +1155,9 @@
       el.textContent = total ? `${total.toLocaleString('ar-DZ')} دج` : '';
     }
 
-    // الزر الثابت «تأكيد الطلب»: إذا الزبونة راهي في الاستمارة يأكد الطلب، وإلا يهبطها للاستمارة
+    // الزر الثابت «تأكيد الطلب»: يهبط الزبونة للاستمارة (ويفكّرها بالمقاس إذا ما ختارتوش)
     function stickyOrderTap() {
-      const modal = document.getElementById('product-modal');
-      const form = document.getElementById('order-form');
-      if (form && modal && currentProduct && typeof form.requestSubmit === 'function') {
-        const r = form.getBoundingClientRect(), m = modal.getBoundingClientRect();
-        if (r.top < m.bottom - 80 && r.bottom > m.top + 80) { trackStep('sticky'); form.requestSubmit(); return; }
-      }
+      // فريد (30/12): الزر الثابت يدّي للاستمارة برك، بلا تنبيه المتصفح
       scrollToOrderForm();
     }
 
