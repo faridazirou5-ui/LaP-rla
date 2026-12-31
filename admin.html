@@ -599,6 +599,15 @@
           </div>
         </div>
 
+        <details id="sales-stats-box" ontoggle="if(this.open) loadSalesStats()" class="mt-3 bg-white border border-neutral-200 rounded-2xl p-3">
+          <summary class="cursor-pointer text-xs font-black" style="color:#722C3B">🏆 الأكثر مبيعا و📍 الطلبيات حسب الولاية (اضغط باش تشوف)</summary>
+          <div id="sales-stats-period" class="flex gap-1.5 mt-3">
+            <button type="button" data-days="7" onclick="setSalesStatsPeriod(7)" class="px-3 py-1 rounded-lg text-xs font-black border border-neutral-300" style="background:#fff;color:#171717">7 أيام</button>
+            <button type="button" data-days="30" onclick="setSalesStatsPeriod(30)" class="px-3 py-1 rounded-lg text-xs font-black border border-neutral-300" style="background:#171717;color:#fff">30 يوم</button>
+            <button type="button" data-days="0" onclick="setSalesStatsPeriod(0)" class="px-3 py-1 rounded-lg text-xs font-black border border-neutral-300" style="background:#fff;color:#171717">من البداية</button>
+          </div>
+          <div id="sales-stats-body" class="mt-3"></div>
+        </details>
         <details data-role="visitors" class="admin-only bg-white border border-neutral-200 rounded-2xl p-4 shadow-sm">
           <summary class="font-black text-neutral-900 text-sm cursor-pointer">👀 الزوار (اضغط باش تشوف)</summary>
           <div class="space-y-3 pt-3">
@@ -1036,6 +1045,6 @@
   </footer>
 
   <!-- سكريبت العمليات والإحصائيات المكتمل -->
-  <script defer src="/admin.js?v=20261227e"></script>
+  <script defer src="/admin.js?v=20261231a"></script>
 </body>
 </html>

@@ -1762,3 +1762,18 @@
         el.innerHTML = (now ? now.toLocaleString('ar-DZ') + ' دج' : '') + (old ? '<s>' + old.toLocaleString('ar-DZ') + ' دج</s>' : '');
       });
     })();
+
+    // أسعار التوصيل من لوحة التحكم (جدول shipping_rates). الأرقام المكتوبة فوق تبقى احتياط إذا ما جاوبش
+    (async function lpfLoadShippingRates() {
+      try {
+        const { data, error } = await db.from('shipping_rates').select('wilaya_code,domicile_price,bureau_price');
+        if (error || !data) return;
+        data.forEach(r => {
+          const code = String(r.wilaya_code).padStart(2, '0');
+          const home = Number(r.domicile_price), desk = Number(r.bureau_price);
+          if (home > 0 && desk > 0) shippingRatesByWilaya[code] = { home, desk };
+        });
+        const w = document.getElementById('order-wilaya');
+        if (w && w.value && typeof calculateShippingCost === 'function') calculateShippingCost();
+      } catch (e) {}
+    })();

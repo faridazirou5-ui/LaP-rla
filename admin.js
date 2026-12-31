@@ -82,6 +82,7 @@
     let ordersRealtimeSubscribed = false;
 
     window.addEventListener('DOMContentLoaded', async () => {
+      loadShippingRatesFromDb();
       populateWilayas();
       const qs = new URLSearchParams(window.location.search);
       const adProductId = qs.get('p') || qs.get('product');
@@ -2806,9 +2807,35 @@
       } catch (e) { return false; }
     }
 
-    function renderShippingRatesView() {
+    // أسعار التوصيل: تتقرا من جدول shipping_rates في Supabase (الأرقام المكتوبة فوق احتياط برك)
+    let shippingRatesLoaded = false;
+    async function loadShippingRatesFromDb() {
+      try {
+        const { data, error } = await db.from('shipping_rates').select('wilaya_code,domicile_price,bureau_price');
+        if (error || !data) return false;
+        data.forEach(r => {
+          const code = String(r.wilaya_code).padStart(2, '0');
+          const home = Number(r.domicile_price), desk = Number(r.bureau_price);
+          if (home > 0 && desk > 0) shippingRatesByWilaya[code] = { home, desk };
+        });
+        shippingRatesLoaded = true;
+        return true;
+      } catch (e) { return false; }
+    }
+
+    async function renderShippingRatesView() {
       const box = document.getElementById('shipping-rates-view');
       if (!box) return;
+      if (!shippingRatesLoaded) { box.innerHTML = '<p class="col-span-full text-neutral-400">جاري التحميل...</p>'; await loadShippingRatesFromDb(); }
+      if (storeRole === 'admin') {
+        box.innerHTML = `<p class="col-span-full text-sky-900 font-bold">بدّل السومة وضغط «💾 حفظ أسعار التوصيل». تبان في المتجر دغيا.</p>` + wilayasList.map(w => {
+          const r = shippingRatesByWilaya[w.code] || { home: '', desk: '' };
+          return `<div class="bg-white border border-sky-100 rounded-lg px-2 py-1.5"><span class="font-black text-neutral-800">${escHtml(w.code)} ${escHtml(w.name)}</span>
+            <div class="flex gap-1 mt-1 items-center"><span>🏠</span><input type="number" inputmode="numeric" min="0" step="50" data-ship-code="${escHtml(w.code)}" data-ship-kind="home" value="${r.home}" class="w-full p-1 border border-sky-200 rounded text-[11px]" dir="ltr"></div>
+            <div class="flex gap-1 mt-1 items-center"><span>🏢</span><input type="number" inputmode="numeric" min="0" step="50" data-ship-code="${escHtml(w.code)}" data-ship-kind="desk" value="${r.desk}" class="w-full p-1 border border-sky-200 rounded text-[11px]" dir="ltr"></div></div>`;
+        }).join('') + `<div class="col-span-full flex items-center gap-2 mt-2"><button type="button" onclick="saveShippingRates()" class="px-4 py-2 rounded-xl text-xs font-black" style="background:#075985;color:#fff">💾 حفظ أسعار التوصيل</button><span id="shipping-save-msg" class="font-bold"></span></div>`;
+        return;
+      }
       box.innerHTML = wilayasList.map(w => {
         const r = shippingRatesByWilaya[w.code];
         if (!r) return '';
@@ -2971,4 +2998,79 @@
         status.textContent = '⚠️ صرا مشكل: ' + (e.message || e);
       }
       btn.disabled = false;
+    }
+
+    async function saveShippingRates() {
+      const msg = document.getElementById('shipping-save-msg');
+      if (storeRole !== 'admin') { if (msg) msg.textContent = 'هذي للمدير برك.'; return; }
+      const rows = {};
+      document.querySelectorAll('#shipping-rates-view input[data-ship-code]').forEach(inp => {
+        const code = inp.getAttribute('data-ship-code');
+        const v = Math.round(Number(inp.value));
+        rows[code] = rows[code] || {};
+        rows[code][inp.getAttribute('data-ship-kind')] = v;
+      });
+      const changed = [];
+      for (const code of Object.keys(rows)) {
+        const r = rows[code];
+        if (!(r.home > 0) || !(r.desk > 0)) { if (msg) { msg.style.color = '#be123c'; msg.textContent = `⚠️ سومة ناقصة في الولاية ${code}`; } return; }
+        const old = shippingRatesByWilaya[code];
+        if (!old || old.home !== r.home || old.desk !== r.desk) {
+          const w = wilayasList.find(x => x.code === code);
+          changed.push({ wilaya_code: Number(code), wilaya_name: w ? w.name : code, domicile_price: r.home, bureau_price: r.desk });
+        }
+      }
+      if (!changed.length) { if (msg) { msg.style.color = '#075985'; msg.textContent = 'ما تبدّل والو.'; } return; }
+      if (msg) { msg.style.color = '#075985'; msg.textContent = 'جاري الحفظ...'; }
+      const { error } = await db.from('shipping_rates').upsert(changed, { onConflict: 'wilaya_code' });
+      if (error) { if (msg) { msg.style.color = '#be123c'; msg.textContent = '⚠️ ما تحفظش، عاود.'; } return; }
+      changed.forEach(r => { shippingRatesByWilaya[String(r.wilaya_code).padStart(2, '0')] = { home: r.domicile_price, desk: r.bureau_price }; });
+      if (msg) { msg.style.color = '#047857'; msg.textContent = `✅ تحفظ (${changed.length} ولاية)`; }
+    }
+
+    // ===== إحصائيات حسب الولاية والأكثر مبيعا (31/12) =====
+    let salesStatsDays = 30;
+    function setSalesStatsPeriod(d) {
+      salesStatsDays = d;
+      document.querySelectorAll('#sales-stats-period button').forEach(b => {
+        const on = Number(b.getAttribute('data-days')) === d;
+        b.style.background = on ? '#171717' : '#fff'; b.style.color = on ? '#fff' : '#171717';
+      });
+      loadSalesStats();
+    }
+    async function loadSalesStats() {
+      const box = document.getElementById('sales-stats-body');
+      if (!box) return;
+      box.innerHTML = '<p class="text-xs text-neutral-400 text-center py-4">جاري الحساب...</p>';
+      try {
+        let q = db.from('orders').select('created_at,wilaya_name,wilaya_code,product_name,quantity,status,source').limit(5000);
+        if (salesStatsDays > 0) q = q.gte('created_at', new Date(Date.now() - salesStatsDays * 86400000).toISOString());
+        const { data, error } = await q;
+        if (error) throw error;
+        const rows = (data || []).filter(o => normalizePlatform(o.source) !== 'Test');
+        if (!rows.length) { box.innerHTML = '<p class="text-xs text-neutral-400 text-center py-4">ما كاين حتى طلبية في هاذ المدة.</p>'; return; }
+        const isCancel = (s) => /ملغ|مرفوض|رجع/.test(String(s || ''));
+        const isDone = (s) => /تم التوصيل/.test(String(s || ''));
+        const byW = {}, byP = {};
+        rows.forEach(o => {
+          const wk = (o.wilaya_name || ('ولاية ' + (o.wilaya_code || '?'))).replace(/^\d+\s*-\s*/, '');
+          const w = byW[wk] = byW[wk] || { n: 0, done: 0, cancel: 0 };
+          w.n++; if (isDone(o.status)) w.done++; if (isCancel(o.status)) w.cancel++;
+          if (!isCancel(o.status)) {
+            const pk = String(o.product_name || 'بلا اسم').replace(/\s*\[باقة.*?\]\s*/, '');
+            const pr = byP[pk] = byP[pk] || { pcs: 0, orders: 0, done: 0 };
+            pr.pcs += Number(o.quantity) || 1; pr.orders++; if (isDone(o.status)) pr.done++;
+          }
+        });
+        const wl = Object.entries(byW).sort((a, b) => b[1].n - a[1].n);
+        const pl = Object.entries(byP).sort((a, b) => b[1].pcs - a[1].pcs);
+        const maxW = wl[0][1].n;
+        box.innerHTML = `
+          <h5 class="text-xs font-black mt-1 mb-2">🏆 الأكثر مبيعا <span class="text-neutral-500 font-bold">(بلا الملغاة)</span></h5>
+          <div class="space-y-1 mb-4">${pl.length ? pl.map(([k, v], i) => `<div class="flex justify-between items-center bg-white border border-neutral-200 px-2 py-1.5 text-xs"><span class="font-black">${i + 1}. ${escHtml(k)}</span><span class="font-bold">${v.pcs} قطعة · ${v.done} توصلت</span></div>`).join('') : '<p class="text-xs text-neutral-400">والو</p>'}</div>
+          <h5 class="text-xs font-black mb-2">📍 حسب الولاية</h5>
+          <div class="space-y-1">${wl.map(([k, v]) => `<div class="bg-white border border-neutral-200 px-2 py-1.5 text-xs"><div class="flex justify-between"><span class="font-black">${escHtml(k)}</span><span class="font-bold">${v.n} طلبية · ✅ ${v.done} · ❌ ${v.cancel}</span></div><div style="height:4px;background:#EDE8E0;margin-top:4px"><div style="height:4px;background:#722C3B;width:${Math.round(v.n / maxW * 100)}%"></div></div></div>`).join('')}</div>`;
+      } catch (e) {
+        box.innerHTML = '<p class="text-xs text-rose-500 text-center py-4">⚠️ ما قدرناش نحسبو، عاود.</p>';
+      }
     }
