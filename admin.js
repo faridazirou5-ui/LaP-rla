@@ -2467,7 +2467,7 @@
       if (remainingSlots <= 0) { alert("⚠️ الحد الأقصى لصور آراء الزبائن هو 6 صور شاشة لكل منتج."); e.target.value = ''; return; }
       if (files.length > remainingSlots) alert(`ℹ️ سيتم اختيار أول ${remainingSlots} صور فقط.`);
       for (const file of files.slice(0, remainingSlots)) {
-        currentUploadedReviewImages.push(await uploadImageDataUrl(await compressImageFile(file, 1080, 0.85), 'reviews'));
+        currentUploadedReviewImages.push(await uploadImageDataUrl(await originalImageFile(file), 'reviews'));
       }
       e.target.value = '';
       renderUploadedReviewImagesGrid();
