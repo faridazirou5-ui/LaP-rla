@@ -815,6 +815,20 @@
     .lpf-back{display:block;width:100%;text-align:center;border:1px solid var(--iv-ink);background:transparent;padding:12px;font:inherit;font-weight:700;margin-top:8px;font-size:14.5px;color:var(--iv-ink);cursor:pointer}
     @media (min-width:768px){.lpf-h1{font-size:44px}.lpf-hero{height:min(70vw,760px)}.lpf-ed{max-width:760px;margin:0 auto}.lpf-camp{height:min(60vw,620px)}}
   </style>
+  <style id="lp-gal">
+    /* معاينة: صورة صفحة الشراء بعرض الشاشة كامل (فرع المعاينة برك) */
+    @media (max-width:820px){
+      html.gal-a #product-modal .kb-page,html.gal-b #product-modal .kb-page{max-width:none !important}
+    }
+    html.gal-a #modal-slides .kb-slide::before,html.gal-b #modal-slides .kb-slide::before{display:none !important}
+    html.gal-a #kb-gallery.kb-hero .kb-hero-frame{height:auto !important;aspect-ratio:3/4;background:#EDE8E0}
+    html.gal-a #modal-slides img{object-fit:cover !important;object-position:50% 18% !important}
+    html.gal-b #kb-gallery.kb-hero .kb-hero-frame{height:auto !important;aspect-ratio:9/16;background:#EDE8E0}
+    html.gal-b #modal-slides img{object-fit:cover !important;object-position:50% 50% !important}
+    html.gal-a #modal-photo-counter,html.gal-b #modal-photo-counter{background:rgba(248,246,241,.92) !important;color:#171717 !important;border-radius:0 !important}
+    html.gal-a #modal-thumbnails,html.gal-b #modal-thumbnails{padding:0 12px !important}
+  </style>
+  <script>(function(){try{var g=new URLSearchParams(location.search).get('gal');if(g==='a'||g==='b')document.documentElement.classList.add('gal-'+g);}catch(e){}})();</script>
   <style id="lp-zer-takid">
     /* زر «تأكيد الطلب» أخضر فاقع يرتج (فريد، 30/12): احذف هذا البلوك باش يرجع الزر الذهبي */
     #product-modal .kb-btn{background:linear-gradient(180deg,#8DFA34,#74E513) !important;color:#0E2A0E !important;box-shadow:0 4px 0 #4C9A0B,0 8px 18px rgba(122,247,21,.45) !important}
