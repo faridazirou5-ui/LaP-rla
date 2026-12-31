@@ -1,0 +1,115 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>test grid</title>
+<style>body{font-family:sans-serif;background:#F8F6F1;padding:12px;margin:0}  /* شبكة صور القطعة: صور كبار والأزرار تحت الصورة (فريد، 31/12) */
+  .lp-ph-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  @media (min-width:640px){.lp-ph-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+  .lp-ph{background:#fff;border:1px solid #D6CFC4;border-radius:12px;overflow:hidden;user-select:none;-webkit-user-select:none}
+  .lp-ph.is-drag{opacity:.45}
+  .lp-ph.is-over{outline:3px solid #722C3B;outline-offset:2px}
+  .lp-ph-img{position:relative;aspect-ratio:3/4;background:#EDE8E0}
+  .lp-ph-img img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+  .lp-ph-num{position:absolute;top:6px;right:6px;background:rgba(0,0,0,.65);color:#fff;font-size:12px;font-weight:700;padding:2px 8px;border-radius:6px}
+  .lp-ph-grip{position:absolute;bottom:6px;left:50%;transform:translateX(-50%);background:rgba(23,23,23,.8);color:#fff;font-size:13px;font-weight:700;padding:7px 14px;border-radius:999px;touch-action:none;cursor:grab;white-space:nowrap}
+  .lp-ph-bar{display:flex;gap:6px;padding:8px;flex-wrap:wrap}
+  .lp-ph-bar button{flex:1;min-width:42px;min-height:42px;border-radius:9px;border:1px solid #CFC8BD;background:#F8F6F1;color:#171717;font-size:16px;font-weight:700;line-height:1}
+  .lp-ph-bar button:disabled{opacity:.3}
+  .lp-ph-bar .lp-ph-cover{flex-basis:100%;font-size:13px;background:#171717;color:#fff;border-color:#171717}
+  .lp-ph-bar .lp-ph-del{flex-basis:100%;font-size:13px;background:#FDECEE;color:#9F1239;border-color:#F3B6C0}
+  .lp-ph-rev .lp-ph-bar .lp-ph-del{flex-basis:100%}
+</style></head><body>
+<p id="photo-upload-count"></p><div id="multi-images-preview-grid" class="lp-ph-grid"></div>
+<p id="review-photo-upload-count"></p><div id="multi-review-images-preview-grid" class="lp-ph-grid"></div>
+<p id="order"></p>
+<script>
+let currentUploadedImages = ["/img/caftan-kabyle/blanc-1.jpg", "/img/caftan-kabyle/blanc-2.jpg", "/img/caftan-kabyle/blanc-3.jpg", "/img/caftan-kabyle/blanc-4.jpg", "/img/caftan-kabyle/noir-1.jpg", "/img/caftan-kabyle/noir-2.jpg", "/img/caftan-kabyle/noir-3.jpg", "/img/caftan-kabyle/noir-4.jpg"];
+let currentUploadedReviewImages = ["/img/caftan-kabyle/avis-6.jpg","/img/caftan-kabyle/avis-7.jpg"];
+    function renderUploadedImagesGrid() {
+      const grid = document.getElementById('multi-images-preview-grid');
+      document.getElementById('photo-upload-count').textContent = `${currentUploadedImages.length} صور محددة`;
+      const n = currentUploadedImages.length;
+      grid.innerHTML = currentUploadedImages.map((src, idx) => `
+        <div class="lp-ph" data-idx="${idx}" draggable="true" ondragstart="lpPhDragStart(event,${idx})" ondragover="event.preventDefault()" ondrop="lpPhDrop(event,${idx})">
+          <div class="lp-ph-img">
+            <img src="${src}" alt="صورة المنتج" loading="lazy" draggable="false">
+            <span class="lp-ph-num">${idx === 0 ? '★ الغلاف' : 'صورة ' + (idx + 1)}</span>
+            <span class="lp-ph-grip" onpointerdown="lpPhGripDown(event,${idx})" title="اضغطي واسحبي باش تبدّلي البلاصة">✥ اسحبي</span>
+          </div>
+          <div class="lp-ph-bar">
+            <button type="button" onclick="moveUploadedImage(${idx},-1)" ${idx === 0 ? 'disabled' : ''} title="قدّم الصورة">→</button>
+            <button type="button" onclick="moveUploadedImage(${idx},1)" ${idx === n - 1 ? 'disabled' : ''} title="أخّر الصورة">←</button>
+            <button type="button" class="lp-ph-cover" onclick="moveUploadedImage(${idx},-${idx})" ${idx === 0 ? 'disabled' : ''} title="اجعلها صورة الغلاف">★ غلاف</button>
+            <button type="button" class="lp-ph-del" onclick="removeUploadedImage(${idx})" title="حذف الصورة">🗑 حذف</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // سحب الصور: بالفأرة (draggable) وبالصبع في التيليفون (✥ اسحبي)
+    let lpPhDragFrom = null;
+    function lpPhDragStart(ev, idx) { lpPhDragFrom = idx; try { ev.dataTransfer.effectAllowed = 'move'; ev.dataTransfer.setData('text/plain', String(idx)); } catch (e) {} }
+    function lpPhDrop(ev, idx) { ev.preventDefault(); if (lpPhDragFrom === null) return; const from = lpPhDragFrom; lpPhDragFrom = null; if (from !== idx) moveUploadedImage(from, idx - from); }
+    function lpPhGripDown(ev, idx) {
+      ev.preventDefault();
+      const grid = document.getElementById('multi-images-preview-grid');
+      const tile = ev.target.closest('.lp-ph');
+      if (!grid || !tile) return;
+      tile.classList.add('is-drag');
+      let over = idx;
+      const mark = (el) => { grid.querySelectorAll('.lp-ph.is-over').forEach(t => t.classList.remove('is-over')); if (el && el !== tile) el.classList.add('is-over'); };
+      const move = (e) => {
+        e.preventDefault();
+        const el = document.elementFromPoint(e.clientX, e.clientY);
+        const t = el && el.closest ? el.closest('#multi-images-preview-grid .lp-ph') : null;
+        if (t) { over = Number(t.getAttribute('data-idx')); mark(t); }
+        const r = grid.getBoundingClientRect();
+        if (e.clientY < 70) window.scrollBy(0, -12); else if (e.clientY > window.innerHeight - 90) window.scrollBy(0, 12);
+      };
+      const up = () => {
+        document.removeEventListener('pointermove', move);
+        document.removeEventListener('pointerup', up);
+        document.removeEventListener('pointercancel', up);
+        tile.classList.remove('is-drag'); mark(null);
+        if (over !== idx) moveUploadedImage(idx, over - idx);
+      };
+      document.addEventListener('pointermove', move, { passive: false });
+      document.addEventListener('pointerup', up);
+      document.addEventListener('pointercancel', up);
+    }
+
+    function moveUploadedImage(index, delta) {
+      const to = Math.max(0, Math.min(currentUploadedImages.length - 1, index + delta));
+      if (to === index) return;
+      const [img] = currentUploadedImages.splice(index, 1);
+      currentUploadedImages.splice(to, 0, img);
+      renderUploadedImagesGrid();
+    }
+
+    function removeUploadedImage(index) {
+      currentUploadedImages.splice(index, 1);
+      renderUploadedImagesGrid();
+    }
+
+    function renderUploadedReviewImagesGrid() {
+      const grid = document.getElementById('multi-review-images-preview-grid');
+      document.getElementById('review-photo-upload-count').textContent = `${currentUploadedReviewImages.length} / 6 صور آراء`;
+      grid.innerHTML = currentUploadedReviewImages.map((src, idx) => `
+        <div class="lp-ph lp-ph-rev">
+          <div class="lp-ph-img">
+            <img src="${src}" alt="صورة رأي زبون" loading="lazy">
+            <span class="lp-ph-num">رأي ${idx + 1}</span>
+          </div>
+          <div class="lp-ph-bar">
+            <button type="button" class="lp-ph-del" onclick="removeUploadedReviewImage(${idx})" title="حذف الصورة">🗑 حذف</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function removeUploadedReviewImage(index) {
+      currentUploadedReviewImages.splice(index, 1);
+      renderUploadedReviewImagesGrid();
+    }
+
+
+const _r = renderUploadedImagesGrid; renderUploadedImagesGrid = function(){ _r(); document.getElementById('order').textContent = currentUploadedImages.map(x=>x.split('/').pop()).join(' | '); };
+renderUploadedImagesGrid(); renderUploadedReviewImagesGrid();
+</script></body></html>
