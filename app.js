@@ -223,12 +223,15 @@
     const CAFTAN_VIDEO_THUMB = '/img/thumbs/caftan-kabyle/video-yennayer-poster.jpg';
     const VIDEO_TOKEN = 'VIDEO::' + CAFTAN_VIDEO;
     function isVideoMedia(src) { return String(src || '').startsWith('VIDEO::'); }
+    // فيديو القفطان بين صور صفحة الشراء: فريد طلب ينحّاوه (31/12). true باش يرجع
+    const SHOW_CAFTAN_VIDEO_IN_GALLERY = false;
     function galleryMedia(images) {
+      if (!SHOW_CAFTAN_VIDEO_IN_GALLERY) return (images || []).filter(x => !isVideoMedia(x));
       if (!isCaftanProduct(currentProduct) || !images || images.length < 1 || images.some(isVideoMedia)) return images;
       return [images[0], VIDEO_TOKEN].concat(images.slice(1));
     }
     // رقم الصورة في قائمة الصور → رقمها في المعرض (بعد ما زدنا الفيديو)
-    function mediaIndex(i) { return (isCaftanProduct(currentProduct) && i >= 1) ? i + 1 : i; }
+    function mediaIndex(i) { return (SHOW_CAFTAN_VIDEO_IN_GALLERY && isCaftanProduct(currentProduct) && i >= 1) ? i + 1 : i; }
     // الزبونة اللي دخلت مباشرة لصفحة القفطان (من الإعلان) ما تشوفش زر الإغلاق
     let soloEntryId = (() => { try { const q = new URLSearchParams(window.location.search); return q.get('p') || q.get('product') || null; } catch (e) { return null; } })();
     // نص زر الطلب: فيه السعر والمدة (بلا «+ التوصيل»)
