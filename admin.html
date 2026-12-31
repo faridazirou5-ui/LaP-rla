@@ -181,7 +181,23 @@
   #orders-table { zoom: var(--orders-zoom, 1); }
   #orders-table th, #orders-table td { padding: 6px 8px !important; white-space: nowrap; vertical-align: top; }
   #orders-table td .block, #orders-table td span { white-space: nowrap; }
-  </style>
+    /* شبكة صور القطعة: صور كبار والأزرار تحت الصورة (فريد، 31/12) */
+  .lp-ph-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  @media (min-width:640px){.lp-ph-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+  .lp-ph{background:#fff;border:1px solid #D6CFC4;border-radius:12px;overflow:hidden;user-select:none;-webkit-user-select:none}
+  .lp-ph.is-drag{opacity:.45}
+  .lp-ph.is-over{outline:3px solid #722C3B;outline-offset:2px}
+  .lp-ph-img{position:relative;aspect-ratio:3/4;background:#EDE8E0}
+  .lp-ph-img img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+  .lp-ph-num{position:absolute;top:6px;right:6px;background:rgba(0,0,0,.65);color:#fff;font-size:12px;font-weight:700;padding:2px 8px;border-radius:6px}
+  .lp-ph-grip{position:absolute;bottom:6px;left:50%;transform:translateX(-50%);background:rgba(23,23,23,.8);color:#fff;font-size:13px;font-weight:700;padding:7px 14px;border-radius:999px;touch-action:none;cursor:grab;white-space:nowrap}
+  .lp-ph-bar{display:flex;gap:6px;padding:8px;flex-wrap:wrap}
+  .lp-ph-bar button{flex:1;min-width:42px;min-height:42px;border-radius:9px;border:1px solid #CFC8BD;background:#F8F6F1;color:#171717;font-size:16px;font-weight:700;line-height:1}
+  .lp-ph-bar button:disabled{opacity:.3}
+  .lp-ph-bar .lp-ph-cover{flex-basis:100%;font-size:13px;background:#171717;color:#fff;border-color:#171717}
+  .lp-ph-bar .lp-ph-del{flex-basis:100%;font-size:13px;background:#FDECEE;color:#9F1239;border-color:#F3B6C0}
+  .lp-ph-rev .lp-ph-bar .lp-ph-del{flex-basis:100%}
+</style>
   <link rel="stylesheet" href="/styles.css?v=20261215">
 </head>
 <body class="selection:bg-laperla-gold selection:text-white">
@@ -899,7 +915,7 @@
                 <span id="photo-upload-count" class="bg-white border border-laperla-gold text-laperla-brown text-[11px] font-bold px-3 py-1 rounded-full">0 صور محددة</span>
               </div>
               <input type="file" id="new-prod-files" accept="image/*" multiple onchange="handleMultipleImagesUpload(event)" class="w-full bg-white border border-neutral-300 p-2 rounded-xl text-xs cursor-pointer font-bold">
-              <div id="multi-images-preview-grid" class="grid grid-cols-4 sm:grid-cols-8 gap-2 pt-2"></div>
+              <div id="multi-images-preview-grid" class="lp-ph-grid pt-2"></div>
             </div>
 
             <!-- تحميل صور آراء الزبائن -->
@@ -912,7 +928,7 @@
                 <span id="review-photo-upload-count" class="bg-white border border-amber-400 text-amber-900 text-[11px] font-black px-3 py-1 rounded-full">0 / 6 صور آراء</span>
               </div>
               <input type="file" id="new-prod-review-files" accept="image/*" multiple onchange="handleMultipleReviewImagesUpload(event)" class="w-full bg-white border border-amber-300 p-2 rounded-xl text-xs cursor-pointer font-bold">
-              <div id="multi-review-images-preview-grid" class="grid grid-cols-3 sm:grid-cols-6 gap-2 pt-2"></div>
+              <div id="multi-review-images-preview-grid" class="lp-ph-grid pt-2"></div>
             </div>
 
             <div class="md:col-span-3">
@@ -1045,6 +1061,6 @@
   </footer>
 
   <!-- سكريبت العمليات والإحصائيات المكتمل -->
-  <script defer src="/admin.js?v=20261231a"></script>
+  <script defer src="/admin.js?v=20261231b"></script>
 </body>
 </html>

@@ -2370,18 +2370,54 @@
     function renderUploadedImagesGrid() {
       const grid = document.getElementById('multi-images-preview-grid');
       document.getElementById('photo-upload-count').textContent = `${currentUploadedImages.length} صور محددة`;
+      const n = currentUploadedImages.length;
       grid.innerHTML = currentUploadedImages.map((src, idx) => `
-        <div class="relative aspect-[3/4] rounded-xl overflow-hidden border border-neutral-300 group shadow-xs">
-          <img src="${src}" alt="صورة المنتج" loading="lazy" class="w-full h-full object-cover">
-          <button type="button" onclick="removeUploadedImage(${idx})" class="absolute top-1 right-1 bg-rose-600 text-white rounded-full p-1 text-[10px] shadow hover:bg-rose-700" title="حذف الصورة">✕</button>
-          <span class="absolute bottom-1 left-1 bg-black/60 text-white text-[9px] px-1.5 py-0.5 rounded">${idx === 0 ? '★ الغلاف' : '#' + (idx + 1)}</span>
-          <div style="position:absolute;top:4px;left:4px;display:flex;gap:4px">
-            ${idx > 0 ? `<button type="button" onclick="moveUploadedImage(${idx},-1)" title="قدّم الصورة" style="width:28px;height:28px;border-radius:999px;background:rgba(0,0,0,.65);color:#fff;font-size:14px;line-height:28px;text-align:center">→</button>` : ''}
-            ${idx < currentUploadedImages.length - 1 ? `<button type="button" onclick="moveUploadedImage(${idx},1)" title="أخّر الصورة" style="width:28px;height:28px;border-radius:999px;background:rgba(0,0,0,.65);color:#fff;font-size:14px;line-height:28px;text-align:center">←</button>` : ''}
+        <div class="lp-ph" data-idx="${idx}" draggable="true" ondragstart="lpPhDragStart(event,${idx})" ondragover="event.preventDefault()" ondrop="lpPhDrop(event,${idx})">
+          <div class="lp-ph-img">
+            <img src="${src}" alt="صورة المنتج" loading="lazy" draggable="false">
+            <span class="lp-ph-num">${idx === 0 ? '★ الغلاف' : 'صورة ' + (idx + 1)}</span>
+            <span class="lp-ph-grip" onpointerdown="lpPhGripDown(event,${idx})" title="اضغطي واسحبي باش تبدّلي البلاصة">✥ اسحبي</span>
           </div>
-          ${idx > 0 ? `<button type="button" onclick="moveUploadedImage(${idx},-${idx})" title="اجعلها صورة الغلاف" style="position:absolute;bottom:4px;right:4px;border-radius:999px;background:#C99E2A;color:#261605;font-size:10px;font-weight:700;padding:3px 7px">★ غلاف</button>` : ''}
+          <div class="lp-ph-bar">
+            <button type="button" onclick="moveUploadedImage(${idx},-1)" ${idx === 0 ? 'disabled' : ''} title="قدّم الصورة">→</button>
+            <button type="button" onclick="moveUploadedImage(${idx},1)" ${idx === n - 1 ? 'disabled' : ''} title="أخّر الصورة">←</button>
+            <button type="button" class="lp-ph-cover" onclick="moveUploadedImage(${idx},-${idx})" ${idx === 0 ? 'disabled' : ''} title="اجعلها صورة الغلاف">★ غلاف</button>
+            <button type="button" class="lp-ph-del" onclick="removeUploadedImage(${idx})" title="حذف الصورة">🗑 حذف</button>
+          </div>
         </div>
       `).join('');
+    }
+
+    // سحب الصور: بالفأرة (draggable) وبالصبع في التيليفون (✥ اسحبي)
+    let lpPhDragFrom = null;
+    function lpPhDragStart(ev, idx) { lpPhDragFrom = idx; try { ev.dataTransfer.effectAllowed = 'move'; ev.dataTransfer.setData('text/plain', String(idx)); } catch (e) {} }
+    function lpPhDrop(ev, idx) { ev.preventDefault(); if (lpPhDragFrom === null) return; const from = lpPhDragFrom; lpPhDragFrom = null; if (from !== idx) moveUploadedImage(from, idx - from); }
+    function lpPhGripDown(ev, idx) {
+      ev.preventDefault();
+      const grid = document.getElementById('multi-images-preview-grid');
+      const tile = ev.target.closest('.lp-ph');
+      if (!grid || !tile) return;
+      tile.classList.add('is-drag');
+      let over = idx;
+      const mark = (el) => { grid.querySelectorAll('.lp-ph.is-over').forEach(t => t.classList.remove('is-over')); if (el && el !== tile) el.classList.add('is-over'); };
+      const move = (e) => {
+        e.preventDefault();
+        const el = document.elementFromPoint(e.clientX, e.clientY);
+        const t = el && el.closest ? el.closest('#multi-images-preview-grid .lp-ph') : null;
+        if (t) { over = Number(t.getAttribute('data-idx')); mark(t); }
+        const r = grid.getBoundingClientRect();
+        if (e.clientY < 70) window.scrollBy(0, -12); else if (e.clientY > window.innerHeight - 90) window.scrollBy(0, 12);
+      };
+      const up = () => {
+        document.removeEventListener('pointermove', move);
+        document.removeEventListener('pointerup', up);
+        document.removeEventListener('pointercancel', up);
+        tile.classList.remove('is-drag'); mark(null);
+        if (over !== idx) moveUploadedImage(idx, over - idx);
+      };
+      document.addEventListener('pointermove', move, { passive: false });
+      document.addEventListener('pointerup', up);
+      document.addEventListener('pointercancel', up);
     }
 
     function moveUploadedImage(index, delta) {
@@ -2414,10 +2450,14 @@
       const grid = document.getElementById('multi-review-images-preview-grid');
       document.getElementById('review-photo-upload-count').textContent = `${currentUploadedReviewImages.length} / 6 صور آراء`;
       grid.innerHTML = currentUploadedReviewImages.map((src, idx) => `
-        <div class="relative aspect-[3/4] rounded-xl overflow-hidden border border-amber-400 group shadow-xs bg-white">
-          <img src="${src}" alt="صورة رأي زبون" loading="lazy" class="w-full h-full object-cover">
-          <button type="button" onclick="removeUploadedReviewImage(${idx})" class="absolute top-1 right-1 bg-rose-600 text-white rounded-full p-1 text-[10px] shadow hover:bg-rose-700" title="حذف الصورة">✕</button>
-          <span class="absolute bottom-1 left-1 bg-amber-900/80 text-white text-[9px] px-1.5 py-0.5 rounded">رأي #${idx + 1}</span>
+        <div class="lp-ph lp-ph-rev">
+          <div class="lp-ph-img">
+            <img src="${src}" alt="صورة رأي زبون" loading="lazy">
+            <span class="lp-ph-num">رأي ${idx + 1}</span>
+          </div>
+          <div class="lp-ph-bar">
+            <button type="button" class="lp-ph-del" onclick="removeUploadedReviewImage(${idx})" title="حذف الصورة">🗑 حذف</button>
+          </div>
         </div>
       `).join('');
     }
