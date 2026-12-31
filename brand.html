@@ -60,7 +60,7 @@
   <!-- الخطوط الرسمية للدار -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Cairo:wght@400;600;700;800;900&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Cairo:wght@400;600;700;800;900&family=Montserrat:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
   
   <script src="https://cdn.tailwindcss.com"></script>
   <script defer src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
@@ -71,20 +71,20 @@
         extend: {
           colors: {
             brand: {
-              bg: '#FFFFFF',
+              bg: '#F8F6F1',
               card: '#FFFFFF',
-              surface: '#FFFFFF',
-              border: '#E8DFD3',
-              gold: '#9E804D',
-              goldBright: '#D4AF37',
-              dark: '#1C1612',
-              muted: '#6B5F55'
+              surface: '#F8F6F1',
+              border: '#E2DCD2',
+              gold: '#722C3B',
+              goldBright: '#722C3B',
+              dark: '#171717',
+              muted: '#6B655E'
             }
           },
           fontFamily: {
             sans: ['Cairo', 'sans-serif'],
-            serif: ['"Playfair Display"', 'serif'],
-            cinzel: ['Cinzel', 'serif'],
+            serif: ['"Cormorant Garamond"', '"Playfair Display"', 'serif'],
+            cinzel: ['"Cormorant Garamond"', 'Cinzel', 'serif'],
             nav: ['Montserrat', 'sans-serif']
           }
         }
@@ -623,6 +623,37 @@
       cursor: pointer;
     }
   </style>
+  <style id="lp-fakhir">
+    /* ===== التصميم الفاخر «عاجي، أكحل وبوردو» (فريد، 31/12): احذف هذا البلوك باش ترجع ألوان صفحة البراند القديمة ===== */
+    :root{--bg-stage:#F8F6F1;--brand-dark:#171717;--brand-gold:#722C3B;--brand-gold-bright:#722C3B;--brand-border:#E2DCD2;--brand-muted:#6B655E}
+    body,body.bg-white{background-color:#F8F6F1 !important;color:#171717}
+    section.bg-white,.runway-viewport,.stage{background-color:#F8F6F1 !important}
+    body > div.bg-white.border-b{background:#EDE8E0 !important;border-color:#E2DCD2 !important}
+    header.sticky{background:rgba(248,246,241,.97) !important;border-color:#E2DCD2 !important}
+    header a[href="brand.html"] p:first-child,footer p.text-3xl{font-family:'Cormorant Garamond','Playfair Display',serif !important;font-weight:700 !important;text-transform:uppercase;letter-spacing:5px}
+    header a[href="brand.html"] p:last-child,footer p.text-3xl + p{color:#6B655E !important}
+    .btn-dark,.gold-btn,.order-action-btn{background:#171717 !important;color:#FFFFFF !important;border-radius:0 !important;box-shadow:none !important}
+    .btn-dark:hover,.gold-btn:hover,.order-action-btn:hover{background:#722C3B !important}
+    .rounded-full.btn-dark{border-radius:0 !important}
+    .black-friday-badge{background:#171717;border-color:#722C3B;border-radius:0}
+    .tag-thread{border-color:rgba(114,44,59,.6) !important}
+    .tag-body{background:#171717 !important;border-color:#722C3B !important}
+    .tag-discount-banner,.tag-white-card{border-color:#722C3B !important}
+    .tag-discount-percent,.tag-price-sub{color:#722C3B !important}
+    .tag-script{color:#EDE8E0 !important}
+    .discount-pill{background:#722C3B !important;border-radius:0 !important}
+    .dress-clickable-zone:hover,.dress-clickable-zone:active{background:linear-gradient(180deg,rgba(114,44,59,.06) 0%,rgba(114,44,59,.2) 100%) !important;border-color:rgba(114,44,59,.5) !important;box-shadow:0 0 18px rgba(114,44,59,.25) !important}
+    .timeline-progress{background:#722C3B !important}
+    input[type=range]::-webkit-slider-thumb{background:#171717 !important}
+    .product-box,.nav-btn,.rack-jump-btn{border-radius:0 !important}
+    /* الفوتر أكحل */
+    footer.bg-white{background:#171717 !important;color:#CFC7BC !important;border-color:#171717 !important}
+    footer p.text-3xl{color:#FFFFFF !important}
+    footer nav,footer nav a{color:#EDE8E0 !important}
+    footer nav a:hover{color:#FFFFFF !important}
+    footer .border-t{border-color:#3A3633 !important}
+    footer .text-brand-muted\/80{color:#8F877C !important}
+  </style>
   <style id="lp-tasghir">
     /* تصغير الأحجام (80%): احذف هذا البلوك باش ترجع الأحجام كيما كانت */
     html{zoom:.8}
@@ -913,7 +944,7 @@
     </div>
 
     <div class="max-w-md sm:max-w-lg mx-auto px-4">
-      <div class="relative aspect-[9/16] max-h-[640px] rounded-3xl overflow-hidden shadow-2xl border-2 border-[#D4AF37]/60 bg-black cursor-pointer group" onclick="toggleRunwayPlay()">
+      <div class="relative aspect-[9/16] max-h-[640px] rounded-3xl overflow-hidden shadow-2xl border-2 border-[#EDE8E0]/60 bg-black cursor-pointer group" onclick="toggleRunwayPlay()">
         
         <video 
           id="brand-runway-video" 
@@ -933,15 +964,15 @@
 
         <div class="absolute inset-0 bg-gradient-to-b from-black/50 via-transparent to-black/80 pointer-events-none"></div>
 
-        <div id="runway-pause-icon" class="absolute inset-0 m-auto w-14 h-14 rounded-full bg-black/60 border border-[#D4AF37] flex items-center justify-center text-amber-300 pointer-events-none opacity-0 scale-75 transition-all duration-300 z-20">
+        <div id="runway-pause-icon" class="absolute inset-0 m-auto w-14 h-14 rounded-full bg-black/60 border border-[#EDE8E0] flex items-center justify-center text-[#EDE8E0] pointer-events-none opacity-0 scale-75 transition-all duration-300 z-20">
           ▶
         </div>
 
-        <div class="absolute inset-x-3 bottom-3 z-20 bg-black/80 backdrop-blur-md border border-[#D4AF37]/35 rounded-2xl p-3 text-right shadow-2xl" onclick="event.stopPropagation()">
+        <div class="absolute inset-x-3 bottom-3 z-20 bg-black/80 backdrop-blur-md border border-[#EDE8E0]/35 rounded-2xl p-3 text-right shadow-2xl" onclick="event.stopPropagation()">
           
           <div class="flex items-center justify-between mb-1.5">
             <div>
-              <span class="text-[8px] font-brand tracking-widest text-amber-300 uppercase block font-bold">Signature Piece 2026</span>
+              <span class="text-[8px] font-brand tracking-widest text-[#EDE8E0] uppercase block font-bold">Signature Piece 2026</span>
               <h3 class="text-xs sm:text-sm font-serif font-black text-white">فستان جينز ماكسي بحزام كلاسيكي</h3>
             </div>
             <a href="index.html" class="gold-btn px-3 py-1.5 rounded-xl text-[10px] font-black flex items-center gap-1 shadow">
@@ -956,7 +987,7 @@
           </div>
 
           <div class="flex items-center gap-2 pt-1 border-t border-white/10">
-            <button onclick="toggleRunwayPlay()" id="runway-btn-toggle" class="w-6 h-6 rounded-full bg-[#D4AF37] text-black flex items-center justify-center shrink-0 font-bold text-xs">
+            <button onclick="toggleRunwayPlay()" id="runway-btn-toggle" class="w-6 h-6 rounded-full bg-[#EDE8E0] text-black flex items-center justify-center shrink-0 font-bold text-xs">
               ⏸
             </button>
 
