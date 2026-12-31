@@ -848,7 +848,7 @@
       const hint = document.getElementById('order-commune-hint');
       if (sel) sel.required = req && sel.style.display !== 'none';
       if (txt) txt.required = req && txt.style.display !== 'none';
-      if (lbl) lbl.textContent = req ? 'البلدية *' : 'البلدية';
+      if (lbl) lbl.innerHTML = req ? 'البلدية <i class="lp-req">*</i>' : 'البلدية';
       if (hint) hint.style.display = req ? 'none' : '';
     }
 

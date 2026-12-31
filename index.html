@@ -860,6 +860,50 @@
     @keyframes lp-rtj{0%,62%,100%{transform:translateX(0) rotate(0)}66%{transform:translateX(-4px) rotate(-2deg)}70%{transform:translateX(4px) rotate(2deg)}74%{transform:translateX(-4px) rotate(-2deg)}78%{transform:translateX(3px) rotate(1.5deg)}82%{transform:translateX(-2px) rotate(-1deg)}86%{transform:translateX(0) rotate(0)}}
     @media (prefers-reduced-motion:reduce){#product-modal .kb-btn{animation:none !important}}
   </style>
+  <style id="lp-basit">
+    /* التصميم 2 «كيما الفيديو» (فريد اختارو، 31/12): صفحة بيضاء بسيطة. احذف هذا البلوك باش ترجع كيما كانت */
+    html body #product-modal .kb-page{background:#FFFFFF !important}
+    html body #product-modal .kb-title-block .flex-1{display:flex;flex-direction:column}
+    html body #product-modal .kb-title-block .kb-price-row{order:-1;justify-content:flex-start !important;margin:0 0 6px !important;flex-wrap:wrap}
+    html body #product-modal .kb-title-block .kb-price{font-size:28px !important;font-weight:800 !important}
+    html body #product-modal .kb-title-block h2,html body #product-modal #modal-title{text-align:center;justify-content:center}
+    html body #product-modal .lp-chk{margin-top:8px;font-size:14px;font-weight:600;color:#171717;text-align:right;line-height:1.7;padding-bottom:12px;border-bottom:1px solid #ECECEC}
+    html body #product-modal .lp-sf-hd,html body #product-modal .lp-sn-info,html body #product-modal .lp-trust3{display:none !important}
+    html body #product-modal .lp-sn{counter-increment:none !important;font-size:14.5px !important;font-weight:700 !important;color:#333 !important;margin:14px 0 8px !important}
+    html body #product-modal .lp-sn::before{display:none !important}
+    html body #product-modal #modal-variants-slots-container .kb-label{font-size:14.5px !important;font-weight:700 !important;color:#333 !important;margin:12px 0 8px !important}
+    html body #product-modal #modal-variants-slots-container > div{display:flex;flex-direction:column}
+    html body #product-modal #modal-variants-slots-container > div > div:last-child{order:-1}
+    html body #product-modal #modal-variants-slots-container > div > .kb-slot-title{order:-2}
+    html body #product-modal #modal-variants-slots-container .kb-sizes{display:flex !important;flex-wrap:wrap;gap:8px !important}
+    html body #product-modal #modal-variants-slots-container .kb-size{width:44px;height:44px;padding:0 !important;border-radius:50% !important;border:1px solid #D6D6D6 !important;background:#FFFFFF !important;color:#171717 !important;display:inline-flex;align-items:center;justify-content:center;font-size:15px !important;font-weight:600 !important}
+    html body #product-modal #modal-variants-slots-container .kb-size::before{display:none !important}
+    html body #product-modal #modal-variants-slots-container .kb-size.is-on{background:#171717 !important;border-color:#171717 !important;color:#FFFFFF !important}
+    html body #product-modal #modal-variants-slots-container .kb-size.kb-size-unknown{width:auto;border-radius:22px !important;padding:0 14px !important}
+    html body #product-modal #modal-variants-slots-container .kb-chips{gap:8px !important}
+    html body #product-modal #modal-variants-slots-container .kb-chip{flex-direction:row !important;gap:6px !important;border:1px solid #D6D6D6 !important;border-radius:24px !important;background:#FFFFFF !important;padding:7px 16px !important;font-size:14px !important;font-weight:600 !important;color:#171717 !important}
+    html body #product-modal #modal-variants-slots-container .kb-chip .kb-dot{width:14px !important;height:14px !important;box-shadow:none !important;border:1px solid #BDBDBD !important}
+    html body #product-modal #modal-variants-slots-container .kb-chip.is-on{background:#171717 !important;border-color:#171717 !important;color:#FFFFFF !important}
+    html body #product-modal .lp-box2{border:1px solid #CFCFCF !important;border-radius:8px !important;padding:16px 14px !important;margin-top:18px !important;background:#FFFFFF !important}
+    html body #product-modal .lp-box-hd{text-align:center;margin-bottom:4px}
+    html body #product-modal .lp-box-hd b{display:block;font-size:21px;font-weight:800;color:#171717}
+    html body #product-modal .lp-box-hd span{display:block;font-size:13.5px;color:#444}
+    html body #product-modal .lp-box2 .lp-sr{position:static !important;width:auto !important;height:auto !important;overflow:visible !important;clip:auto !important}
+    html body #product-modal .lp-box2 .kb-label{display:block;font-size:13.5px !important;font-weight:700 !important;color:#1F4F8A !important;margin:10px 0 5px !important}
+    html body #product-modal .lp-req{color:#C0392B;font-style:normal}
+    html body #product-modal .lp-box2 .lp-place{display:block !important}
+    html body #product-modal .lp-box2 .lp-fi::before{content:"" !important;right:0 !important;top:0 !important;width:46px !important;height:100% !important;border-radius:0 6px 6px 0 !important;background:#F4F4F4 center/20px 20px no-repeat !important;border-left:1px solid #D2D2D2}
+    html body #product-modal .lp-box2 .lp-fi[data-i="👤"]::before{background-image:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTcxNzE3IiBzdHJva2Utd2lkdGg9IjEuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48Y2lyY2xlIGN4PSIxMiIgY3k9IjgiIHI9IjQiLz48cGF0aCBkPSJNNCAyMWMxLjUtNCA0LjUtNiA4LTZzNi41IDIgOCA2Ii8+PC9zdmc+) !important}
+    html body #product-modal .lp-box2 .lp-fi[data-i="📞"]::before{background-image:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTcxNzE3IiBzdHJva2Utd2lkdGg9IjEuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNNSAzaDRsMiA1LTIuNSAxLjVhMTEgMTEgMCAwIDAgNiA2TDE2IDEzbDUgMnY0YTIgMiAwIDAgMS0yIDJBMTcgMTcgMCAwIDEgMyA1YTIgMiAwIDAgMSAyLTJ6Ii8+PC9zdmc+) !important}
+    html body #product-modal .lp-box2 .lp-fi[data-i="🗺️"]::before{background-image:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTcxNzE3IiBzdHJva2Utd2lkdGg9IjEuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMTIgMjFzLTctNi4yLTctMTEuNUE3IDcgMCAwIDEgMTkgOS41QzE5IDE0LjggMTIgMjEgMTIgMjF6Ii8+PGNpcmNsZSBjeD0iMTIiIGN5PSI5LjUiIHI9IjIuNSIvPjwvc3ZnPg==) !important}
+    html body #product-modal .lp-box2 .lp-fi[data-i="🏘️"]::before{background-image:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTcxNzE3IiBzdHJva2Utd2lkdGg9IjEuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMyAyMVY5bDYtM3YxNU05IDIxVjRsOCAzdjE0TTMgMjFoMThNMTMgMTBoMU0xMyAxM2gxTTEzIDE2aDEiLz48L3N2Zz4=) !important}
+    html body #product-modal .lp-box2 .kb-input{background:#FFFFFF !important;border:1px solid #D2D2D2 !important;border-radius:6px !important;min-height:46px;padding-right:58px !important;margin-bottom:0 !important;font-size:15px !important}
+    html body #product-modal .lp-box2 .kb-ship{background:#FFFFFF !important;border:1px solid #D6D6D6 !important;border-radius:6px !important}
+    html body #product-modal .lp-box2 .kb-ship:has(input:checked){border:1.5px solid #171717 !important}
+    html body #product-modal .lp-box2 .kb-ship:has(input:checked) .kb-radio{background:#171717 !important;border-color:#171717 !important}
+    html body #product-modal .lp-box2 .kb-sum{background:#F6F6F6 !important;border:0 !important;border-radius:6px !important;padding:8px 12px !important;margin-top:14px !important}
+    html body #product-modal .lp-offer{background:#FFFFFF !important;border-radius:8px !important}
+  </style>
   <style id="lp-tasghir">
     /* تصغير الأحجام (80%): احذف هذا البلوك باش ترجع الأحجام كيما كانت */
     html{zoom:.8}
@@ -1089,6 +1133,8 @@
             <span id="modal-discount-badge" class="hidden bg-rose-600 text-white text-[10px] font-black px-2 py-0.5 rounded-full"></span>
           </div>
           <div id="modal-save-line" class="hidden" style="margin-top:4px;font-size:12.5px;font-weight:800;color:#1E7B3C"></div>
+          <!-- التصميم 2 «كيما الفيديو» (فريد اختارو، 31/12) -->
+          <div class="lp-chk"><div>✓ الدفع عند الاستلام</div><div>✓ توصيل لكل الولايات</div></div>
           <!-- أخفيت النجوم الثابتة وشارة اللون (مكررة مع أزرار اللون)؛ العناصر باقية لأن الكود يكتب فيها -->
           <div style="display:none">
             <div class="kb-stars" style="margin:0;font-size:12px">★★★★★</div>
@@ -1123,28 +1169,29 @@
         </div>
 
         <!-- إطار معلومات الزبونة: باش تبان الاستمارة وحدها وما تتشتتش -->
-        <div class="kb-info-box lp-flat">
-        <div class="lp-sn">معلوماتك</div>
+        <div class="kb-info-box lp-flat lp-box2">
+        <div class="lp-box-hd"><b>استمارة الطلب</b><span>المرجو إدخال معلوماتك الخاصة بك</span></div>
+        <div class="lp-sn lp-sn-info">معلوماتك</div>
 
-        <label class="kb-label lp-sr" for="order-name">الاسم *</label>
+        <label class="kb-label lp-sr" for="order-name">الاسم الكامل <i class="lp-req">*</i></label>
         <div class="lp-fi" data-i="👤"><input type="text" id="order-name" required placeholder="الاسم واللقب" class="kb-input"></div>
 
-        <label class="kb-label lp-sr" for="order-phone">رقم الهاتف *</label>
+        <label class="kb-label lp-sr" for="order-phone">الهاتف <i class="lp-req">*</i></label>
         <div class="lp-fi" data-i="📞"><input type="tel" id="order-phone" maxlength="10" required placeholder="رقم الهاتف (05 / 06 / 07)" class="kb-input lp-phone"></div>
 
         <div class="grid grid-cols-2 gap-2.5 lp-place">
           <div>
-            <label class="kb-label lp-sr" for="order-wilaya">الولاية *</label>
+            <label class="kb-label lp-sr" for="order-wilaya">الولاية <i class="lp-req">*</i></label>
             <div class="lp-fi" data-i="🗺️"><select id="order-wilaya" required onchange="onWilayaChange()" class="kb-input"><option value="">الولاية</option></select></div>
           </div>
           <div>
-            <label class="kb-label lp-sr" id="order-commune-label" for="order-commune">البلدية *</label>
+            <label class="kb-label lp-sr" id="order-commune-label" for="order-commune">البلدية <i class="lp-req">*</i></label>
             <div class="lp-fi" data-i="🏘️"><select id="order-commune" required class="kb-input"><option value="">البلدية</option></select>
             <input type="text" id="order-commune-text" maxlength="80" placeholder="اكتبي اسم البلدية" class="kb-input" style="display:none"></div>
           </div>
         </div>
 
-        <label class="kb-label">نوع التوصيل *</label>
+        <label class="kb-label">نوع التوصيل <i class="lp-req">*</i></label>
         <div class="kb-ship-grid">
           <label class="kb-ship">
             <input type="radio" name="order-shipping-type" value="home" checked onchange="calculateShippingCost()">
@@ -1156,7 +1203,6 @@
             <span>🏢 استلام من المكتب</span>
             <span class="kb-radio"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></span>
           </label>
-        </div>
         </div>
 
         <!-- ملخص الطلبية -->
@@ -1175,6 +1221,7 @@
           <span>تأكيد الطلب – الدفع عند الاستلام</span>
           <i data-lucide="check-circle" class="w-5 h-5 shrink-0"></i>
         </button>
+        </div>
         <!-- اطلبي بالواتساب (القفطان برك): الرسالة فيها اللون والمقاس اللي اختارتهم -->
         <a id="kb-wa-order" href="https://wa.me/213542634573" target="_blank" rel="noopener" class="kb-wa-order" style="display:none" onclick="trackStep('wa')">
           <svg width="20" height="20" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 7L3 29l6.4-2c2 1.1 4.3 1.6 6.6 1.6 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.3c-2.1 0-4.1-.6-5.9-1.7l-.4-.2-3.8 1.2 1.2-3.7-.3-.4c-1.2-1.8-1.8-3.8-1.8-5.9C5 10 9.9 5.2 16 5.2S27 10 27 15.9 22.1 26.3 16 26.3zm6-7.8c-.3-.2-2-1-2.3-1.1-.3-.1-.5-.2-.8.2-.2.3-.9 1.1-1.1 1.3-.2.2-.4.3-.7.1-.3-.2-1.4-.5-2.7-1.6-1-.9-1.7-2-1.9-2.3-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.5 0-.6l-1.1-2.6c-.3-.7-.6-.6-.8-.6h-.7c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.3 1.4 3.5c.2.2 2.4 3.6 5.8 5.1.8.3 1.4.5 1.9.7.8.3 1.6.2 2.2.1.7-.1 2-.8 2.3-1.6.3-.8.3-1.5.2-1.6-.1-.2-.3-.3-.7-.5z"/></svg>
@@ -1332,6 +1379,6 @@
       } catch (e) {}
     });
   </script>
-  <script defer src="/app.js?v=20261231e"></script>
+  <script defer src="/app.js?v=20261231f"></script>
 </body>
 </html>
