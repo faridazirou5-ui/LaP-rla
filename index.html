@@ -860,6 +860,11 @@
     @keyframes lp-rtj{0%,62%,100%{transform:translateX(0) rotate(0)}66%{transform:translateX(-4px) rotate(-2deg)}70%{transform:translateX(4px) rotate(2deg)}74%{transform:translateX(-4px) rotate(-2deg)}78%{transform:translateX(3px) rotate(1.5deg)}82%{transform:translateX(-2px) rotate(-1deg)}86%{transform:translateX(0) rotate(0)}}
     @media (prefers-reduced-motion:reduce){#product-modal .kb-btn{animation:none !important}}
   </style>
+  <style id="lp-zoom">
+    /* صفحة الشراء: الصفحة ما تتكبّرش، الصور برك تتكبّر بالصبعين (فريد، 31/12) */
+    html.lp-nozoom #product-modal,html.lp-nozoom #product-modal *{touch-action:pan-x pan-y}
+    #modal-slides img{will-change:transform}
+  </style>
   <style id="lp-basit">
     /* التصميم 2 «كيما الفيديو» (فريد اختارو، 31/12): صفحة بيضاء بسيطة. احذف هذا البلوك باش ترجع كيما كانت */
     html body #product-modal .kb-page{background:#FFFFFF !important}
@@ -1381,6 +1386,6 @@
       } catch (e) {}
     });
   </script>
-  <script defer src="/app.js?v=20261231g"></script>
+  <script defer src="/app.js?v=20261231h"></script>
 </body>
 </html>

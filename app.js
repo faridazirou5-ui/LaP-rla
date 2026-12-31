@@ -1122,12 +1122,14 @@
       if (heroLine) heroLine.style.display = isCaftan ? '' : 'none';
       modal.classList.remove('hidden');
       modal.scrollTop = 0;
+      lpZoomLock(true);
       lucide.createIcons();
       setupStickyOrderButton();
     }
 
     function closeProductModal() {
       document.getElementById('product-modal').classList.add('hidden');
+      lpZoomLock(false);
       const sticky = document.getElementById('kb-sticky-order');
       if (sticky) sticky.classList.remove('is-on');
     }
@@ -1786,4 +1788,52 @@
         const w = document.getElementById('order-wilaya');
         if (w && w.value && typeof calculateShippingCost === 'function') calculateShippingCost();
       } catch (e) {}
+    })();
+
+
+    /* ===== صفحة الشراء: التكبير بالصبعين للصور برك (فريد، 31/12، كل المنتجات) =====
+       الصفحة ما تتكبّرش (لا بالصبعين، لا بالنقر مرتين، لا كي تكتب في خانة)، والصورة تتكبّر وترجع وحدها كي تنحّي صبعك */
+    function lpZoomLock(on) {
+      const m = document.querySelector('meta[name="viewport"]');
+      if (m) m.setAttribute('content', on
+        ? 'width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no'
+        : 'width=device-width, initial-scale=1.0');
+      document.documentElement.classList.toggle('lp-nozoom', !!on);
+    }
+    (function () {
+      // آيفون: نمنعو تكبير الصفحة كامل وصفحة الشراء محلولة
+      ['gesturestart', 'gesturechange', 'gestureend'].forEach(ev =>
+        document.addEventListener(ev, e => { if (document.documentElement.classList.contains('lp-nozoom')) e.preventDefault(); }, { passive: false }));
+      let img = null, d0 = 0, m0 = null;
+      const dist = t => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
+      const mid = t => ({ x: (t[0].clientX + t[1].clientX) / 2, y: (t[0].clientY + t[1].clientY) / 2 });
+      function reset() {
+        if (!img) return;
+        const el = img; img = null;
+        el.style.transition = 'transform .25s ease';
+        el.style.transform = '';
+        setTimeout(() => { el.style.transition = ''; el.style.zIndex = ''; }, 260);
+      }
+      document.addEventListener('touchstart', e => {
+        if (e.touches.length !== 2) return;
+        const t = e.target.closest && e.target.closest('#modal-slides .kb-slide');
+        if (!t) return;
+        const el = t.querySelector('img');
+        if (!el) return;
+        e.preventDefault();
+        img = el; d0 = dist(e.touches); m0 = mid(e.touches);
+        const r = el.getBoundingClientRect();
+        el.style.transition = '';
+        el.style.transformOrigin = ((m0.x - r.left) / r.width * 100) + '% ' + ((m0.y - r.top) / r.height * 100) + '%';
+        el.style.zIndex = '5';
+      }, { passive: false });
+      document.addEventListener('touchmove', e => {
+        if (!img || e.touches.length !== 2) return;
+        e.preventDefault();
+        const sc = Math.min(4, Math.max(1, dist(e.touches) / d0));
+        const m = mid(e.touches);
+        img.style.transform = 'translate(' + (m.x - m0.x) + 'px,' + (m.y - m0.y) + 'px) scale(' + sc + ')';
+      }, { passive: false });
+      document.addEventListener('touchend', e => { if (img && e.touches.length < 2) reset(); });
+      document.addEventListener('touchcancel', reset);
     })();
