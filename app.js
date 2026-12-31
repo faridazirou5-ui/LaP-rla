@@ -1157,7 +1157,7 @@
       const wilayaEl = document.getElementById('order-wilaya');
       const wilayaCode = wilayaEl ? wilayaEl.value : '';
       if (!wilayaCode) return 0;
-      const shippingType = document.querySelector('input[name="order-shipping-type"]:checked')?.value || 'home';
+      const shippingType = document.querySelector('input[name="order-shipping-type"]:checked')?.value || 'desk';
       if (shippingRatesByWilaya[wilayaCode]) {
         return shippingType === 'home' ? shippingRatesByWilaya[wilayaCode].home : shippingRatesByWilaya[wilayaCode].desk;
       }
@@ -1362,7 +1362,7 @@
     function calculateShippingCost() {
       if (!currentProduct) return;
       const wilayaCode = document.getElementById('order-wilaya').value;
-      const shippingType = document.querySelector('input[name="order-shipping-type"]:checked')?.value || 'home';
+      const shippingType = document.querySelector('input[name="order-shipping-type"]:checked')?.value || 'desk';
       // سعر التوصيل يبان كي تختار الزبونة الولاية (للمنزل ولا للمكتب حسب الزر المختار)، وقبلها ما يتكتب والو
       const placeChosen = !!wilayaCode;
 

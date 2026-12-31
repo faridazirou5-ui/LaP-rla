@@ -1196,13 +1196,13 @@
         <label class="kb-label">نوع التوصيل <i class="lp-req">*</i></label>
         <div class="kb-ship-grid">
           <label class="kb-ship">
-            <input type="radio" name="order-shipping-type" value="home" checked onchange="calculateShippingCost()">
-            <span>🏠 توصيل للمنزل</span>
+            <input type="radio" name="order-shipping-type" value="desk" checked onchange="calculateShippingCost()">
+            <span>🏢 استلام من المكتب</span>
             <span class="kb-radio"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></span>
           </label>
           <label class="kb-ship">
-            <input type="radio" name="order-shipping-type" value="desk" onchange="calculateShippingCost()">
-            <span>🏢 استلام من المكتب</span>
+            <input type="radio" name="order-shipping-type" value="home" onchange="calculateShippingCost()">
+            <span>🏠 توصيل للمنزل</span>
             <span class="kb-radio"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></span>
           </label>
         </div>
@@ -1381,6 +1381,6 @@
       } catch (e) {}
     });
   </script>
-  <script defer src="/app.js?v=20261231f"></script>
+  <script defer src="/app.js?v=20261231g"></script>
 </body>
 </html>
