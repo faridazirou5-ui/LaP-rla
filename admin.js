@@ -2373,14 +2373,12 @@
       const n = currentUploadedImages.length;
       grid.innerHTML = currentUploadedImages.map((src, idx) => `
         <div class="lp-ph" data-idx="${idx}" draggable="true" ondragstart="lpPhDragStart(event,${idx})" ondragover="event.preventDefault()" ondrop="lpPhDrop(event,${idx})">
-          <div class="lp-ph-img">
+          <div class="lp-ph-img" onpointerdown="lpPhPress(event,${idx})" oncontextmenu="event.preventDefault()">
             <img src="${src}" alt="صورة المنتج" loading="lazy" draggable="false">
             <span class="lp-ph-num">${idx === 0 ? '★ الغلاف' : 'صورة ' + (idx + 1)}</span>
-            <span class="lp-ph-grip" onpointerdown="lpPhGripDown(event,${idx})" title="اضغطي واسحبي باش تبدّلي البلاصة">✥ اسحبي</span>
+            <span class="lp-ph-grip" onpointerdown="event.stopPropagation();lpPhGripDown(event,${idx})" title="اسحبي باش تبدّلي البلاصة">✥ اسحبي</span>
           </div>
           <div class="lp-ph-bar">
-            <button type="button" onclick="moveUploadedImage(${idx},-1)" ${idx === 0 ? 'disabled' : ''} title="قدّم الصورة">→</button>
-            <button type="button" onclick="moveUploadedImage(${idx},1)" ${idx === n - 1 ? 'disabled' : ''} title="أخّر الصورة">←</button>
             <button type="button" class="lp-ph-cover" onclick="moveUploadedImage(${idx},-${idx})" ${idx === 0 ? 'disabled' : ''} title="اجعلها صورة الغلاف">★ غلاف</button>
             <button type="button" class="lp-ph-del" onclick="removeUploadedImage(${idx})" title="حذف الصورة">🗑 حذف</button>
           </div>
@@ -2392,12 +2390,28 @@
     let lpPhDragFrom = null;
     function lpPhDragStart(ev, idx) { lpPhDragFrom = idx; try { ev.dataTransfer.effectAllowed = 'move'; ev.dataTransfer.setData('text/plain', String(idx)); } catch (e) {} }
     function lpPhDrop(ev, idx) { ev.preventDefault(); if (lpPhDragFrom === null) return; const from = lpPhDragFrom; lpPhDragFrom = null; if (from !== idx) moveUploadedImage(from, idx - from); }
+    // ضغطة طويلة على الصورة (ثلث ثانية) ومن بعد تسحبيها؛ ضغطة قصيرة وتحريك = scroll عادي
+    function lpPhPress(ev, idx) {
+      if (ev.pointerType === 'mouse') return; // بالفأرة: السحب العادي (draggable)
+      const x0 = ev.clientX, y0 = ev.clientY;
+      const tile = ev.target.closest('.lp-ph');
+      let timer = setTimeout(() => { cleanup(); if (navigator.vibrate) try { navigator.vibrate(30); } catch (e) {} lpPhGripDown({ preventDefault() {}, target: tile, clientX: x0, clientY: y0 }, idx); }, 320);
+      const early = (e) => { if (Math.abs(e.clientX - x0) > 10 || Math.abs(e.clientY - y0) > 10) { clearTimeout(timer); cleanup(); } };
+      const stop = () => { clearTimeout(timer); cleanup(); };
+      function cleanup() { document.removeEventListener('pointermove', early); document.removeEventListener('pointerup', stop); document.removeEventListener('pointercancel', stop); }
+      document.addEventListener('pointermove', early);
+      document.addEventListener('pointerup', stop);
+      document.addEventListener('pointercancel', stop);
+    }
+
     function lpPhGripDown(ev, idx) {
       ev.preventDefault();
       const grid = document.getElementById('multi-images-preview-grid');
       const tile = ev.target.closest('.lp-ph');
       if (!grid || !tile) return;
       tile.classList.add('is-drag');
+      const noScroll = (e) => { e.preventDefault(); };
+      document.addEventListener('touchmove', noScroll, { passive: false });
       let over = idx;
       const mark = (el) => { grid.querySelectorAll('.lp-ph.is-over').forEach(t => t.classList.remove('is-over')); if (el && el !== tile) el.classList.add('is-over'); };
       const move = (e) => {
@@ -2405,13 +2419,13 @@
         const el = document.elementFromPoint(e.clientX, e.clientY);
         const t = el && el.closest ? el.closest('#multi-images-preview-grid .lp-ph') : null;
         if (t) { over = Number(t.getAttribute('data-idx')); mark(t); }
-        const r = grid.getBoundingClientRect();
         if (e.clientY < 70) window.scrollBy(0, -12); else if (e.clientY > window.innerHeight - 90) window.scrollBy(0, 12);
       };
       const up = () => {
         document.removeEventListener('pointermove', move);
         document.removeEventListener('pointerup', up);
         document.removeEventListener('pointercancel', up);
+        document.removeEventListener('touchmove', noScroll);
         tile.classList.remove('is-drag'); mark(null);
         if (over !== idx) moveUploadedImage(idx, over - idx);
       };
