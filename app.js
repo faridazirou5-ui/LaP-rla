@@ -215,7 +215,7 @@
     const CAFTAN_ID = 'ae19bf5b-015d-4bc8-b5a8-cbb3116debcd';
     const SIZE_UNKNOWN = 'ما تعرفش المقاس';
     const STORE_WA = '213542634573';
-    const CAFTAN_TOP_REVIEWS = ['/img/caftan-kabyle/avis-6.jpg', '/img/caftan-kabyle/avis-7.jpg'];
+    const CAFTAN_TOP_REVIEWS = ['/img/caftan-kabyle/avis-8.jpg', '/img/caftan-kabyle/avis-6.jpg', '/img/caftan-kabyle/avis-7.jpg'];
     function isCaftanProduct(prod) { return !!prod && String(prod.id) === CAFTAN_ID; }
     // فيديو القفطان: الثاني في الصور (نفس الملف الأصلي، بلا ما ننقصو الجودة)
     const CAFTAN_VIDEO = '/img/caftan-kabyle/video-yennayer.mp4';
@@ -619,7 +619,7 @@
       section.classList.remove('hidden');
       grid.innerHTML = reviewImgs.slice(0, 6).map((src, idx) => `
         <div onclick="openReviewLightbox('${src}')" class="relative aspect-[3/4] rounded-xl overflow-hidden border border-[#ECECEC] cursor-pointer bg-white shadow-sm group transition">
-          <img src="${src}"${lpSlideSet(src) ? ` srcset="${lpSlideSet(src)}" sizes="(max-width: 480px) 50vw, 240px" onerror="if(this.srcset){this.removeAttribute('srcset')}"` : ''} alt="رأي زبونة رقم ${idx + 1}" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+          <img src="${src}"${lpSlideSet(src) ? ` srcset="${lpSlideSet(src)}" sizes="${i === 0 ? '(max-width: 820px) 100vw, 600px' : '(max-width: 480px) 50vw, 240px'}" onerror="if(this.srcset){this.removeAttribute('srcset')}"` : ''} alt="رأي زبونة رقم ${idx + 1}" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
           <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/30 to-transparent p-1.5 flex items-center justify-between text-white text-[10px] font-bold">
             <span>رأي #${idx + 1}</span>
             <i data-lucide="zoom-in" class="w-3.5 h-3.5 text-laperla-gold"></i>
@@ -834,7 +834,7 @@
       if (!isCaftanProduct(currentProduct)) { box.style.display = 'none'; grid.innerHTML = ''; return; }
       grid.innerHTML = CAFTAN_TOP_REVIEWS.map((src, i) => {
         const set = lpSlideSet(src);
-        return `<button type="button" onclick="openReviewLightbox('${src}')" aria-label="رأي زبونة على القفطان ${i + 1}"><img src="${src}"${set ? ` srcset="${set}" sizes="(max-width: 480px) 50vw, 240px" onerror="if(this.srcset){this.removeAttribute('srcset')}"` : ''} alt="رأي زبونة على القفطان القبائلي" loading="lazy" decoding="async"></button>`;
+        return `<button type="button"${i === 0 ? ' class="lp-rev-top"' : ''} onclick="openReviewLightbox('${src}')" aria-label="رأي زبونة على القفطان ${i + 1}"><img src="${src}"${set ? ` srcset="${set}" sizes="(max-width: 480px) 50vw, 240px" onerror="if(this.srcset){this.removeAttribute('srcset')}"` : ''} alt="رأي زبونة على القفطان القبائلي" loading="lazy" decoding="async"></button>`;
       }).join('');
       box.style.display = '';
     }
