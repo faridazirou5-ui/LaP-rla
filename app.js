@@ -336,8 +336,13 @@
     }
 
     async function openAdProductFast(id) {
-      const prod = await ensureFullProduct(id);
-      if (prod) openProductModal(prod.id);
+      try {
+        const prod = await ensureFullProduct(id);
+        if (prod) openProductModal(prod.id);
+      } finally {
+        // الرئيسية ترجع تبان من تحت صفحة الشراء (ولا بلاصتها إذا القطعة ما لقيناهاش)
+        if (window.lpAdShown) window.lpAdShown();
+      }
     }
 
     async function loadLiveProducts() {

@@ -89,7 +89,19 @@
       try {
         var q = new URLSearchParams(location.search);
         var id = q.get('p') || q.get('product');
-        if (!id) return;
+        if (!id) {
+          // الصفحة الرئيسية: الصورة الكبيرة تتحمّل الأولى
+          var h = document.createElement('link');
+          h.rel = 'preload'; h.as = 'image'; h.href = '/img/caftan-kabyle/blanc-1.jpg'; h.setAttribute('fetchpriority', 'high');
+          h.setAttribute('imagesrcset', '/img/w720/caftan-kabyle/blanc-1.webp 720w, /img/w1080/caftan-kabyle/blanc-1.webp 1080w');
+          h.setAttribute('imagesizes', '100vw');
+          document.head.appendChild(h);
+          return;
+        }
+        // جات من رابط إعلان: صفحة الشراء تبان مباشرة، الرئيسية ما تتحمّلش قبلها
+        document.documentElement.classList.add('lp-ad');
+        window.lpAdShown = function () { document.documentElement.classList.remove('lp-ad'); };
+        setTimeout(window.lpAdShown, 6000);
         window.__lpAdId = id;
         var u = 'https://duwazuxedzussasjphqe.supabase.co/rest/v1/products?select=*&id=eq.' + encodeURIComponent(id) +
           '&apikey=sb_publishable_OXs_iWjYnTZW6mSI7LeN8Q_jQQ7r5aC';
@@ -112,14 +124,13 @@
     })();
   </script>
   <link rel="preconnect" href="https://duwazuxedzussasjphqe.supabase.co" crossorigin>
-  <link rel="preconnect" href="https://cdn.jsdelivr.net">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <!-- الخطوط ما تحبسش الصفحة: تبان بخط التيليفون وبعدها يتبدّل -->
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Playfair+Display:ital,wght@0,800;1,600&family=Cairo:wght@400;500;600;700;800;900&display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Playfair+Display:ital,wght@0,800;1,600&family=Cairo:wght@400;500;600;700;800;900&display=swap"></noscript>
   <script async src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" onload="try{lucide.createIcons()}catch(e){}"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script defer src="/lib/supabase-2.121.0.js"></script>
 
   <!-- فيسبوك بيكسل الرسمي -->
   <script>
@@ -830,6 +841,11 @@
     #modal-photo-counter{background:rgba(248,246,241,.92) !important;color:#171717 !important;border-radius:0 !important}
     #modal-thumbnails{padding:0 12px !important}
   </style>
+  <style id="lp-ad-fast">
+    /* جات من رابط إعلان: نخبّيو الرئيسية حتى تتفتح صفحة الشراء، باش صورة القطعة تتحمّل الأولى */
+    html.lp-ad main,html.lp-ad footer,html.lp-ad .lpf-nav{display:none !important}
+    html.lp-ad body{background:#F8F6F1}
+  </style>
   <style id="lp-zer-takid">
     /* زر «تأكيد الطلب» أخضر فاقع يرتج (فريد، 30/12): احذف هذا البلوك باش يرجع الزر الذهبي */
     #product-modal .kb-btn{background:linear-gradient(180deg,#8DFA34,#74E513) !important;color:#0E2A0E !important;box-shadow:0 4px 0 #4C9A0B,0 8px 18px rgba(122,247,21,.45) !important}
@@ -894,7 +910,7 @@
 
     <!-- الواجهة الكبيرة (التصميم الفاخر 31/12) -->
     <section class="lpf-hero">
-      <img src="/img/caftan-kabyle/blanc-1.jpg" srcset="/img/w720/caftan-kabyle/blanc-1.webp 720w, /img/w1080/caftan-kabyle/blanc-1.webp 1080w" sizes="100vw" alt="قفطان الأصالة والفخامة – la Pérla" width="1200" height="2133" fetchpriority="high" decoding="async">
+      <img src="/img/caftan-kabyle/blanc-1.jpg" srcset="/img/w720/caftan-kabyle/blanc-1.webp 720w, /img/w1080/caftan-kabyle/blanc-1.webp 1080w" sizes="100vw" alt="قفطان الأصالة والفخامة – la Pérla" width="1200" height="2133" fetchpriority="high" loading="lazy" decoding="async">
       <div class="lpf-hero-tx">
         <div class="lpf-eyb lpf-lat">NOUVELLE COLLECTION</div>
         <h1 class="lpf-h1">قفطان الأصالة والفخامة</h1>
@@ -1316,6 +1332,6 @@
       } catch (e) {}
     });
   </script>
-  <script defer src="/app.js?v=20261231d"></script>
+  <script defer src="/app.js?v=20261231e"></script>
 </body>
 </html>
