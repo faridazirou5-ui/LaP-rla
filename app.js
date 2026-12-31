@@ -445,6 +445,7 @@
             <b>${parseInt(prod.price).toLocaleString('ar-DZ')} دج</b>
             ${oldNum ? `<s>${oldNum.toLocaleString('ar-DZ')} دج</s>` : (prod.oldPrice ? `<s>${escHtml(prod.oldPrice)}</s>` : '')}
           </div>
+          <div class="lpf-dots">${getProductColorsArray(prod).slice(0, 5).map(c => `<i style="background:${colorToHex(c)}" title="${escAttr(c)}"></i>`).join('')}</div>
           <button type="button" class="iv-card-btn">اطلبي الآن</button>
         </div>
       `}).join('');
@@ -900,8 +901,26 @@
       }
     }
 
+    var addToCartTrackedFor = null;
+    function trackAddToCartOnce() {
+      try {
+        if (!currentProduct || addToCartTrackedFor === currentProduct.id) return;
+        addToCartTrackedFor = currentProduct.id;
+        const qty = selectedBundleQty || 1;
+        trackPixelEvent('AddToCart', {
+          value: Number(getCurrentBundleItemsPrice()) || Number(currentProduct.price) || 0,
+          currency: 'DZD',
+          content_name: String(currentProduct.title || ''),
+          content_ids: [String(currentProduct.id)],
+          content_type: 'product',
+          num_items: qty
+        });
+      } catch (e) {}
+    }
+
     function onCustomerSelectSlotSize(slotIdx, size) {
       if (!currentProduct || !bundleSelections[slotIdx]) return;
+      trackAddToCartOnce();
       const prodColors = getProductColorsArray(currentProduct);
       const prodSizes = getProductSizesArray(currentProduct);
       const currentColor = bundleSelections[slotIdx].color;
@@ -1625,6 +1644,18 @@
       // حدث Purchase يتبعث غير بعد ما الطلبية تتسجل فعلاً
       firePurchasePixelImmediate(orderId, totalAmount, productTitleWithBundle, currentProduct.id, selectedBundleQty);
 
+      lpfFillThankYou({
+        img: (currentProduct.images && currentProduct.images[0]) || '',
+        name: productTitleWithBundle,
+        color: colorSummary,
+        size: sizeSummary,
+        qty: selectedBundleQty || 1,
+        ship: (isHome ? 'للدار' : 'للمكتب') + ' · ' + String(wilayaName).replace(/^\d+\s*-\s*/, ''),
+        items: itemsPrice,
+        shipCost: shippingCost,
+        total: totalAmount,
+        orderId: orderId
+      });
       closeProductModal();
       document.getElementById('order-form').reset();
       submitBtn.disabled = false;
@@ -1683,89 +1714,51 @@
       thankModal.classList.remove('flex');
     }
 
-    
+    /* ===== التصميم الفاخر (31/12): صفحة التأكيد، الفيديو، الأسعار في الرئيسية ===== */
+    function lpfFillThankYou(d) {
+      try {
+        const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+        const dz = (n) => (Number(n) || 0).toLocaleString('ar-DZ') + ' دج';
+        const img = document.getElementById('lpf-ok-img');
+        if (img && d.img) img.src = d.img;
+        set('lpf-ok-name', d.name || '');
+        set('lpf-ok-color', d.color || '');
+        set('lpf-ok-size', d.size || '');
+        set('lpf-ok-qty', String(d.qty || 1));
+        set('lpf-ok-ship', d.ship || '');
+        set('lpf-ok-items', dz(d.items));
+        set('lpf-ok-shipcost', dz(d.shipCost));
+        set('lpf-ok-total', dz(d.total));
+        const wa = document.getElementById('lpf-ok-wa');
+        if (wa) wa.href = 'https://wa.me/' + CONFIG.MANAGER_PHONE + '?text=' + encodeURIComponent('مرحباً la Pérla، عندي طلبية رقم ' + d.orderId);
+        const box = document.getElementById('thank-you-modal');
+        if (box) box.scrollTop = 0;
+      } catch (e) {}
+    }
 
-    
+    function lpfPlayVideo() {
+      const sec = document.getElementById('lpf-camp');
+      if (!sec || sec.querySelector('video')) return;
+      const v = document.createElement('video');
+      v.src = '/img/caftan-kabyle/video-yennayer.mp4';
+      v.controls = true; v.playsInline = true; v.autoplay = true; v.preload = 'auto';
+      v.setAttribute('playsinline', '');
+      sec.appendChild(v);
+      sec.classList.add('is-playing');
+      const p = v.play(); if (p && p.catch) p.catch(() => {});
+    }
 
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-  
+    (function lpfFillPrices(tries) {
+      tries = tries || 0;
+      const els = document.querySelectorAll('[data-lpf-price]');
+      if (!els.length) return;
+      const ready = typeof liveProducts !== 'undefined' && liveProducts && liveProducts.length;
+      if (!ready) { if (tries < 60) setTimeout(() => lpfFillPrices(tries + 1), 250); return; }
+      els.forEach(el => {
+        const prod = liveProducts.find(p => p.id == el.getAttribute('data-lpf-price'));
+        if (!prod) return;
+        const now = parseInt(prod.price, 10);
+        const old = parseInt(String(prod.oldPrice || '').replace(/[^0-9]/g, ''), 10);
+        el.innerHTML = (now ? now.toLocaleString('ar-DZ') + ' دج' : '') + (old ? '<s>' + old.toLocaleString('ar-DZ') + ' دج</s>' : '');
+      });
+    })();

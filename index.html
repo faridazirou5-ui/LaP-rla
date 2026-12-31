@@ -314,8 +314,8 @@
   </style>
   <link rel="stylesheet" href="/styles.css?v=20261216b">
   <!-- واجهة «مجلة العاج» (الصفحة الرئيسية فقط؛ صفحة الشراء ما تبدّلتش) -->
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Playfair+Display:ital,wght@0,600;1,500&display=swap" media="print" onload="this.media='all'">
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Playfair+Display:ital,wght@0,600;1,500&display=swap"></noscript>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Playfair+Display:ital,wght@0,600;1,500&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Playfair+Display:ital,wght@0,600;1,500&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&display=swap"></noscript>
   <style>
     :root{--iv-bg:#F6F1E8;--iv-ink:#1B1712;--iv-sub:#4A4238;--iv-acc:#6E5419;--iv-line:#D6CBB8;--iv-tile:#E9E1D3;--iv-band:#EDE5D7}
     body{background-color:var(--iv-bg)}
@@ -647,6 +647,174 @@
     #product-modal .kb-sum .kb-total > span:first-child::before{content:"🧾";display:inline-block;width:24px}
     #product-modal .kb-sum .kb-total{border-top:1.5px solid var(--lp-line);font-size:17px}
   </style>
+  <style id="lp-fakhir">
+    /* ===== التصميم الفاخر «عاجي، أكحل وبوردو» (فريد، 31/12): احذف هذا البلوك (وبلوكات lpf في الصفحة) باش يرجع «الأخضر الفخم» ===== */
+    :root{--iv-bg:#F8F6F1;--iv-ink:#171717;--iv-sub:#5A544D;--iv-acc:#722C3B;--iv-line:#E2DCD2;--iv-tile:#EDE8E0;--iv-band:#F8F6F1;--sl-deep:#171717;--sl-sage:#EDE8E0;--sl-cream:#EDE8E0;--sl-card:#FFFFFF;--sl-blue:#171717;--sl-gold:#171717;--sl-gold-lt:#FFFFFF;--sl-gold-dk:#722C3B;--sl-gold-ink:#FFFFFF;--sl-red:#722C3B;--lpf-bur:#722C3B;--lpf-beige:#EDE8E0;--lpf-muted:#6B655E}
+    body{background-color:var(--iv-bg);color:var(--iv-ink)}
+    .lpf-lat{font-family:'Cormorant Garamond','Playfair Display',Georgia,serif;direction:ltr;unicode-bidi:isolate}
+    .lpf-off{display:none !important}
+    /* الشريط والهيدر */
+    .iv-topbar{background:var(--lpf-beige);color:#3A3530;font-weight:600;letter-spacing:.2px}
+    .iv-header{background:rgba(248,246,241,.97);border-bottom:1px solid var(--iv-line)}
+    .iv-icon-btn,.iv-menu summary{color:var(--iv-ink)}
+    .iv-logo-main{font-family:'Cormorant Garamond','Playfair Display',serif;font-weight:700;color:var(--iv-ink);text-transform:uppercase;letter-spacing:5px;font-size:25px}
+    .iv-logo-sub{font-family:'Cormorant Garamond','Playfair Display',serif;color:var(--lpf-muted);letter-spacing:1.5px}
+    .iv-menu-panel{background:#FFFFFF;border-radius:0}
+    .lpf-nav{display:flex;justify-content:center;gap:26px;padding:8px 0 9px;border-top:1px solid var(--iv-line);font-size:13.5px;font-weight:700}
+    .lpf-nav a{color:var(--iv-ink);text-decoration:none;padding-bottom:2px}
+    .lpf-nav a:first-child{border-bottom:1.5px solid var(--iv-ink)}
+    /* الواجهة الكبيرة */
+    .lpf-hero{position:relative;height:min(140vw,720px);overflow:hidden;background:#2a2522}
+    .lpf-hero img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;display:block}
+    .lpf-hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:58%;background:linear-gradient(to top,rgba(10,8,8,.82),rgba(10,8,8,0))}
+    .lpf-hero-tx{position:absolute;left:0;right:0;bottom:28px;z-index:2;text-align:center;color:#FFFFFF;padding:0 22px;animation:lpf-up .9s ease-out both}
+    .lpf-eyb{font-size:13px;letter-spacing:4px}
+    .lpf-h1{margin:4px 0 0;font-size:31px;font-weight:700;line-height:1.35;color:#FFFFFF}
+    .lpf-sub{font-style:italic;font-size:20px;opacity:.92;margin:0 0 16px}
+    .lpf-cta{display:inline-block;background:var(--iv-bg);color:var(--iv-ink);font-weight:700;font-size:15px;letter-spacing:2.5px;padding:12px 26px 10px;text-decoration:none;line-height:1.2}
+    .lpf-cta small{display:block;font-family:'Cairo',sans-serif;font-size:12px;letter-spacing:0;font-weight:600;color:var(--lpf-muted);margin-top:3px}
+    @keyframes lpf-up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+    @media (prefers-reduced-motion:reduce){.lpf-hero-tx{animation:none}}
+    /* عناوين الأقسام */
+    .lpf-head{text-align:center;margin-bottom:16px}
+    .lpf-k{display:block;font-size:12.5px;letter-spacing:4px;color:var(--lpf-bur)}
+    .iv-h2{font-family:'Cairo',sans-serif;font-size:22px;font-weight:700}
+    .lpf-ln{display:block;width:34px;height:1px;background:var(--iv-ink);margin:8px auto 0}
+    .iv-sec-head{justify-content:center;text-align:center}
+    /* جديد التشكيلة */
+    .lpf-ed{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .lpf-ed button{background:none;border:0;padding:0;text-align:right;font:inherit;color:inherit;cursor:pointer}
+    .lpf-ed img{width:100%;aspect-ratio:3/4.6;object-fit:cover;object-position:top;display:block;background:var(--lpf-beige)}
+    .lpf-nm{display:block;font-size:14px;font-weight:600;margin-top:8px;line-height:1.45}
+    .lpf-pr{display:block;font-size:15px;font-weight:800}
+    .lpf-pr s{font-weight:400;color:var(--lpf-muted);font-size:13px;margin-right:6px}
+    /* التشكيلة */
+    #collection{background:transparent;box-shadow:none;clip-path:none;margin-top:8px;padding-bottom:6px}
+    .iv-pill{border-radius:0;background:transparent;border:1px solid var(--iv-line);color:var(--iv-ink)}
+    .iv-pill.is-on{background:var(--iv-ink);border-color:var(--iv-ink);color:#FFFFFF}
+    .iv-card{background:transparent;border:0;border-radius:0;padding-bottom:4px}
+    .iv-card-img{border-radius:0 !important;background:#FFFFFF}
+    .iv-card-name,.iv-card-price{padding:0}
+    .iv-card-name{font-weight:600}
+    .iv-card-btn{margin:6px 0 0;border-radius:0;background:var(--iv-ink);border-color:var(--iv-ink);color:#FFFFFF}
+    .iv-card:hover .iv-card-btn{background:var(--lpf-bur);border-color:var(--lpf-bur);color:#FFFFFF}
+    .iv-badge{background:var(--lpf-bur);border-color:var(--lpf-bur);color:#FFFFFF;border-radius:0;padding:0 8px}
+    .iv-badge-bundle{background:var(--iv-ink);border-radius:0}
+    .lpf-dots{display:flex;gap:5px;margin-top:5px}
+    .lpf-dots i{width:13px;height:13px;border-radius:50%;border:1px solid #BDB6AB;display:block}
+    /* الفيديو */
+    .lpf-camp{position:relative;margin-top:30px;height:min(150vw,640px);overflow:hidden;background:#151313}
+    .lpf-camp > img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block}
+    .lpf-camp::after{content:"";position:absolute;inset:0;background:rgba(15,10,10,.38);pointer-events:none}
+    .lpf-camp.is-playing::after{display:none}
+    .lpf-camp video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000;z-index:3}
+    .lpf-camp-tx{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);z-index:2;text-align:center;color:#FFFFFF;padding:0 24px}
+    .lpf-play{width:64px;height:64px;border-radius:50%;border:1.5px solid #FFFFFF;background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;margin:0 auto 18px;cursor:pointer;color:#FFFFFF}
+    .lpf-camp h3{margin:0;font-style:italic;font-weight:500;font-size:40px;line-height:1.1}
+    .lpf-camp p{margin:8px 0 18px;font-size:17px;font-weight:600}
+    .lpf-ghost{display:inline-block;border:1px solid #FFFFFF;color:#FFFFFF;background:transparent;font:inherit;font-size:14px;font-weight:700;padding:9px 24px;cursor:pointer}
+    /* التغليف */
+    .iv-pack{background:var(--lpf-beige);box-shadow:0 0 0 100vmax var(--lpf-beige);clip-path:inset(0 -100vmax);margin-top:0;padding:30px 16px 26px;display:block;text-align:center}
+    .iv-pack img{width:100%;max-width:520px;height:auto;aspect-ratio:6/5;object-fit:cover;border-radius:0 !important;display:block;margin:0 auto}
+    .iv-pack .iv-h2{margin-top:16px;font-size:21px}
+    .iv-pack p{color:#4A443E}
+    .lpf-pts{display:flex;justify-content:space-between;gap:6px;margin-top:12px;max-width:520px;margin-left:auto;margin-right:auto}
+    .lpf-pts div{flex:1;text-align:center;font-size:12.5px;font-weight:700;line-height:1.45}
+    .lpf-pts svg{display:block;margin:0 auto 4px}
+    /* الآراء */
+    .iv-revs button{border-radius:0;background:#FFFFFF;border:1px solid var(--iv-line);padding:5px}
+    .iv-faq summary::after{color:var(--lpf-bur)}
+    .iv-faq details{border-radius:0}
+    /* الفوتر */
+    .iv-footer{background:var(--iv-ink);color:#EDE8E0}
+    .iv-footer-logo{font-family:'Cormorant Garamond','Playfair Display',serif;font-weight:700;color:#FFFFFF;text-transform:uppercase;letter-spacing:5px}
+    .iv-footer-sub{color:#B9B1A6}
+    .lpf-fl{width:100%;max-width:520px;border-top:1px solid #3A3633;margin-top:6px}
+    .lpf-fl a{display:flex;justify-content:space-between;padding:11px 2px;border-bottom:1px solid #3A3633;font-size:14px;font-weight:600;color:#EDE8E0;text-decoration:none}
+    .lpf-wa{display:inline-block;background:#25D366;color:#FFFFFF !important;font-weight:700;padding:9px 22px;font-size:14px;text-decoration:none}
+    #wa-float{border-radius:50%}
+    /* ===== صفحة الشراء ===== */
+    #product-modal{--lp-bg:#F8F6F1;--lp-ink:#171717;--lp-soft:#FFFFFF;--lp-line:#DDD6CB;--lp-muted:#6B655E;--lp-acc:#171717;--lp-acc-dk:#722C3B;--lp-red:#722C3B}
+    #product-modal .lp-brandbar{background:var(--lp-bg) !important;color:var(--lp-ink) !important;border-bottom:1px solid var(--lp-line);font-family:'Cormorant Garamond','Playfair Display',serif;font-weight:700;letter-spacing:3px}
+    #product-modal .lp-brandbar small{color:var(--lp-muted) !important;font-family:'Cairo',sans-serif;letter-spacing:0}
+    #product-modal .lp-strip{background:var(--lpf-beige) !important;color:#3A3530 !important}
+    #product-modal .lp-hero-disc,#product-modal #modal-discount-badge{border-radius:0 !important;background:var(--lpf-bur) !important}
+    #product-modal .sp-fr{color:var(--lp-muted) !important}
+    #product-modal .kb-title-block h2,#product-modal #modal-title{font-weight:700 !important}
+    #product-modal .kb-price{font-weight:800 !important}
+    #product-modal #order-form{border:1px solid var(--lp-line) !important;border-radius:0 !important;background:#FFFFFF !important}
+    #product-modal .lp-sf-hd{background:var(--lp-ink) !important;color:#FFFFFF !important}
+    #product-modal .lp-sf-hd span{color:#D9D3C9 !important}
+    #product-modal .lp-sn::before{background:var(--lp-ink) !important;color:#FFFFFF !important}
+    #product-modal .lp-offc button{border-radius:0 !important;border:1px solid var(--lp-line) !important;background:#FFFFFF !important}
+    #product-modal .lp-offc button.is-on{border:1.5px solid var(--lp-ink) !important;background:#FFFDF9 !important}
+    #product-modal .lp-offc button.is-on .lp-rad{border-color:var(--lp-ink) !important}
+    #product-modal .lp-offc button.is-on .lp-rad::after{background:var(--lp-ink) !important}
+    #product-modal .lp-offc .lp-o-p{color:var(--lp-ink) !important}
+    #product-modal .lp-offc .lp-pop{background:var(--lpf-bur) !important;border-radius:0 !important}
+    #product-modal .lp-offc-note{color:var(--lpf-bur) !important}
+    #product-modal .lp-offc-note.is-on{color:var(--lp-ink) !important}
+    #product-modal .lp-offer,#product-modal .lp-offer-ribbon{border-radius:0 !important}
+    /* اللون: دوائر بحلقة كحلة */
+    #product-modal #modal-variants-slots-container .kb-chip.is-on .kb-dot{box-shadow:0 0 0 3px #FFFFFF,0 0 0 4.5px var(--lp-ink) !important}
+    /* المقاس: مربعات، المختار أكحل */
+    #product-modal #modal-variants-slots-container .kb-sizes{gap:6px !important}
+    #product-modal #modal-variants-slots-container .kb-size{justify-content:center;min-width:44px;height:42px;padding:0 6px !important;border:1px solid #CFC8BD !important;background:#FFFFFF !important;border-radius:0 !important;font-weight:700 !important;direction:ltr}
+    #product-modal #modal-variants-slots-container .kb-size::before{display:none !important}
+    #product-modal #modal-variants-slots-container .kb-size.is-on{background:var(--lp-ink) !important;border-color:var(--lp-ink) !important;color:#FFFFFF !important}
+    #product-modal #modal-variants-slots-container .kb-size:disabled,#product-modal #modal-variants-slots-container .kb-size.is-off{opacity:.45;text-decoration:line-through}
+    /* الخانات */
+    #product-modal .kb-input,#product-modal .kb-info-box .kb-input{border-radius:0 !important;background:#FFFFFF !important;border:1px solid #D4CDC2 !important}
+    #product-modal .kb-input:focus{border-color:var(--lp-ink) !important}
+    #product-modal .lp-fi::before{border-radius:0 !important;background:var(--lpf-beige) !important}
+    #product-modal .kb-ship,#product-modal .kb-info-box .kb-ship{border-radius:0 !important;background:#FFFFFF !important;border:1px solid #D4CDC2 !important}
+    #product-modal .kb-ship:has(input:checked){border:1.5px solid var(--lp-ink) !important}
+    #product-modal .kb-ship:has(input:checked) .kb-radio{background:var(--lp-ink) !important;border-color:var(--lp-ink) !important}
+    /* ملخص السعر بلا رموز */
+    #product-modal .kb-sum{background:var(--lpf-beige) !important;border:0 !important;border-radius:0 !important;padding:12px 14px !important}
+    #product-modal .kb-sum .kb-row > span:first-child::before,#product-modal .kb-sum .kb-total > span:first-child::before{content:none !important;display:none !important}
+    #product-modal .kb-sum .kb-total{border-top:1px solid #D3CBBE !important}
+    #product-modal .lp-trust3 div{border-radius:0 !important;background:#FFFFFF !important}
+    #product-modal .kb-stars,#product-modal .lp-rev-title .kb-stars,#product-modal .kb-stars-gold{color:var(--lpf-bur) !important}
+    #product-modal .kb-trust-reviews button{border-radius:0 !important}
+    #product-modal .lp-foot{background:var(--lp-ink) !important;color:#CFC7BC !important}
+    #product-modal .lp-foot b{color:#FFFFFF !important;font-family:'Cormorant Garamond','Playfair Display',serif;letter-spacing:3px}
+    #product-modal .kb-sticky{background:linear-gradient(180deg,rgba(248,246,241,0),#F8F6F1 35%) !important}
+    #product-modal .kb-slot{background:#FFFFFF !important;border-radius:0 !important}
+    #product-modal .sp-desc summary{border-top:1px solid var(--lp-line);padding-top:12px}
+    /* ===== صفحة تأكيد الطلبية ===== */
+    #thank-you-modal{background:var(--iv-bg);overflow-y:auto;padding:0;align-items:flex-start}
+    .lpf-ok{width:100%;max-width:480px;margin:0 auto;padding:22px 16px 30px;color:var(--iv-ink);font-family:'Cairo',sans-serif;text-align:right}
+    .lpf-ok-logo{text-align:center;font-size:23px;font-weight:700;letter-spacing:5px;padding-bottom:12px;border-bottom:1px solid var(--iv-line)}
+    .lpf-ring{width:112px;height:112px;border-radius:50%;background:#F3EAEB;margin:26px auto 0;display:flex;align-items:center;justify-content:center;animation:lpf-pop .6s cubic-bezier(.2,1.4,.4,1) both}
+    .lpf-ring span{width:82px;height:82px;border-radius:50%;background:var(--lpf-bur);display:flex;align-items:center;justify-content:center}
+    .lpf-ring svg path{stroke-dasharray:24;stroke-dashoffset:24;animation:lpf-draw .5s .45s ease-out forwards}
+    @keyframes lpf-pop{from{transform:scale(.4);opacity:0}to{transform:none;opacity:1}}
+    @keyframes lpf-draw{to{stroke-dashoffset:0}}
+    @media (prefers-reduced-motion:reduce){.lpf-ring,.lpf-ring svg path{animation:none;stroke-dashoffset:0}}
+    .lpf-ok h3{text-align:center;font-size:23px;font-weight:800;margin:18px 0 6px;line-height:1.45}
+    .lpf-ok-msg{text-align:center;margin:0;color:#3D3833;font-size:15px;line-height:1.8}
+    .lpf-card{background:#FFFFFF;border:1px solid var(--iv-line);margin-top:20px;padding:14px}
+    .lpf-onum{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--iv-line);padding-bottom:10px;margin-bottom:12px;font-weight:700}
+    .lpf-onum b{font-family:'Cormorant Garamond',serif;font-size:21px;letter-spacing:1px;direction:ltr}
+    .lpf-it{display:flex;gap:12px}
+    .lpf-it img{width:86px;height:112px;object-fit:cover;display:block;background:var(--lpf-beige);flex:none}
+    .lpf-kv{flex:1;font-size:13.5px}
+    .lpf-kv > div{display:flex;justify-content:space-between;gap:8px;padding:3px 0}
+    .lpf-kv > div span:first-child{color:var(--lpf-muted)}
+    .lpf-kv > div span:last-child{font-weight:700;text-align:left}
+    .lpf-kv .lpf-pn{font-weight:700;font-size:14.5px;padding-bottom:4px}
+    .lpf-sum{background:var(--lpf-beige);padding:12px 14px;margin-top:12px}
+    .lpf-sum div{display:flex;justify-content:space-between;font-size:13.5px;padding:2px 0}
+    .lpf-sum .lpf-tot{border-top:1px solid #D3CBBE;margin-top:6px;padding-top:8px;font-size:16px;font-weight:800}
+    .lpf-steps{margin-top:14px;padding:14px;background:var(--lpf-beige)}
+    .lpf-st{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;line-height:1.55;margin-bottom:9px}
+    .lpf-st:last-child{margin-bottom:0}
+    .lpf-st i{flex:none;width:22px;height:22px;border-radius:50%;background:var(--iv-ink);color:#FFFFFF;font-style:normal;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center}
+    .lpf-wab{display:flex;align-items:center;justify-content:center;gap:8px;background:#25D366;color:#FFFFFF !important;text-decoration:none;padding:13px;font-weight:800;font-size:15.5px;margin-top:16px}
+    .lpf-back{display:block;width:100%;text-align:center;border:1px solid var(--iv-ink);background:transparent;padding:12px;font:inherit;font-weight:700;margin-top:8px;font-size:14.5px;color:var(--iv-ink);cursor:pointer}
+    @media (min-width:768px){.lpf-h1{font-size:44px}.lpf-hero{height:min(70vw,760px)}.lpf-ed{max-width:760px;margin:0 auto}.lpf-camp{height:min(60vw,620px)}}
+  </style>
   <style id="lp-zer-takid">
     /* زر «تأكيد الطلب» أخضر فاقع يرتج (فريد، 30/12): احذف هذا البلوك باش يرجع الزر الذهبي */
     #product-modal .kb-btn{background:linear-gradient(180deg,#8DFA34,#74E513) !important;color:#0E2A0E !important;box-shadow:0 4px 0 #4C9A0B,0 8px 18px rgba(122,247,21,.45) !important}
@@ -688,7 +856,7 @@
         </summary>
         <nav aria-label="التنقل الرئيسي" class="iv-menu-panel">
           <a href="#collection">التشكيلة</a>
-          <a href="#occasions">حسب المناسبة</a>
+          <a href="#lpf-new">جديد التشكيلة</a>
           <a href="#reviews">آراء الزبونات</a>
           <a href="#faq">أسئلة تتعاود</a>
           <a href="brand.html">عن الدار وعرض باريس</a>
@@ -703,23 +871,44 @@
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 8h12l-1 12H7z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg>
       </a>
     </div>
+    <nav class="lpf-nav" aria-label="الأقسام"><a href="#lpf-new">جديد</a><a href="#collection" onclick="filterCategory('all')">التشكيلات</a><a href="#collection" onclick="filterCategory('bestsellers')">الأكثر طلبا</a></nav>
   </header>
 
   <!-- الواجهة الرئيسية للمتجر -->
   <main id="storefront-view" class="iv-main">
 
-    <!-- الأبيض ولا الأسود -->
-    <section class="iv-hero">
+    <!-- الواجهة الكبيرة (التصميم الفاخر 31/12) -->
+    <section class="lpf-hero">
+      <img src="/img/caftan-kabyle/blanc-1.jpg" srcset="/img/w720/caftan-kabyle/blanc-1.webp 720w, /img/w1080/caftan-kabyle/blanc-1.webp 1080w" sizes="100vw" alt="قفطان الأصالة والفخامة – la Pérla" width="1200" height="2133" fetchpriority="high" decoding="async">
+      <div class="lpf-hero-tx">
+        <div class="lpf-eyb lpf-lat">NOUVELLE COLLECTION</div>
+        <h1 class="lpf-h1">قفطان الأصالة والفخامة</h1>
+        <p class="lpf-sub lpf-lat">L'élégance du patrimoine kabyle</p>
+        <a href="#lpf-new" class="lpf-cta lpf-lat">DÉCOUVRIR LA COLLECTION<small>اكتشفي التشكيلة</small></a>
+      </div>
+    </section>
+
+    <!-- جديد التشكيلة: الأبيض والأكحل -->
+    <section id="lpf-new" class="iv-sec">
+      <div class="lpf-head"><span class="lpf-k lpf-lat">NOUVEAUTÉS</span><h2 class="iv-h2">جديد التشكيلة</h2><span class="lpf-ln"></span></div>
+      <div class="lpf-ed">
+        <button type="button" onclick="ivOpenProduct('ae19bf5b-015d-4bc8-b5a8-cbb3116debcd','أبيض')"><img src="/img/home/caftan-blanc.jpg" srcset="/img/w720/home/caftan-blanc.webp 720w" sizes="50vw" alt="القفطان القبائلي الأبيض – la Pérla" width="700" height="1244" loading="lazy" decoding="async"><span class="lpf-nm">القفطان القبائلي · أبيض</span><span class="lpf-pr" data-lpf-price="ae19bf5b-015d-4bc8-b5a8-cbb3116debcd"></span></button>
+        <button type="button" onclick="ivOpenProduct('ae19bf5b-015d-4bc8-b5a8-cbb3116debcd','أسود')"><img src="/img/home/caftan-noir.jpg" srcset="/img/w720/home/caftan-noir.webp 720w" sizes="50vw" alt="القفطان القبائلي الأسود – la Pérla" width="700" height="1244" loading="lazy" decoding="async"><span class="lpf-nm">القفطان القبائلي · أكحل</span><span class="lpf-pr" data-lpf-price="ae19bf5b-015d-4bc8-b5a8-cbb3116debcd"></span></button>
+      </div>
+    </section>
+
+    <!-- الأبيض ولا الأسود (القديم، مخبّي) -->
+    <section class="iv-hero lpf-off">
       <div class="iv-eyebrow">L'élégance au féminin</div>
       <h1 class="iv-h1">الأبيض ولا الأسود؟</h1>
       <p class="iv-hero-sub">القفطان القبائلي · قفطان الأصالة والفخامة</p>
       <div class="iv-duo">
         <button type="button" class="iv-duo-item" onclick="ivOpenProduct('ae19bf5b-015d-4bc8-b5a8-cbb3116debcd','أبيض')">
-          <span class="iv-arch"><img src="/img/home/caftan-blanc.jpg" srcset="/img/w720/home/caftan-blanc.webp 720w" sizes="50vw" alt="القفطان القبائلي الأبيض – la Pérla" width="700" height="1244" fetchpriority="high" decoding="async"></span>
+          <span class="iv-arch"><img src="/img/home/caftan-blanc.jpg" srcset="/img/w720/home/caftan-blanc.webp 720w" sizes="50vw" alt="القفطان القبائلي الأبيض – la Pérla" width="700" height="1244" loading="lazy" decoding="async"></span>
           <span class="iv-duo-btn iv-duo-light">الأبيض</span>
         </button>
         <button type="button" class="iv-duo-item" onclick="ivOpenProduct('ae19bf5b-015d-4bc8-b5a8-cbb3116debcd','أسود')">
-          <span class="iv-arch"><img src="/img/home/caftan-noir.jpg" srcset="/img/w720/home/caftan-noir.webp 720w" sizes="50vw" alt="القفطان القبائلي الأسود – la Pérla" width="700" height="1244" fetchpriority="high" decoding="async"></span>
+          <span class="iv-arch"><img src="/img/home/caftan-noir.jpg" srcset="/img/w720/home/caftan-noir.webp 720w" sizes="50vw" alt="القفطان القبائلي الأسود – la Pérla" width="700" height="1244" loading="lazy" decoding="async"></span>
           <span class="iv-duo-btn iv-duo-dark">الأسود</span>
         </button>
       </div>
@@ -727,7 +916,7 @@
     </section>
 
     <!-- حسب المناسبة -->
-    <section id="occasions" class="iv-sec">
+    <section id="occasions" class="iv-sec lpf-off">
       <h2 class="iv-h2">اطلبي حسب المناسبة</h2>
       <div class="iv-occ">
         <a href="#collection" onclick="filterCategory('caftan')" class="iv-occ-tile"><img src="/img/home/caftan-blanc.jpg" srcset="/img/w720/home/caftan-blanc.webp 720w" sizes="(max-width: 480px) 50vw, 300px" alt="" loading="lazy"><span>ينّاير والأعراس</span></a>
@@ -739,8 +928,8 @@
 
     <!-- التشكيلة -->
     <section id="collection" class="iv-sec">
-      <div class="iv-sec-head">
-        <h2 class="iv-h2">التشكيلة</h2>
+      <div class="iv-sec-head lpf-head" style="display:block">
+        <span class="lpf-k lpf-lat">LA COLLECTION</span><h2 class="iv-h2">التشكيلة</h2><span class="lpf-ln"></span>
       </div>
       <div id="categories" class="iv-pills" role="group" aria-label="الأقسام">
         <button onclick="filterCategory('all')" id="cat-all" class="cat-pill iv-pill is-on">الكل</button>
@@ -753,8 +942,19 @@
       <div id="products-grid" class="iv-grid"></div>
     </section>
 
-    <!-- قطعة وحدة زوج ستايلات -->
-    <section class="iv-sec">
+    <!-- فيديو القفطان -->
+    <section class="lpf-camp" id="lpf-camp">
+      <img src="/img/caftan-kabyle/noir-3.jpg" srcset="/img/w720/caftan-kabyle/noir-3.webp 720w, /img/w1080/caftan-kabyle/noir-3.webp 1080w" sizes="100vw" alt="القفطان القبائلي الأكحل – la Pérla" loading="lazy" decoding="async">
+      <div class="lpf-camp-tx">
+        <button type="button" class="lpf-play" aria-label="شوفي الفيديو" onclick="lpfPlayVideo()"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></button>
+        <h3 class="lpf-lat">Le Caftan Kabyle</h3>
+        <p>تراث جدّاتنا، بلمسة اليوم</p>
+        <button type="button" class="lpf-ghost" onclick="lpfPlayVideo()">شوفي الفيديو</button>
+      </div>
+    </section>
+
+    <!-- قطعة وحدة زوج ستايلات (مخبّي في التصميم الفاخر) -->
+    <section class="iv-sec lpf-off">
       <h2 class="iv-h2">قطعة وحدة، زوج ستايلات</h2>
       <div class="iv-two">
         <figure><img src="/img/home/jean-hijab.jpg" srcset="/img/w720/home/jean-hijab.webp 720w" sizes="(max-width: 480px) 50vw, 300px" alt="فستان الجين لابيرلا بالحجاب" loading="lazy"><figcaption>بالحجاب</figcaption></figure>
@@ -767,14 +967,19 @@
     <section class="iv-pack">
       <img src="/img/home/packaging.jpg" srcset="/img/w720/home/packaging.webp 720w" sizes="(max-width: 480px) 50vw, 300px" alt="التغليف الحقيقي تاع la Pérla" loading="lazy">
       <div>
-        <h2 class="iv-h2">هكذا توصلك طلبيتك</h2>
+        <h2 class="iv-h2">كل طلبية توصلك بعناية</h2>
         <p>مغلّفة في كيس La Pérla مع بطاقة شكر. تشوفيها قبل، والخلاص كي تستلمي.</p>
+        <div class="lpf-pts">
+          <div><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#722C3B" stroke-width="1.6" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="2.5"/></svg>تشوفيها قبل<br>ما تخلّصي</div>
+          <div><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#722C3B" stroke-width="1.6" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg>الخلاص<br>كي تستلمي</div>
+          <div><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#722C3B" stroke-width="1.6" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.6"/><circle cx="17" cy="17.5" r="1.6"/></svg>توصيل لـ<br>69 ولاية</div>
+        </div>
       </div>
     </section>
 
     <!-- آراء الزبونات الحقيقية -->
     <section id="reviews" class="iv-sec">
-      <h2 class="iv-h2">قالو علينا</h2>
+      <div class="lpf-head"><span class="lpf-k lpf-lat">AVIS CLIENTES</span><h2 class="iv-h2">قالو علينا</h2><span class="lpf-ln"></span></div>
       <div class="iv-revs">
         <button type="button" onclick="openReviewLightbox('/img/caftan-kabyle/avis-6.jpg')"><img src="/img/caftan-kabyle/avis-6.jpg" srcset="/img/w720/caftan-kabyle/avis-6.webp 720w" sizes="(max-width: 480px) 50vw, 300px" alt="رسالة زبونة la Pérla" loading="lazy"></button>
         <button type="button" onclick="openReviewLightbox('/img/caftan-kabyle/avis-7.jpg')"><img src="/img/caftan-kabyle/avis-7.jpg" srcset="/img/w720/caftan-kabyle/avis-7.webp 720w" sizes="(max-width: 480px) 50vw, 300px" alt="رسالة زبونة la Pérla" loading="lazy"></button>
@@ -786,7 +991,7 @@
     </section>
 
     <!-- الثقة -->
-    <section class="iv-trust">
+    <section class="iv-trust lpf-off">
       <div><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#6E5419" stroke-width="1.8" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>الخلاص كي تستلمي</div>
       <div><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#6E5419" stroke-width="1.8" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>تشوفيها قبل ما تخلّصي</div>
       <div><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#6E5419" stroke-width="1.8" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>توصيل لـ 69 ولاية، لباب الدار</div>
@@ -1007,33 +1212,41 @@
     </div>
   </div>
 
-  <!-- نافذة الشكر والتقدير الملكية -->
-  <div id="thank-you-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
-    <div class="fixed inset-0 bg-black/75 backdrop-blur-md"></div>
-    <div class="relative bg-white border-2 border-laperla-gold rounded-3xl max-w-md w-full p-8 text-center shadow-2xl z-10 my-auto">
-      <div class="w-20 h-20 bg-laperla-silk border-2 border-laperla-gold rounded-full flex items-center justify-center mx-auto mb-5 shadow-inner">
-        <i data-lucide="crown" class="w-10 h-10 text-laperla-goldDark"></i>
-      </div>
-      <span class="text-xs uppercase tracking-widest text-laperla-goldDark font-black block mb-1">Confirmation Royale</span>
-      <h3 class="text-2xl font-serif font-black text-laperla-brown mb-2">شكراً لثقتكِ بدار la Pérla</h3>
-      <div class="bg-laperla-silk/70 border border-laperla-border rounded-2xl p-4 my-4 space-y-2 text-xs font-bold text-neutral-700">
-        <p class="text-sm font-black text-neutral-900">سيدتي الفاضلة <span id="thank-cust-name" class="text-laperla-brown"></span>،</p>
-        <p class="leading-relaxed">تم تسجيل حجزكِ بنجاح تحت رقم الطلب:</p>
-        <div class="inline-block bg-white border border-laperla-gold px-4 py-1.5 rounded-full font-mono text-sm font-black text-laperla-darkText">
-          <span id="thank-order-id"></span>
+  <!-- صفحة تأكيد الطلبية (التصميم الفاخر 31/12) -->
+  <div id="thank-you-modal" class="fixed inset-0 z-50 hidden" role="dialog" aria-modal="true" aria-labelledby="lpf-ok-title">
+    <div class="lpf-ok" dir="rtl">
+      <div class="lpf-ok-logo lpf-lat">LA PÉRLA</div>
+      <div class="lpf-ring"><span><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></div>
+      <h3 id="lpf-ok-title">شكراً لثقتك في LA PÉRLA.</h3>
+      <p class="lpf-ok-msg">وصلتنا طلبيتك بنجاح، وفريقنا راح يتواصل معاك لتأكيد المعلومات وتحضير طلبك بكل عناية.</p>
+      <span id="thank-cust-name" hidden></span>
+      <div class="lpf-card">
+        <div class="lpf-onum"><span>رقم الطلبية</span><b id="thank-order-id"></b></div>
+        <div class="lpf-it">
+          <img id="lpf-ok-img" src="/img/home/caftan-blanc.jpg" alt="">
+          <div class="lpf-kv">
+            <div class="lpf-pn" id="lpf-ok-name"></div>
+            <div><span>اللون</span><span id="lpf-ok-color"></span></div>
+            <div><span>المقاس</span><span id="lpf-ok-size"></span></div>
+            <div><span>الكمية</span><span id="lpf-ok-qty"></span></div>
+            <div><span>التوصيل</span><span id="lpf-ok-ship"></span></div>
+          </div>
+        </div>
+        <div class="lpf-sum">
+          <div><span>سعر القطعة</span><span id="lpf-ok-items"></span></div>
+          <div><span>التوصيل</span><span id="lpf-ok-shipcost"></span></div>
+          <div class="lpf-tot"><span>تخلّصي كي تستلمي</span><span id="lpf-ok-total"></span></div>
         </div>
       </div>
-      <button onclick="closeThankYouModal()" class="gold-btn w-full py-3.5 rounded-2xl text-xs font-black uppercase tracking-wider shadow-lg flex items-center justify-center gap-2">
-        <i data-lucide="sparkles" class="w-4 h-4"></i> متابعة تصفح التشكيلة الملكية
-      </button>
+      <div class="lpf-steps">
+        <div class="lpf-st"><i>1</i><div><b>نعيطولك</b> باش نأكدو معاك المقاس والعنوان</div></div>
+        <div class="lpf-st"><i>2</i><div><b>نحضّرو طلبيتك</b> ونغلّفوها في كيس La Pérla</div></div>
+        <div class="lpf-st"><i>3</i><div><b>توصلك</b> وتشوفيها قبل ما تخلّصي. مدة التوصيل نقولوهالك في المكالمة</div></div>
+      </div>
+      <a id="lpf-ok-wa" class="lpf-wab" href="https://wa.me/213542634573" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" aria-hidden="true"><path d="M4 20l1.5-4A8 8 0 1 1 8 19z"/></svg>راسلينا على واتساب</a>
+      <button type="button" class="lpf-back" onclick="closeThankYouModal()">نكمّل نتفرّج في المتجر</button>
     </div>
   </div>
-
-
-
-
-
-
 
   <!-- الفوتر -->
   <footer class="iv-footer">
@@ -1044,10 +1257,13 @@
       <a href="https://www.facebook.com/share/1E3YfXJyKX/" target="_blank" rel="noopener noreferrer">فيسبوك</a>
       <a href="https://www.tiktok.com/@_perla102" target="_blank" rel="noopener noreferrer">تيك توك</a>
     </div>
-    <div class="iv-footer-links iv-footer-small">
-      <a href="brand.html">عن الدار وعرض باريس</a>
-      <a href="retours.html">التوصيل والإرجاع</a>
+    <div class="lpf-fl">
+      <a href="brand.html"><span>عن La Pérla</span><span aria-hidden="true">‹</span></a>
+      <a href="retours.html"><span>التوصيل والخلاص</span><span aria-hidden="true">‹</span></a>
+      <a href="retours.html"><span>التبديل والإرجاع</span><span aria-hidden="true">‹</span></a>
+      <a href="https://wa.me/213542634573" target="_blank" rel="noopener"><span>تواصلي معانا</span><span aria-hidden="true">‹</span></a>
     </div>
+    <a class="lpf-wa" href="https://wa.me/213542634573" target="_blank" rel="noopener">واتساب · <span dir="ltr">0542 63 45 73</span></a>
     <div class="iv-footer-copy">© 2026 la Pérla. جميع الحقوق محفوظة.</div>
   </footer>
   <script>
@@ -1085,6 +1301,6 @@
       } catch (e) {}
     });
   </script>
-  <script defer src="/app.js?v=20261230d"></script>
+  <script defer src="/app.js?v=20261231a"></script>
 </body>
 </html>
