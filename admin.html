@@ -185,6 +185,8 @@
   .lp-ph-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
   @media (min-width:640px){.lp-ph-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
   .lp-ph{background:#fff;border:1px solid #D6CFC4;border-radius:12px;overflow:hidden;user-select:none;-webkit-user-select:none}
+  .lp-ph-img{-webkit-touch-callout:none}
+  .lp-ph.is-drag{transform:scale(.96);box-shadow:0 8px 24px rgba(0,0,0,.25)}
   .lp-ph.is-drag{opacity:.45}
   .lp-ph.is-over{outline:3px solid #722C3B;outline-offset:2px}
   .lp-ph-img{position:relative;aspect-ratio:3/4;background:#EDE8E0}
@@ -194,8 +196,8 @@
   .lp-ph-bar{display:flex;gap:6px;padding:8px;flex-wrap:wrap}
   .lp-ph-bar button{flex:1;min-width:42px;min-height:42px;border-radius:9px;border:1px solid #CFC8BD;background:#F8F6F1;color:#171717;font-size:16px;font-weight:700;line-height:1}
   .lp-ph-bar button:disabled{opacity:.3}
-  .lp-ph-bar .lp-ph-cover{flex-basis:100%;font-size:13px;background:#171717;color:#fff;border-color:#171717}
-  .lp-ph-bar .lp-ph-del{flex-basis:100%;font-size:13px;background:#FDECEE;color:#9F1239;border-color:#F3B6C0}
+  .lp-ph-bar .lp-ph-cover{flex:1;font-size:13px;background:#171717;color:#fff;border-color:#171717}
+  .lp-ph-bar .lp-ph-del{flex:1;font-size:13px;background:#FDECEE;color:#9F1239;border-color:#F3B6C0}
   .lp-ph-rev .lp-ph-bar .lp-ph-del{flex-basis:100%}
 </style>
   <link rel="stylesheet" href="/styles.css?v=20261215">
@@ -1061,6 +1063,6 @@
   </footer>
 
   <!-- سكريبت العمليات والإحصائيات المكتمل -->
-  <script defer src="/admin.js?v=20261231b"></script>
+  <script defer src="/admin.js?v=20261231c"></script>
 </body>
 </html>
