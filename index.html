@@ -71,13 +71,19 @@
   <script>
     (function () {
       // الصور تاعنا في /img/ عندها نسخ WebP أخف (نفس الجودة في التيليفون)
+      // صور المنتجات من التخزين: نسخ خفيفة بالمقاس الحقيقي تاع التيليفون وبجودة عالية (90)، الأصل ما يتمسّش
+      window.LP_SUPA_IMG = /^https:\/\/duwazuxedzussasjphqe\.supabase\.co\/storage\/v1\/object\/public\/product-images\/[^?#]+\.(?:jpe?g|png|webp)$/i;
+      window.lpOpt = function (src, w) { return '/_vercel/image?url=' + encodeURIComponent(src) + '&w=' + w + '&q=90'; };
       window.lpImgSet = function (src) {
+        if (window.LP_SUPA_IMG.test(String(src || ''))) {
+          return [480, 720, 1080, 1440].map(function (w) { return window.lpOpt(src, w) + ' ' + w + 'w'; }).join(', ');
+        }
         var m = String(src || '').match(/^(?:https?:\/\/lap-rla\.vercel\.app)?\/img\/((caftan-kabyle|home)\/[^?#\/]+)\.jpe?g$/i);
         if (!m) return '';
         return m[2] === 'home' ? '/img/w720/' + m[1] + '.webp 720w'
           : '/img/w720/' + m[1] + '.webp 720w, /img/w1080/' + m[1] + '.webp 1080w';
       };
-      window.LP_SLIDE_SIZES = '(max-width: 480px) 100vw, 480px';
+      window.LP_SLIDE_SIZES = '(max-width: 820px) 100vw, 600px';
       // lucide يتحمّل في الخلفية؛ قبل ما يوصل، الاستدعاءات ما تكسّر والو
       if (!window.lucide) window.lucide = { createIcons: function () {} };
       try {
@@ -815,6 +821,15 @@
     .lpf-back{display:block;width:100%;text-align:center;border:1px solid var(--iv-ink);background:transparent;padding:12px;font:inherit;font-weight:700;margin-top:8px;font-size:14.5px;color:var(--iv-ink);cursor:pointer}
     @media (min-width:768px){.lpf-h1{font-size:44px}.lpf-hero{height:min(70vw,760px)}.lpf-ed{max-width:760px;margin:0 auto}.lpf-camp{height:min(60vw,620px)}}
   </style>
+  <style id="lp-gal">
+    /* صورة صفحة الشراء بعرض الشاشة كامل وطويلة 9:16 (فريد، 31/12): احذف هذا البلوك باش ترجع كيما كانت */
+    @media (max-width:820px){ #product-modal .kb-page{max-width:none !important} }
+    #modal-slides .kb-slide::before{display:none !important}
+    #kb-gallery.kb-hero .kb-hero-frame{height:auto !important;aspect-ratio:9/16;background:#EDE8E0}
+    #modal-slides img{object-fit:cover !important;object-position:50% 50% !important}
+    #modal-photo-counter{background:rgba(248,246,241,.92) !important;color:#171717 !important;border-radius:0 !important}
+    #modal-thumbnails{padding:0 12px !important}
+  </style>
   <style id="lp-zer-takid">
     /* زر «تأكيد الطلب» أخضر فاقع يرتج (فريد، 30/12): احذف هذا البلوك باش يرجع الزر الذهبي */
     #product-modal .kb-btn{background:linear-gradient(180deg,#8DFA34,#74E513) !important;color:#0E2A0E !important;box-shadow:0 4px 0 #4C9A0B,0 8px 18px rgba(122,247,21,.45) !important}
@@ -1301,6 +1316,6 @@
       } catch (e) {}
     });
   </script>
-  <script defer src="/app.js?v=20261231c"></script>
+  <script defer src="/app.js?v=20261231d"></script>
 </body>
 </html>

@@ -953,6 +953,8 @@
 
     // الصور المصغرة: نسخة خفيفة من /img/thumbs/ للصور اللي في الموقع
     function thumbUrl(src) {
+      // صور التخزين: مصغّرة خفيفة للشريط تحت الصورة (بلا ما نتمسّو الأصل)
+      if (window.LP_SUPA_IMG && window.LP_SUPA_IMG.test(String(src || ''))) return window.lpOpt(src, 256);
       const m = String(src || '').match(/^(?:https?:\/\/lap-rla\.vercel\.app)?\/img\/(.+\.(?:jpe?g|png|webp))$/i);
       if (!m || m[1].startsWith('thumbs/')) return src;
       // صور القفطان والواجهة عندها مصغّرات WebP خفاف بزاف
@@ -1279,7 +1281,7 @@
         </div>
       ` : `
         <div onclick="switchModalGalleryImage(${idx})" class="w-16 shrink-0 aspect-square rounded-xl border-2 cursor-pointer overflow-hidden transition ${idx === activeIndex ? 'border-[#2B1A0E]' : 'border-[#ECECEC] opacity-65 hover:opacity-100'}" style="background:#F7F2EA">
-          <img src="${thumbUrl(imgSrc)}" alt="صورة مصغرة للقطعة" loading="lazy" decoding="async" onerror="if(this.src.indexOf('/img/thumbs/')>-1){this.onerror=null;this.src='${imgSrc}'}" class="w-full h-full object-contain">
+          <img src="${thumbUrl(imgSrc)}" alt="صورة مصغرة للقطعة" loading="lazy" decoding="async" onerror="if(this.src.indexOf('/img/thumbs/')>-1||this.src.indexOf('/_vercel/image')>-1){this.onerror=null;this.src='${imgSrc}'}" class="w-full h-full object-contain">
         </div>
       `).join('');
       if (activeIndex > 0) hydrateSlides(track);

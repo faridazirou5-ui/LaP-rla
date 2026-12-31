@@ -2354,6 +2354,19 @@
       });
     }
 
+    // صور القطعة: نرفعو الصورة الأصلية كيما هي بلا ما نصغّروها ولا نضغطوها (الجودة تبقى كاملة).
+    // المتجر يوري للزبونة نسخة خفيفة بمقاس تيليفونها، والأصل يبقى في التخزين.
+    function originalImageFile(file) {
+      const okType = /^image\/(jpeg|png|webp)$/i.test(file.type || '');
+      if (!okType || file.size > 15 * 1024 * 1024) return compressImageFile(file, 2560, 0.92);
+      return new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = (e) => resolve(e.target.result);
+        reader.onerror = () => resolve(compressImageFile(file, 2560, 0.92));
+        reader.readAsDataURL(file);
+      });
+    }
+
     async function handleMultipleImagesUpload(e) {
       const files = Array.from(e.target.files);
       if (!files || files.length === 0) return;
@@ -2361,7 +2374,7 @@
       const countEl = document.getElementById('photo-upload-count');
       for (let i = 0; i < files.length; i++) {
         countEl.textContent = `جاري رفع الصورة ${i + 1} من ${files.length}...`;
-        currentUploadedImages.push(await uploadImageDataUrl(await compressImageFile(files[i]), 'products'));
+        currentUploadedImages.push(await uploadImageDataUrl(await originalImageFile(files[i]), 'products'));
       }
       e.target.value = '';
       renderUploadedImagesGrid();
