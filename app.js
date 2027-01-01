@@ -1741,8 +1741,6 @@
         set('lpf-ok-items', dz(d.items));
         set('lpf-ok-shipcost', dz(d.shipCost));
         set('lpf-ok-total', dz(d.total));
-        const wa = document.getElementById('lpf-ok-wa');
-        if (wa) wa.href = 'https://wa.me/' + CONFIG.MANAGER_PHONE + '?text=' + encodeURIComponent('مرحباً la Pérla، عندي طلبية رقم ' + d.orderId);
         const box = document.getElementById('thank-you-modal');
         if (box) box.scrollTop = 0;
       } catch (e) {}
