@@ -226,10 +226,9 @@
 
     
 
-    // القفطان القبائلي: إضافات خاصة بصفحتو (زر «ما نعرفش مقاسي»، آراء فوق الاستمارة، الواتساب، البلدية ماشي إجبارية)
+    // القفطان القبائلي: إضافات خاصة بصفحتو (زر «ما نعرفش مقاسي»، آراء فوق الاستمارة، البلدية ماشي إجبارية)
     const CAFTAN_ID = 'ae19bf5b-015d-4bc8-b5a8-cbb3116debcd';
     const SIZE_UNKNOWN = 'ما تعرفش المقاس';
-    const STORE_WA = '213542634573';
     const CAFTAN_TOP_REVIEWS = ['/img/caftan-kabyle/avis-8.jpg', '/img/caftan-kabyle/avis-6.jpg', '/img/caftan-kabyle/avis-7.jpg'];
     function isCaftanProduct(prod) { return !!prod && String(prod.id) === CAFTAN_ID; }
     // فيديو القفطان: الثاني في الصور (نفس الملف الأصلي، بلا ما ننقصو الجودة)
@@ -819,27 +818,9 @@
         submitBtn.classList.remove('opacity-50', 'cursor-not-allowed');
         paintOrderBtn(submitBtn);
       }
-      updateWaOrderLink();
       lucide.createIcons();
     }
 
-    // رابط «اطلبي بالواتساب»: الرسالة فيها اللون والمقاس اللي اختارتهم الزبونة
-    function updateWaOrderLink() {
-      const a = document.getElementById('kb-wa-order');
-      if (!a) return;
-      // طريق واحد للطلب: الاستمارة برك (فراريد، 26/12)
-      a.style.display = 'none'; return;
-      const sizeTxt = s => !s ? 'مازال ما اخترتش' : (s === SIZE_UNKNOWN ? 'ما نعرفش مقاسي' : s);
-      let msg = 'السلام عليكم، حابة نطلب القفطان القبائلي 🤍';
-      if (bundleSelections.length > 1) {
-        msg += `\nعرض ${bundleSelections.length} قطع:`;
-        bundleSelections.forEach((sel, i) => { msg += `\nقطعة ${i + 1}: اللون ${sel.color} – المقاس ${sizeTxt(sel.size)}`; });
-      } else if (bundleSelections[0]) {
-        msg += `\nاللون: ${bundleSelections[0].color}\nالمقاس: ${sizeTxt(bundleSelections[0].size)}`;
-      }
-      a.href = `https://wa.me/${STORE_WA}?text=${encodeURIComponent(msg)}`;
-      a.style.display = '';
-    }
 
     // فوق الاستمارة: زوج آراء فيهم صورة القفطان + سطرين على القماش (القفطان برك)
     function renderTopTrust() {
@@ -1333,7 +1314,7 @@
       }
     }
 
-    // حفظ القطعة لوقت لاحق: نافذة المشاركة تاع الهاتف (واتساب، ملاحظات...)، وإلا واتساب مباشرة
+    // حفظ القطعة لوقت لاحق: نافذة المشاركة تاع الهاتف، وإلا ننسخو الرابط برك
     async function saveProductForLater() {
       if (!currentProduct) return;
       trackStep('save');
@@ -1347,8 +1328,7 @@
         try { await navigator.share({ title: name, text, url }); say('✅ تحفظت! تقدري ترجعي للقطعة من الرابط وقتما تحبي'); return; }
         catch (e) { if (e && e.name === 'AbortError') return; }
       }
-      say('✅ ابعثي الرابط لروحك في واتساب باش تلقاي القطعة من بعد');
-      window.open(`https://wa.me/?text=${encodeURIComponent(text + '\n' + url)}`, '_blank');
+      say('✅ تنسخ الرابط، حطّيه وين تحبي باش تلقاي القطعة من بعد');
     }
 
     // رقم الهاتف: كي تخرج الزبونة من الخانة والرقم غالط، حواف الخانة تولي حمراء
@@ -1637,7 +1617,7 @@
           submitBtn.disabled = false;
           paintOrderBtn(submitBtn);
           lucide.createIcons();
-          alert('عذراً، ما قدرناش نسجلو الطلبية بهاذ الرقم. تواصلي معانا على الواتساب باش نعاونوك.');
+          alert('عذراً، ما قدرناش نسجلو الطلبية بهاذ الرقم.');
           return;
         }
         if (out && out.error === 'duplicate_product') {
@@ -1711,7 +1691,6 @@
       const date = esc(prev.date || '');
       const status = esc(statusLabels[prev.status] || prev.status || 'قيد المعالجة');
       const phoneLocal = '0' + String(CONFIG.MANAGER_PHONE).slice(3);
-      const waText = encodeURIComponent(`مرحباً la Pérla، عندي طلبية رقم #${String(prev.orderNumber || '').replace(/^#/, '')} وحاب نعدّلها.`);
       let box = document.getElementById('dup-order-modal');
       if (box) box.remove();
       box = document.createElement('div');
@@ -1726,7 +1705,6 @@
           <p style="margin:0 0 8px;font-size:15px">حالتها الحالية: <b>${status}</b>.</p>
           <p style="margin:0 0 16px;font-size:15px">إذا كنت ترغب في تعديل طلبيتك الأولى (المقاس، اللون، أو العنوان)، يرجى التواصل معنا لتجنب إرسال طلبيتين.</p>
           <div style="display:flex;flex-direction:column;gap:8px">
-            <a href="https://wa.me/${CONFIG.MANAGER_PHONE}?text=${waText}" target="_blank" rel="noopener" style="display:block;text-align:center;background:#25D366;color:#fff;font-weight:700;padding:12px;border-radius:12px;text-decoration:none">💬 تواصلي معنا على واتساب</a>
             <a href="tel:${phoneLocal}" style="display:block;text-align:center;background:#111;color:#f5d27a;font-weight:700;padding:12px;border-radius:12px;text-decoration:none" dir="ltr">📞 ${phoneLocal}</a>
             <button type="button" id="dup-order-close" style="background:#f3f4f6;color:#111;font-weight:700;padding:11px;border-radius:12px;border:0;cursor:pointer">حسناً</button>
           </div>
