@@ -85,6 +85,21 @@
       } catch (e) {}
     }
 
+    /* عدّاد مخفي: كل ضغطة على مقاس مشطوب (ما كاش في هاد اللون) تتسجل في جدول size_tap_log.
+       ما يبان والو للزبونة وما يمسّش الطلبية. */
+    function logSoldOutTap(prod, color, size) {
+      try {
+        if (localStorage.getItem('laperla_is_admin') === '1') return;
+        const sessionId = localStorage.getItem('laperla_vid') || 'anon';
+        db.from('size_tap_log').insert([{
+          product_id: String((prod && prod.id) || '').slice(0, 64),
+          color: String(color || '').slice(0, 64),
+          size: String(size || '').slice(0, 16),
+          session_id: String(sessionId).slice(0, 64)
+        }]).then(() => {}).catch(() => {});
+      } catch (e) {}
+    }
+
     const shippingRatesByWilaya = {
       "01": { home: 1300, desk: 900 }, "02": { home: 750, desk: 450 }, "03": { home: 900, desk: 550 }, "04": { home: 800, desk: 450 },
       "05": { home: 800, desk: 450 }, "06": { home: 750, desk: 450 }, "07": { home: 950, desk: 550 }, "08": { home: 1100, desk: 700 },
@@ -939,6 +954,8 @@
         renderModalVariantSlots();
         return;
       }
+
+      logSoldOutTap(currentProduct, currentColor, size);
 
       const altColor = prodColors.find(c => isVariantAvailable(currentProduct, c, size));
       if (altColor) {
