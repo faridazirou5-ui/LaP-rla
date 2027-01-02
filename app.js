@@ -1644,7 +1644,7 @@
         submitBtn.disabled = false;
         submitBtn.innerHTML = `<span>تأكيد الطلب – الدفع عند الاستلام</span><i data-lucide="check-circle" class="w-5 h-5 shrink-0"></i>`;
         lucide.createIcons();
-        alert('⚠️ تعذّر تسجيل طلبيتك بسبب مشكل في الاتصال. يرجى المحاولة مرة أخرى.');
+        alert('⚠️ تعذّر تسجيل طلبيتك بسبب مشكل في الاتصال. يرجى المحاولة مرة أخرى، أو الاتصال بنا على الرقم 0' + String(CONFIG.MANAGER_PHONE).slice(3));
         return;
       }
 
@@ -1690,6 +1690,7 @@
       const num = esc(String(prev.orderNumber || '').replace(/^#/, ''));
       const date = esc(prev.date || '');
       const status = esc(statusLabels[prev.status] || prev.status || 'قيد المعالجة');
+      const phoneLocal = '0' + String(CONFIG.MANAGER_PHONE).slice(3);
       let box = document.getElementById('dup-order-modal');
       if (box) box.remove();
       box = document.createElement('div');
@@ -1704,6 +1705,7 @@
           <p style="margin:0 0 8px;font-size:15px">حالتها الحالية: <b>${status}</b>.</p>
           <p style="margin:0 0 16px;font-size:15px">إذا كنت ترغب في تعديل طلبيتك الأولى (المقاس، اللون، أو العنوان)، يرجى التواصل معنا لتجنب إرسال طلبيتين.</p>
           <div style="display:flex;flex-direction:column;gap:8px">
+            <a href="tel:${phoneLocal}" style="display:block;text-align:center;background:#111;color:#f5d27a;font-weight:700;padding:12px;border-radius:12px;text-decoration:none" dir="ltr">📞 ${phoneLocal}</a>
             <button type="button" id="dup-order-close" style="background:#f3f4f6;color:#111;font-weight:700;padding:11px;border-radius:12px;border:0;cursor:pointer">حسناً</button>
           </div>
         </div>`;
